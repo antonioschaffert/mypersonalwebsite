@@ -300,6 +300,24 @@ for (const lang of LANGS) {
     urls.push(`/blogs/${lang}/${post.slug}/`);
   }
 }
+// /blogs and /blog pick a language in the browser; without JavaScript they fall back to English.
+const chooser = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Blog | Tony Schaffert</title>
+  <link rel="canonical" href="${SITE}/blogs/en/">
+  <script>location.replace((navigator.language || '').toLowerCase().startsWith('pt') ? '/blogs/pt/' : '/blogs/en/');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/blogs/en/"></noscript>
+  <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;background:#0b0b0e;color:#f3f2f4;font:18px/1.6 Arial,sans-serif;text-align:center}a{color:#c5a7ff}</style>
+</head>
+<body><a href="/blogs/en/">Blog in English</a><a href="/blogs/pt/" lang="pt-BR" hreflang="pt-BR">Blog em português</a></body>
+</html>
+`;
+write('blogs/index.html', chooser);
+write('blog/index.html', chooser);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>
 `);

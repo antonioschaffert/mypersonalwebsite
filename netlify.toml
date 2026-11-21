@@ -13,26 +13,3 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
-
-# Downloadable shell snippets are served as readable text.
-[[headers]]
-  for = "/*.zsh"
-  [headers.values]
-    Content-Type = "text/plain; charset=utf-8"
-
-# /blogs picks a language; each post lives under /blogs/en/ and /blogs/pt/.
-[[redirects]]
-  from = "/blogs"
-  to = "/blogs/pt/"
-  status = 302
-  conditions = {Language = ["pt"]}
-
-[[redirects]]
-  from = "/blogs"
-  to = "/blogs/en/"
-  status = 302
-
-[[redirects]]
-  from = "/blog"
-  to = "/blogs/en/"
-  status = 302

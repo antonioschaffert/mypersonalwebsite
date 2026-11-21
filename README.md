@@ -76,7 +76,7 @@ Arrow controls use inline SVG paths rather than font glyphs, avoiding platform-s
 
 ## Blog
 
-Posts live at `/blogs/en/<slug>/` and `/blogs/pt/<slug>/`, with a listing at `/blogs/en/` and `/blogs/pt/`. `/blogs` redirects by browser language (see `netlify.toml`).
+Posts live at `/blogs/en/<slug>/` and `/blogs/pt/<slug>/`, with a listing at `/blogs/en/` and `/blogs/pt/`. `/blogs` and `/blog` are small generated pages that send the visitor to their browser language, English by default.
 
 The pages are generated, then committed, so Netlify still has no build step:
 
