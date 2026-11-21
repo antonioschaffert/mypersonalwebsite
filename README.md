@@ -72,3 +72,21 @@ node --test tests/lucifer*.test.mjs
 ```
 
 Arrow controls use inline SVG paths rather than font glyphs, avoiding platform-specific emoji and font rendering.
+
+
+## Blog
+
+Posts live at `/blogs/en/<slug>/` and `/blogs/pt/<slug>/`, with a listing at `/blogs/en/` and `/blogs/pt/`. `/blogs` redirects by browser language (see `netlify.toml`).
+
+The pages are generated, then committed, so Netlify still has no build step:
+
+```sh
+node scripts/build-blog.mjs
+```
+
+- `blog/<slug>.mjs`: one file per post, holding the text in both languages and the snippets. `blog/mac-terminals-alias.mjs` is the first post.
+- `scripts/build-blog.mjs`: writes the post pages, the listings, the downloadable snippet file for each language, and `dist/sitemap.xml`. Interface text for both languages is at the top.
+- `dist/blogs/blog.css` and `dist/blogs/blog.js`: hand-written styles and the copy, share and download behavior. Pages are readable without JavaScript; the copy buttons appear only when it is available.
+
+Copy buttons give plain `alias` lines, safe to paste straight into a terminal. The downloadable `mac-aliases.zsh` has the same aliases with a comment above each one. The post type is currently an alias list; a different kind of post needs a new template in the build script.
+
