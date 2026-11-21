@@ -16,3 +16,4 @@
 
 /* Vector arrows keep the same shape on desktop, Android, and iOS. */
 .icon-arrow{display:inline-block;width:22px;height:22px;flex:0 0 22px;vertical-align:middle}.legacy-terminal-foot .icon-arrow{width:16px;height:16px}.project summary .icon-arrow{transition:transform .2s}.project details[open] summary .icon-arrow{transform:rotate(90deg)}
+.app-icon-link{align-self:center;display:block;width:min(200px,62%);transition:transform .25s}.app-icon-link:hover{transform:translateY(-4px) rotate(-3deg)}.app-icon-link img{display:block;width:100%;height:auto;border-radius:22.5%;box-shadow:0 14px 30px #17102455}@media(prefers-reduced-motion:reduce){.app-icon-link{transition:none}.app-icon-link:hover{transform:none}}

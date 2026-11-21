@@ -1,5 +1,5 @@
 const searchItems = [
-  {title:'Dad Jokes Vault',description:'A little humor, a lot of dad energy. Explore the project.',href:'#dad-jokes-vault',keywords:'dad father jokes humor funny comedy software work project'},
+  {title:'Dad Jokes Vault',description:'908 dad jokes with drum-roll punchlines. Available for iPhone and iPad.',href:'#dad-jokes-vault',keywords:'dad father jokes humor funny comedy software work project app store iphone ipad ios punchline groan vault'},
   {title:'Total Chaos',description:'Party games and trivia for friends and family. Available for iPhone.',href:'#total-chaos',keywords:'total chaos project work app store iphone ios trivia games friends family party most likely'},
   {title:'Devprompt',description:'Daily developer questions and explanations that help you keep learning.',href:'#devprompt',keywords:'devprompt dev prompt developer software project code work app store iphone ios learning education questions knowledge'},
   {title:'Lúcifer — play the game',description:'Tony’s browser recreation of the hidden-answer computer prank. English and Portuguese.',href:'/lucifer/',keywords:'lucifer lúcifer game play brazil brasil brazilian brasileiro portuguese portugues português dos prank secret hidden answer spirit nostalgia'},

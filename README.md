@@ -25,7 +25,7 @@ On-site search in `dist/script.js` searches the apps, Lúcifer game, and Tony’
 - `dist/script.js`: local search index and interactions.
 - `dist/assets/solar-wind-hero.webp`: original generated hero artwork.
 
-Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault remains a project introduction because no matching App Store listing was found under Antonio Schaffert. Contact details have not been supplied.
+Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault (released November 6, 2026) shows its app icon, `dist/assets/dad-jokes-vault-icon.webp`, and links to its App Store listing. Contact details have not been supplied.
 
 The biography, search index, and structured metadata include Purdue University and Florida. The closing motto is `while(alive) { keepLearning() }`.
 
@@ -47,6 +47,7 @@ Retrieved September 21, 2026 from Apple’s App Store listings and verified agai
 
 - [Total Chaos](https://apps.apple.com/us/app/total-chaos/id6760237060): home and live trivia question screens.
 - [Devprompt](https://apps.apple.com/us/app/devprompt/id6809673786): Today and question detail screens.
+- [Dad Jokes Vault](https://apps.apple.com/us/app/dad-jokes-vault/id6811734652): link verified November 21, 2026. The icon comes from the app's own source (`assets/icon.png`), resized to 512 × 512 WebP.
 
 The screenshots were resized to 642 × 1389 and converted to WebP for loading performance; their content was not altered. These are app screenshots, not generated mockups.
 
