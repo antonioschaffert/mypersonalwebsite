@@ -13,3 +13,15 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Keep the lazy-monitor download page and its files out of search indexes.
+# X-Robots-Tag also covers the raw .py/.zip/.sh/.ps1, which can't carry a meta tag.
+[[headers]]
+  for = "/lazy-monitor/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/lazy-monitor"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

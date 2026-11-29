@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>lazy-monitor — never miss a Slack or Teams message</title>
+  <meta name="description" content="A lightweight agent that watches Slack and Teams and texts you until you reply.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .lm-wrap{padding:74px 5% 90px;max-width:900px}
+    .lm-wrap .eyebrow{color:#c4bdcf;display:flex;align-items:center;gap:10px}
+    .lm-wrap h1{font-size:clamp(46px,6vw,82px);line-height:1.05;font-weight:550;letter-spacing:-4px;margin:0 0 24px}
+    .lm-lead{font-size:20px;line-height:1.6;color:#aeabb8;max-width:620px;margin:0 0 20px}
+    .lm-note{font-size:13px;color:#8f899a;font-family:'JetBrains Mono',monospace;letter-spacing:.4px;margin:0 0 46px}
+    .lm-section-label{font-size:12px;letter-spacing:1.3px;font-family:'JetBrains Mono',monospace;color:#b0aaba;margin:0 0 18px}
+    .lm-section-label span{color:#716b7d;padding-right:12px}
+    .lm-install{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0 0 20px}
+    .lm-cmd{background:#131316;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px}
+    .lm-cmd h3{margin:0 0 12px;font-size:12px;letter-spacing:1px;font-family:'JetBrains Mono',monospace;color:#9a94a6;font-weight:500;display:flex;align-items:center;gap:8px}
+    .lm-cmd-row{display:flex;align-items:stretch;gap:8px}
+    .lm-cmd code{flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.5;color:#e7c9a0;background:#0b0a10;border:1px solid #2b2a30;border-radius:6px;padding:11px 12px;overflow-x:auto;white-space:nowrap}
+    .lm-copy{flex:0 0 auto;border:1px solid #3a3942;background:#1b1a1f;color:#cdc9d6;border-radius:6px;padding:0 14px;font-size:12px;font-family:'JetBrains Mono',monospace;transition:background .2s,color .2s}
+    .lm-copy:hover{background:#262430;color:#fff}
+    .lm-copy.done{color:#9be8a0;border-color:#2f5a33}
+    .lm-manual{font-size:13px;color:#8f899a;margin:0 0 56px}
+    .lm-manual a{color:#cba7ff;border-bottom:1px solid #4a3d63}
+    .lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 50px;border-top:1px solid var(--line);padding-top:48px}
+    .lm-grid h2{font-size:22px;font-weight:550;letter-spacing:-.8px;margin:0 0 14px}
+    .lm-grid ul{margin:0;padding-left:18px;color:#a8a2b3;line-height:1.75}
+    .lm-grid p{color:#a8a2b3;line-height:1.7;margin:14px 0 0}
+    .lm-steps{counter-reset:s;list-style:none;padding:0;margin:0}
+    .lm-steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:16px;color:#c3bece;line-height:1.6}
+    .lm-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:26px;height:26px;display:grid;place-items:center;border:1px solid #4e455d;border-radius:50%;font-size:13px;font-family:'JetBrains Mono',monospace;color:#cba7ff}
+    .lm-grid code{font-family:'JetBrains Mono',monospace;font-size:.84em;background:#17151e;border:1px solid #2b2a30;border-radius:4px;padding:2px 6px;color:#e7c9a0}
+    .lm-callout{border:1px solid #4e455d;background:#ffffff04;border-radius:10px;padding:20px 22px;margin:52px 0 0;color:#b7b2c2;font-size:14px;line-height:1.7}
+    .lm-callout b{color:#eeeaf2;font-weight:600}
+    @media(max-width:700px){.lm-wrap{padding:48px 6% 60px}.lm-install,.lm-grid{grid-template-columns:1fr}.lm-grid{gap:34px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/#about">The human</a></nav>
+  </header>
+
+  <main id="main" class="lm-wrap">
+    <p class="eyebrow"><span class="tiny-cross">✳</span> A SMALL TOOL THAT WATCHES YOUR BACK</p>
+    <h1>lazy-<span class="wonderful">monitor</span></h1>
+    <p class="lm-lead">Juggling a few jobs means messages slip. lazy-monitor watches your Slack and Teams, and if you haven't replied within a few minutes, it texts you — and keeps nudging until you do. It never answers for you.</p>
+    <p class="lm-note">ONE PYTHON FILE · NO DEPENDENCIES · macOS &amp; WINDOWS · YOUR DATA STAYS ON YOUR MACHINE</p>
+
+    <p class="lm-section-label"><span>01 /</span> INSTALL — PASTE INTO A TERMINAL</p>
+    <div class="lm-install">
+      <div class="lm-cmd">
+        <h3>macOS / Linux</h3>
+        <div class="lm-cmd-row">
+          <code id="cmd-sh">curl -fsSL https://tonyschaffert.com/lazy-monitor/install.sh | sh</code>
+          <button class="lm-copy" type="button" data-target="cmd-sh">Copy</button>
+        </div>
+      </div>
+      <div class="lm-cmd">
+        <h3>Windows (PowerShell)</h3>
+        <div class="lm-cmd-row">
+          <code id="cmd-ps">irm https://tonyschaffert.com/lazy-monitor/install.ps1 | iex</code>
+          <button class="lm-copy" type="button" data-target="cmd-ps">Copy</button>
+        </div>
+      </div>
+    </div>
+    <p class="lm-manual">Prefer to grab the files yourself? Download the <a href="/lazy-monitor/lazy-monitor.zip" download>full tool (zip)</a> or <a href="/lazy-monitor/lazy_monitor.py" download>just the script</a>. The installer only downloads these same files into <code style="font-family:'JetBrains Mono',monospace">~/lazy-monitor</code> — it sends nothing and runs nothing on its own.</p>
+
+    <div class="lm-grid">
+      <section>
+        <h2>What it does</h2>
+        <ul>
+          <li>Watches Slack &amp; Teams (desktop notifications + an optional browser hook)</li>
+          <li>Texts you via the Mac Messages app when a message goes unanswered</li>
+          <li>Keeps reminding until it sees <em>you</em> reply in that conversation</li>
+          <li>An HTTP alert hub lets other machines text you through one service</li>
+          <li>Optional: draft-and-send replies with your own Claude Code login</li>
+        </ul>
+      </section>
+      <section>
+        <h2>After installing</h2>
+        <ol class="lm-steps">
+          <li>Open <code>~/lazy-monitor/config.json</code> and set your mobile number.</li>
+          <li>Run <code>python3 lazy_monitor.py doctor</code> to check the setup.</li>
+          <li>Run <code>python3 lazy_monitor.py</code> — or <code>install</code> to start at login.</li>
+        </ol>
+        <p>The bundled <code>README.md</code> covers the browser hook, the alert hub, and Windows delivery options.</p>
+      </section>
+    </div>
+
+    <p class="lm-callout"><b>Private &amp; lightweight by design.</b> Your messages stay on your own machine — nothing is uploaded to a server. Reminders go out as a normal text from your own Mac. Check your employer's policy before monitoring work accounts.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-wordmark">tony<span>.</span></span>
+    <p>© <span id="y">2026</span> Tony Schaffert</p>
+    <span class="mono">BUILT WITH CURIOSITY</span>
+    <a class="back-top" href="#main" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.querySelectorAll('.lm-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = document.getElementById(btn.dataset.target).textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

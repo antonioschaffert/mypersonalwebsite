@@ -1,0 +1,23 @@
+{
+  "mode": "remind",
+  "alert_via": "messages",
+  "sms_to": "+15125551234",
+
+  "hub_url": "",
+  "hub_token": "",
+  "hub_bind": "0.0.0.0",
+  "hub_port": 8765,
+  "hub_sinks": ["messages"],
+  "webhook_urls": [],
+
+  "browser_hook": true,
+  "my_display_names": ["Your Name"],
+  "watch_keywords": [],
+  "ignore": ["reacted to"],
+
+  "remind_after_min": 5,
+  "max_reminders": 3,
+
+  "ntfy_server": "https://ntfy.sh",
+  "push_message_text": true
+}
