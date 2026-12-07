@@ -23,3 +23,8 @@
 @media(min-width:1600px){.project-feature .project-visual{height:440px}}
 @media(max-width:1050px){.project-feature{gap:30px}.project-feature .project-visual{height:330px}.bluedb-word{font-size:84px;letter-spacing:-5px}}
 @media(max-width:700px){.project-feature{grid-template-columns:1fr;gap:0;margin-bottom:0}.project-feature .project-visual{height:330px}.project-feature .project-copy{padding-top:21px}.project-feature h3{font-size:27px}.bluedb-word{font-size:72px;letter-spacing:-4px}.bluedb-query{font-size:13px}.feature-list{grid-template-columns:1fr}}
+
+/* About: photo with my best friend. */
+.about-photo{margin:45px 0 0;max-width:420px}.about-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:5px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 #2a2133;transition:transform .35s}.about-photo:hover img{transform:rotate(0)}.about-photo figcaption{font-size:11px;letter-spacing:1px;color:#b497c9;margin-top:18px}
+@media(max-width:700px){.about-photo{margin-top:30px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.about-photo img{transform:none}}

@@ -5,7 +5,7 @@ const searchItems = [
   {title:'Devprompt',description:'Daily developer questions and explanations that help you keep learning.',href:'#devprompt',keywords:'devprompt dev prompt developer software project code work app store iphone ios learning education questions knowledge'},
   {title:'Mac terminal aliases',description:'Blog: copy-and-paste aliases for zsh. Also in Portuguese.',href:'/blogs/en/mac-terminals-alias/',keywords:'blog post snippet code download copy paste mac macos terminal alias aliases zsh shell git shortcuts portuguese'},
   {title:'Blog',description:'Code, snippets and terminal tricks, ready to copy and paste.',href:'/blogs/en/',keywords:'blog posts articles snippets code download tutorials'},
-  {title:'The human behind the code',description:'Florida-based developer, Purdue Boilermaker grad, and father of two.',href:'#about',keywords:'about tony schaffert family father dad two kids children biography human developing purdue boilermaker graduate grad university florida education home location'},
+  {title:'The human behind the code',description:'Florida-based developer, Purdue Boilermaker grad, married to his best friend, and father of two.',href:'#about',keywords:'about tony schaffert married marriage wife spouse best friend family father dad two kids children biography human developing purdue boilermaker graduate grad university florida education home location'},
   {title:'while(alive) { keepLearning() }',description:'Stay curious. Keep building. Never stop learning.',href:'#keep-learning',keywords:'slogan motto learning learn alive curiosity philosophy'},
   {title:'Things I’ve built',description:'Explore my apps and projects.',href:'#work',keywords:'portfolio work projects developing software things built'}
 ];
