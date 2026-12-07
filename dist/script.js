@@ -1,13 +1,13 @@
 const searchItems = [
+  {title:'blue-db',description:'A fast, keyboard-first database client for PostgreSQL, MySQL and SQL Server. Download for Mac.',href:'#blue-db',keywords:'blue-db bluedb pg-blue database client sql postgres postgresql mysql sql server rust gpu native mac macos desktop app download dmg keyboard software project work'},
   {title:'Dad Jokes Vault',description:'908 dad jokes with drum-roll punchlines. Available for iPhone and iPad.',href:'#dad-jokes-vault',keywords:'dad father jokes humor funny comedy software work project app store iphone ipad ios punchline groan vault'},
   {title:'Total Chaos',description:'Party games and trivia for friends and family. Available for iPhone.',href:'#total-chaos',keywords:'total chaos project work app store iphone ios trivia games friends family party most likely'},
   {title:'Devprompt',description:'Daily developer questions and explanations that help you keep learning.',href:'#devprompt',keywords:'devprompt dev prompt developer software project code work app store iphone ios learning education questions knowledge'},
-  {title:'Lúcifer — play the game',description:'Tony’s browser recreation of the hidden-answer computer prank. English and Portuguese.',href:'/lucifer/',keywords:'lucifer lúcifer game play brazil brasil brazilian brasileiro portuguese portugues português dos prank secret hidden answer spirit nostalgia'},
   {title:'Mac terminal aliases',description:'Blog: copy-and-paste aliases for zsh. Also in Portuguese.',href:'/blogs/en/mac-terminals-alias/',keywords:'blog post snippet code download copy paste mac macos terminal alias aliases zsh shell git shortcuts portuguese'},
   {title:'Blog',description:'Code, snippets and terminal tricks, ready to copy and paste.',href:'/blogs/en/',keywords:'blog posts articles snippets code download tutorials'},
   {title:'The human behind the code',description:'Florida-based developer, Purdue Boilermaker grad, and father of two.',href:'#about',keywords:'about tony schaffert family father dad two kids children biography human developing purdue boilermaker graduate grad university florida education home location'},
   {title:'while(alive) { keepLearning() }',description:'Stay curious. Keep building. Never stop learning.',href:'#keep-learning',keywords:'slogan motto learning learn alive curiosity philosophy'},
-  {title:'Things I’ve built',description:'Explore my apps, projects, and the Lúcifer game.',href:'#work',keywords:'portfolio work projects developing software things built'}
+  {title:'Things I’ve built',description:'Explore my apps and projects.',href:'#work',keywords:'portfolio work projects developing software things built'}
 ];
 const dialog = document.querySelector('#site-search');
 const input = document.querySelector('#search-input');

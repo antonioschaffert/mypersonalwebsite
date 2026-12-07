@@ -16,7 +16,7 @@ No dependencies, build step, environment variables, or paid services are require
 
 The site includes HTML content, a canonical URL, title and description, Open Graph / X text metadata, Person / WebSite / ItemList JSON-LD, `robots.txt`, and `sitemap.xml`. Search engines can index the public site after deployment; indexing and rankings are not guaranteed. Once live, submit `https://tonyschaffert.com/sitemap.xml` through Google Search Console.
 
-On-site search in `dist/script.js` searches the apps, Lúcifer game, and Tony’s biography. It supports multiple search terms, keyboard opening, Escape to close, and a no-results state.
+On-site search in `dist/script.js` searches the apps, blog, and Tony’s biography. It supports multiple search terms, keyboard opening, Escape to close, and a no-results state.
 
 ## Edit content
 
@@ -26,6 +26,10 @@ On-site search in `dist/script.js` searches the apps, Lúcifer game, and Tony’
 - `dist/assets/solar-wind-hero.webp`: original generated hero artwork.
 
 Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault (released November 6, 2026) shows its app icon, `dist/assets/dad-jokes-vault-icon.webp`, and links to its App Store listing. Contact details have not been supplied.
+
+blue-db (the Mac database client) is the featured card at the top of the work section. Its signed, notarized DMG is served from `dist/blue-db/`, and `/blue-db/download` redirects to the current version (see `netlify.toml`). To ship a new version, add the new DMG, point the redirect at it, and update the version line on the card.
+
+Lúcifer is hidden from the homepage, search and sitemap. `/lucifer/` still works for existing links and is marked noindex.
 
 The biography, search index, and structured metadata include Purdue University and Florida. The closing motto is `while(alive) { keepLearning() }`.
 
