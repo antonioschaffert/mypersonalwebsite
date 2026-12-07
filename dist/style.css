@@ -28,3 +28,9 @@
 .about-photo{margin:45px 0 0;max-width:420px}.about-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:5px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 #2a2133;transition:transform .35s}.about-photo:hover img{transform:rotate(0)}.about-photo figcaption{font-size:11px;letter-spacing:1px;color:#b497c9;margin-top:18px}
 @media(max-width:700px){.about-photo{margin-top:30px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.about-photo img{transform:none}}
+
+/* blue-db: logo tile beside the wordmark. */
+.bluedb-word{white-space:nowrap;font-size:clamp(56px,5.6vw,96px);letter-spacing:-5px}.bluedb-art{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,60px)}.bluedb-logo{width:clamp(130px,14vw,210px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:8px 8px 0 #0b4f66,0 18px 40px #0b4f6655;transform:rotate(5deg);transition:transform .35s}.project-feature:hover .bluedb-logo{transform:rotate(0) scale(1.03)}
+@media(max-width:1050px){.bluedb-word{font-size:64px;letter-spacing:-4px}.bluedb-logo{width:120px}}
+@media(max-width:700px){.bluedb-art{gap:16px}.bluedb-word{font-size:40px;letter-spacing:-2.5px}.bluedb-query{font-size:11px;padding:9px 11px}.bluedb-query span{font-size:10px}.bluedb-logo{width:96px;box-shadow:5px 5px 0 #0b4f66}}
+@media(prefers-reduced-motion:reduce){.bluedb-logo{transform:none}}
