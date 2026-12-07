@@ -1,0 +1,2 @@
+# Always points at the latest blue-db DMG. Bump when adding a new version.
+/blue-db/download  /blue-db/blue-db-0.1.0-macos.dmg  302

@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Unlisted pages: reachable by link, kept out of search indexes.
+/lazy-monitor
+  X-Robots-Tag: noindex, nofollow
+/lazy-monitor/*
+  X-Robots-Tag: noindex, nofollow
+/lucifer
+  X-Robots-Tag: noindex, nofollow
+/lucifer/*
+  X-Robots-Tag: noindex, nofollow
+
+# blue-db DMGs are versioned, so they can be cached forever.
+/blue-db/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=31536000, immutable

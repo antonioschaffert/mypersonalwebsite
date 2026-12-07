@@ -1,53 +1,5 @@
 [build]
   publish = "dist"
 
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-# Keep the lazy-monitor download page and its files out of search indexes.
-# X-Robots-Tag also covers the raw .py/.zip/.sh/.ps1, which can't carry a meta tag.
-[[headers]]
-  for = "/lazy-monitor/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/lazy-monitor"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-# Lúcifer is hidden from the homepage: keep /lucifer/ working for old links,
-# but out of search indexes.
-[[headers]]
-  for = "/lucifer/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/lucifer"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-# blue-db downloads. /blue-db/download always points at the latest DMG;
-# bump the target when a new version is added.
-[[redirects]]
-  from = "/blue-db/download"
-  to = "/blue-db/blue-db-0.1.0-macos.dmg"
-  status = 302
-
-[[headers]]
-  for = "/blue-db/*.dmg"
-  [headers.values]
-    Content-Type = "application/x-apple-diskimage"
-    Content-Disposition = "attachment"
-    Cache-Control = "public, max-age=31536000, immutable"
+# Headers and redirects live in dist/_headers and dist/_redirects: Netlify
+# reads those from the published folder whatever the site's base directory is.

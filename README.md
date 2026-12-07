@@ -27,7 +27,7 @@ On-site search in `dist/script.js` searches the apps, blog, and Tony’s biograp
 
 Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault (released November 6, 2026) shows its app icon, `dist/assets/dad-jokes-vault-icon.webp`, and links to its App Store listing. Contact details have not been supplied.
 
-blue-db (the Mac database client) is the featured card at the top of the work section. Its signed, notarized DMG is served from `dist/blue-db/`, and `/blue-db/download` redirects to the current version (see `netlify.toml`). To ship a new version, add the new DMG, point the redirect at it, and update the version line on the card.
+blue-db (the Mac database client) is the featured card at the top of the work section. Its signed, notarized DMG is served from `dist/blue-db/`, and `/blue-db/download` redirects to the current version (see `dist/_redirects`). To ship a new version, add the new DMG, point the redirect at it, and update the version line on the card.
 
 Lúcifer is hidden from the homepage, search and sitemap. `/lucifer/` still works for existing links and is marked noindex.
 
