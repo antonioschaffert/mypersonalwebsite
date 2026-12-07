@@ -34,3 +34,7 @@
 @media(max-width:1050px){.bluedb-word{font-size:64px;letter-spacing:-4px}.bluedb-logo{width:120px}}
 @media(max-width:700px){.bluedb-art{gap:16px}.bluedb-word{font-size:40px;letter-spacing:-2.5px}.bluedb-query{font-size:11px;padding:9px 11px}.bluedb-query span{font-size:10px}.bluedb-logo{width:96px;box-shadow:5px 5px 0 #0b4f66}}
 @media(prefers-reduced-motion:reduce){.bluedb-logo{transform:none}}
+
+/* About: four family notes fit in one row on desktop, two by two on small screens. */
+.about .personal-notes{display:grid;grid-template-columns:repeat(4,max-content);gap:24px 44px}
+@media(max-width:1050px){.about .personal-notes{grid-template-columns:repeat(2,max-content);gap:24px 40px}}
