@@ -1,0 +1,67 @@
+/* Homepage motion. Pairs with /motion.js; page-to-page transitions live in /style.css. */
+
+/* ---------- 1. Screens that open up ---------- */
+.viewer{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#16101a;overflow:hidden}
+.viewer::backdrop{background:none;backdrop-filter:none}
+.viewer-flood{position:absolute;inset:0;background:var(--flood)}
+.viewer-track{--h:min(76dvh,860px);--w:min(calc(var(--h)*.4622),74vw);position:absolute;inset:0;display:flex;align-items:center;gap:clamp(22px,5vw,72px);padding-inline:calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.viewer-track::-webkit-scrollbar{display:none}
+.viewer-shot{flex:0 0 var(--w);scroll-snap-align:center;border:0;padding:0;background:none;border-radius:clamp(20px,3vw,34px);transition:opacity .3s,scale .3s;opacity:.5;scale:.9}
+.viewer-shot[aria-current=true]{opacity:1;scale:1;cursor:default}
+.viewer-shot img{display:block;width:100%;height:auto;border-radius:inherit;box-shadow:0 30px 70px #17102459}
+.viewer-shot:focus-visible,.viewer-bar :focus-visible{outline-color:#16101a}
+.viewer-bar{position:absolute;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;gap:20px;pointer-events:none}
+.viewer-bar>*{pointer-events:auto}
+.viewer-bar.top{top:max(18px,env(safe-area-inset-top))}
+.viewer-bar.bottom{bottom:max(20px,env(safe-area-inset-bottom))}
+.viewer-name{font-size:22px;font-weight:600;letter-spacing:-.7px}
+.viewer-close{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:#16101a;color:#fff}
+.viewer-close svg{width:20px;height:20px}
+.viewer-caption{margin:0;font-size:15px;line-height:1.45;max-width:34ch}
+.viewer-store{font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.viewer-store:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.viewer-track{--h:min(70dvh,680px)}.viewer-caption{font-size:13px;max-width:22ch}.viewer-store{font-size:14px}}
+
+::view-transition-group(flood),::view-transition-group(shot-0),::view-transition-group(shot-1),::view-transition-group(shot-2){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+::view-transition-group(flood){overflow:clip;border-radius:5px}
+::view-transition-old(flood),::view-transition-new(flood){animation:none;width:100%;height:100%;object-fit:fill}
+/* Only the empty color plane stretches, never the card's own text. */
+.viewer-opening::view-transition-old(flood),.viewer-closing::view-transition-new(flood){opacity:0}
+.viewer-closing::view-transition-new(flood){animation:vt-in .22s .3s both}
+.viewer-closing::view-transition-old(flood){animation:vt-out .22s .3s both}
+::view-transition-old(shot-0),::view-transition-new(shot-0),::view-transition-old(shot-1),::view-transition-new(shot-1),::view-transition-old(shot-2),::view-transition-new(shot-2){width:100%;height:100%}
+.viewer-opening::view-transition-new(viewer-bar-0),.viewer-opening::view-transition-new(viewer-bar-1){animation:vt-in .25s .34s both}
+.viewer-closing::view-transition-old(viewer-bar-0),.viewer-closing::view-transition-old(viewer-bar-1){animation:vt-out .1s both}
+
+/* A card with no screenshots on its face: the icon steps aside and the screens rise out of the color. */
+.viewer-opening::view-transition-old(card-icon){animation:icon-out .2s both}
+.viewer-closing::view-transition-new(card-icon){animation:vt-in .22s .3s both}
+.viewer-opening::view-transition-new(shot-0):only-child{animation:shot-up .45s .14s cubic-bezier(.3,.9,.25,1) both}
+.viewer-opening::view-transition-new(shot-1):only-child{animation:shot-up .45s .2s cubic-bezier(.3,.9,.25,1) both}
+.viewer-opening::view-transition-new(shot-2):only-child{animation:shot-up .45s .26s cubic-bezier(.3,.9,.25,1) both}
+.viewer-closing::view-transition-old(shot-0):only-child,.viewer-closing::view-transition-old(shot-1):only-child,.viewer-closing::view-transition-old(shot-2):only-child{animation:vt-out .14s both}
+@keyframes shot-up{from{opacity:0;transform:translateY(90px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes icon-out{to{opacity:0;transform:scale(1.25)}}
+
+/* ---------- 2. Solar wind ---------- */
+.wind-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.wind-ready .wind-layer{opacity:1}
+.wind-shade{position:absolute;inset:0}
+.landing{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#work-title .muted.lit{background:linear-gradient(90deg,#ffa679,#ff736f 45%,#bb8df7 95%);background-clip:text;-webkit-background-clip:text;animation:ember 2.6s ease-out both}
+@keyframes ember{0%{color:#84818f}14%{color:transparent}45%{color:transparent}100%{color:#84818f}}
+
+/* ---------- 3. Blue ---------- */
+.blue-floor{position:fixed;left:0;top:0;width:100%;height:0;z-index:5;pointer-events:none}
+.blue-line,.blue-trail{position:absolute;top:-1px;height:1px}
+.blue-line{left:5%;right:5%;background:var(--line)}
+.blue-trail{left:5%;width:100px;height:2px;top:-2px;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#37dcf5)}
+.blue-dog{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s}
+@media(max-width:700px){.blue-line,.blue-trail{left:6%}.blue-line{right:6%}}
+.blue-on .life-motto .ch{visibility:hidden}
+.blue-on .life-motto .ch.on{visibility:visible}
+.blue-on .life-motto .ch.tip{box-shadow:.14em 0 0 #37dcf5}
+.blue-on .life-motto.done .ch.tip{animation:tip 1.1s steps(1) infinite}
+@keyframes tip{50%{box-shadow:none}}
+
+@media print{.blue-floor{display:none}}

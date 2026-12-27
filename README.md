@@ -23,15 +23,27 @@ On-site search in `dist/script.js` searches the apps, blog, and Tony’s biograp
 - `dist/index.html`: biography, project descriptions, metadata, structured data.
 - `dist/style.css`: responsive visual design.
 - `dist/script.js`: local search index and interactions.
+- `dist/motion.js` and `dist/motion.css`: homepage motion (see Motion below).
 - `dist/assets/solar-wind-hero.webp`: original generated hero artwork.
 
-Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault (released November 6, 2026) shows its app icon, `dist/assets/dad-jokes-vault-icon.webp`, and links to its App Store listing. Contact details have not been supplied.
+Total Chaos and Devprompt use verified App Store links and actual listing screenshots, stored locally as optimized WebP images. Each screenshot opens at a larger size. Dad Jokes Vault (released November 6, 2026) shows its app icon, `dist/assets/dad-jokes-vault-icon.webp`; clicking it opens three App Store screenshots. Contact details have not been supplied.
 
 blue-db (the Mac database client) is the featured card at the top of the work section. Its signed, notarized DMG is served from `dist/blue-db/`, and `/blue-db/download` redirects to the current version (see `dist/_redirects`). To ship a new version, add the new DMG, point the redirect at it, and update the version line on the card.
 
 Lúcifer is hidden from the homepage, search and sitemap. `/lucifer/` still works for existing links and is marked noindex.
 
 The biography, search index, and structured metadata include Purdue University and Florida. The closing motto is `while(alive) { keepLearning() }`.
+
+## Motion
+
+Plain CSS and JavaScript, no libraries. The page is complete without it, and it all stays still when the visitor has reduced motion turned on.
+
+- **Screenshot viewer.** Clicking an app screenshot opens it in place, using view transitions where the browser has them. A card that shows only an icon can list its screenshots in a `<template class="card-screens">`, as Dad Jokes Vault does. Up to three per card are animated.
+- **Solar wind.** The strands' directions are read from `solar-wind-hero.webp` in the browser, so replacing that image keeps the effect working. Skipped for visitors with data saver on.
+- **Blue.** Walks along the bottom of the page as you scroll, hides if he stops on top of text, and lies down on the footer line. The motto types itself out once.
+- **Page transitions** between the homepage and the blog are at the end of `dist/style.css`.
+
+The first prototype, with on/off switches, is on the `motion-sample` branch.
 
 ## Local preview
 
@@ -51,7 +63,7 @@ Retrieved September 21, 2026 from Apple’s App Store listings and verified agai
 
 - [Total Chaos](https://apps.apple.com/us/app/total-chaos/id6760237060): home and live trivia question screens.
 - [Devprompt](https://apps.apple.com/us/app/devprompt/id6809673786): Today and question detail screens.
-- [Dad Jokes Vault](https://apps.apple.com/us/app/dad-jokes-vault/id6811734652): link verified November 21, 2026. The icon comes from the app's own source (`assets/icon.png`), resized to 512 × 512 WebP.
+- [Dad Jokes Vault](https://apps.apple.com/us/app/dad-jokes-vault/id6811734652): link verified November 21, 2026. The icon comes from the app's own source (`assets/icon.png`), resized to 512 × 512 WebP. Joke, punchline and category screenshots retrieved December 27, 2026.
 
 The screenshots were resized to 642 × 1389 and converted to WebP for loading performance; their content was not altered. These are app screenshots, not generated mockups.
 

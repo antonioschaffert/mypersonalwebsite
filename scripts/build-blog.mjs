@@ -199,7 +199,7 @@ function postPage(post, lang) {
     <section class="post-hero section-wrap" aria-labelledby="post-title">
       <div class="post-hero-copy">
         <p class="eyebrow"><a href="/blogs/${lang}/">${t.blog.toUpperCase()}</a><span aria-hidden="true"> / </span>${p.tags.join(' · ')} · <time datetime="${post.date}">${formatDate(post.date, lang)}</time></p>
-        <h1 id="post-title" aria-label="${esc(p.title)}">${esc(p.headline[0])}<br>${esc(p.headline[1])}<span class="wonderful">${esc(p.headline[2])}</span></h1>
+        <h1 id="post-title" style="view-transition-name:post-${post.slug};view-transition-class:post-title" aria-label="${esc(p.title)}">${esc(p.headline[0])}<br>${esc(p.headline[1])}<span class="wonderful">${esc(p.headline[2])}</span></h1>
         <p class="post-lead">${esc(p.lead(count))}</p>
         <div class="post-actions">
           <button class="button button-white" type="button" hidden data-copy-all><span>${t.copyAll(count)}</span> ${copyIcon}</button>
@@ -258,7 +258,7 @@ function indexPage(posts, lang) {
   const cards = posts.map((post, i) => {
     const p = post.text[lang];
     return `
-        <li><a class="post-card" href="/blogs/${lang}/${post.slug}/"><span class="post-card-meta mono">${pad(i + 1)} / <time datetime="${post.date}">${formatDate(post.date, lang)}</time> · ${p.tags.join(' · ')}</span><span class="post-card-title">${esc(p.title)}</span><span class="post-card-text">${esc(p.card)}</span><span class="post-card-cta">${t.read} ${arrow}</span></a></li>`;
+        <li><a class="post-card" href="/blogs/${lang}/${post.slug}/"><span class="post-card-meta mono">${pad(i + 1)} / <time datetime="${post.date}">${formatDate(post.date, lang)}</time> · ${p.tags.join(' · ')}</span><span class="post-card-title" style="view-transition-name:post-${post.slug};view-transition-class:post-title">${esc(p.title)}</span><span class="post-card-text">${esc(p.card)}</span><span class="post-card-cta">${t.read} ${arrow}</span></a></li>`;
   }).join('');
   return `${head({ lang, title: t.blogTitle, description: t.blogDescription, path, altPath, type: 'website', jsonLd })}
 <body>
@@ -290,7 +290,7 @@ const posts = [];
 for (const file of postFiles) posts.push((await import(pathToFileURL(join(root, 'blog', file)))).default);
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
-const urls = ['/', '/lucifer/'];
+const urls = ['/'];   // /lucifer/ is unlisted on purpose
 for (const lang of LANGS) {
   write(`blogs/${lang}/index.html`, indexPage(posts, lang));
   urls.push(`/blogs/${lang}/`);
