@@ -34,7 +34,11 @@
     @keyframes caret{50%{opacity:0}}
     .ny button{pointer-events:auto;background:none;border:1px solid #3a3842;border-radius:5px;color:#c9c7cf;font-size:14px;min-height:44px;padding:0 18px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
     .ny button:hover{color:#fff;border-color:#6d6a78}
+    .ny .after{display:flex;align-items:center;gap:14px}
+    .ny .after p{margin:0;color:#a5a2ad;font-size:14px;opacity:0;transition:opacity .4s .5s}
     .ny.is-done button{opacity:1;visibility:visible}
+    .ny.is-done .after p{opacity:1}
+    @media(prefers-reduced-motion:reduce){.ny .after p{display:none}}
     @media(max-width:700px){.ny{height:calc(100svh - 80px)}#scene{top:-80px;height:calc(100% + 80px)}.ny h1{font-size:clamp(30px,9.4vw,46px)}.ny h1 .two::before{content:'\A'}}
   </style>
   <script src="/pages.js" defer></script>
@@ -49,7 +53,7 @@
     <canvas id="scene" role="img" aria-label="A neon sign says 2026. Blue, a neon golden retriever, grabs a loose tube and pulls until the 6 becomes a 7."></canvas>
     <div class="ny-words">
       <h1 aria-label="Happy 2027. Stay curious."><span class="full" aria-hidden="true"><span>Happy 2027.</span><span class="two">Stay curious.</span><i class="caret"></i></span><span class="live" aria-hidden="true"></span></h1>
-      <button type="button" id="again">Play it again</button>
+      <div class="after"><button type="button" id="again">Play it again</button><p>or pull a number</p></div>
     </div>
   </main>
 </body>
