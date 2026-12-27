@@ -293,7 +293,7 @@ const posts = [];
 for (const file of postFiles) posts.push((await import(pathToFileURL(join(root, 'blog', file)))).default);
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
-const urls = ['/', '/effects/', ...effects.map(fx => `/effects/${fx.slug}/`)];   // /lucifer/ is unlisted on purpose
+const urls = ['/', '/2027/', '/effects/', ...effects.map(fx => `/effects/${fx.slug}/`)];   // /lucifer/ is unlisted on purpose
 for (const lang of LANGS) {
   write(`blogs/${lang}/index.html`, indexPage(posts, lang));
   urls.push(`/blogs/${lang}/`);

@@ -62,6 +62,10 @@ node scripts/build-effects.mjs && node scripts/build-blog.mjs
 
 `dist/pages.js` is on every page. It lets a click land while one page is still turning into the next.
 
+## New Year page
+
+`/2027/` is a short scene: Blue pulls the loose tube of a neon 2026 until the 6 becomes a 7, then a message types itself. Everything is in `dist/2027/`: the page and its words in `index.html`, the drawing and timing in `scene.js`. The dog is a copy of the one in `dist/motion.js` with three extra poses. `card.jpg` is the picture shown when someone shares the link.
+
 ## Local preview
 
 ```sh

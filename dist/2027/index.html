@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Happy 2027 | Tony Schaffert</title>
+  <meta name="description" content="A New Year message from Tony, with some help from Blue, the golden retriever.">
+  <link rel="canonical" href="https://tonyschaffert.com/2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy 2027">
+  <meta property="og:description" content="Blue had some trouble with the sign.">
+  <meta property="og:url" content="https://tonyschaffert.com/2027/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/2027/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body{overflow-x:hidden}
+    .ny{position:relative;height:calc(100svh - 100px);min-height:520px}
+    #scene{position:absolute;left:0;top:-100px;width:100%;height:calc(100% + 100px);display:block;touch-action:manipulation}
+    .ny-words{position:absolute;left:0;right:0;top:var(--words,70%);display:flex;flex-direction:column;align-items:center;gap:20px;pointer-events:none}
+    .ny h1{display:grid;margin:0;font:400 clamp(30px,4.3vw,62px)/1.3 'JetBrains Mono',monospace;letter-spacing:-.045em}
+    .ny h1>span{grid-area:1/1;white-space:pre}
+    .ny .two::before{content:' '}
+    .ny .full{visibility:hidden}
+    .site-header{border-color:transparent}
+    .ny .caret{display:inline-block;width:.08em;height:1.02em;margin-left:.08em;vertical-align:-.17em;background:#37dcf5}
+    .ny .caret.rest{animation:caret 1.06s steps(1) infinite}
+    @keyframes caret{50%{opacity:0}}
+    .ny button{pointer-events:auto;background:none;border:1px solid #3a3842;border-radius:5px;color:#c9c7cf;font-size:14px;min-height:44px;padding:0 18px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+    .ny button:hover{color:#fff;border-color:#6d6a78}
+    .ny.is-done button{opacity:1;visibility:visible}
+    @media(max-width:700px){.ny{height:calc(100svh - 80px)}#scene{top:-80px;height:calc(100% + 80px)}.ny h1{font-size:clamp(30px,9.4vw,46px)}.ny h1 .two::before{content:'\A'}}
+  </style>
+  <script src="/pages.js" defer></script>
+  <script src="/2027/scene.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="ny">
+    <canvas id="scene" role="img" aria-label="A neon sign says 2026. Blue, a neon golden retriever, grabs a loose tube and pulls until the 6 becomes a 7."></canvas>
+    <div class="ny-words">
+      <h1 aria-label="Happy 2027. Stay curious."><span class="full" aria-hidden="true"><span>Happy 2027.</span><span class="two">Stay curious.</span><i class="caret"></i></span><span class="live" aria-hidden="true"></span></h1>
+      <button type="button" id="again">Play it again</button>
+    </div>
+  </main>
+</body>
+</html>
