@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Punchline: Slam-in punchline text effect | Tony Schaffert</title>
+  <meta name="description" content="Setup, pause, impact. Slam-in punchline text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/punchline/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Punchline: Slam-in punchline text effect">
+  <meta property="og:description" content="Setup, pause, impact. Slam-in punchline text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/punchline/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/punchline/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Punchline","description":"The setup waits a beat. Then the punchline lands a word at a time, and the setup jumps with every hit. The last word hits hardest. Put a | between the two.","url":"https://tonyschaffert.com/effects/punchline/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="punchline" data-fn="punchline" data-kind="text" data-start="{&quot;color&quot;:&quot;#d3156a&quot;}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#ffe07a;--ink:#16101a;--k:0.46;view-transition-name:fx-punchline;view-transition-class:fx-stage"><div class="fx-text" id="fx" data-fx="punchline">Why did the student eat his homework? | The teacher said it was a piece of cake.</div></div>
+      <div class="fx-panel">
+        <h1>Punchline</h1>
+        <p class="fx-line">Setup, pause, impact.</p>
+        <form class="fx-controls" aria-label="Adjust Punchline" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Why did the student eat his homework? | The teacher said it was a piece of cake." maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-beat"><span>Pause before</span><output for="c-beat">0.9</output><input type="range" id="c-beat" name="beat" min="0" max="3" step="0.1" value="0.9"></label>
+          <label class="ctl ctl-range" for="c-force"><span>Force</span><output for="c-force">1</output><input type="range" id="c-force" name="force" min="0.2" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-color"><span>Punchline</span><input type="color" id="c-color" name="color" value="#d3156a"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/typed-by-hand/" rel="prev" aria-label="Previous: Typed by hand"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Typed by hand</span></a><a href="/effects/solar-wind/" rel="next" aria-label="Next: Solar wind"><span>Solar wind</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>The setup waits a beat. Then the punchline lands a word at a time, and the setup jumps with every hit. The last word hits hardest. Put a | between the two.</p><p class="fx-tip">Press Replay for the drum roll.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 3.3 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/punchline/punchline.js" download>Download punchline.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Punchline, by Tony Schaffert. https://tonyschaffert.com/effects/punchline/
+// A text effect in one file. Nothing to install.
+//
+//   import punchline from './punchline.js'
+//   const fx = punchline(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { color: '#ff4f9a', beat: 0.9, force: 1, every: 0 };
+
+export default function punchline(el, options) {
+  let o = { ...defaults, ...options };
+  const kept = [...el.childNodes], [setup, punch = ''] = el.textContent.split('|').map(s =&gt; s.trim());
+  const row = (text, css) =&gt; { const s = document.createElement('span'); s.style.cssText = `display:block;${css}`; s.textContent = text; return s; };
+  const first = row(setup, ''), second = row('', 'margin-top:.35em');
+  const words = punch.split(/\s+/).map((w, i) =&gt; { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;will-change:transform'; s.textContent = w; second.append(i ? ' ' : '', s); return s; });
+  el.replaceChildren(first, second);
+  // Ba dum lands the words. The last one is the tss.
+  const at = i =&gt; o.beat + (i === words.length - 1 ? i * 0.17 + 0.32 : i * 0.17);
+  const land = age =&gt; age &lt; 0 ? 0 : Math.min(1, age / 0.13);
+  const run = loop(el, (t, dt) =&gt; {
+    if (o.every &amp;&amp; dt &amp;&amp; t &gt; o.every) return run.restart();
+    if (!dt) t = 99;
+    let jolt = 0;
+    words.forEach((s, i) =&gt; {
+      const age = t - at(i), k = land(age), big = i === words.length - 1 ? 1.5 : 1;
+      if (age &gt; 0.13) jolt += Math.exp(-(age - 0.13) * 13) * Math.sin((age - 0.13) * 60) * big;
+      const squash = age &gt; 0.13 ? Math.exp(-(age - 0.13) * 9) * Math.cos((age - 0.13) * 30) * 0.24 * o.force * big : 0;
+      const size = 1 + (1 - k * k) * 1.9 * o.force, tilt = (i % 2 ? 1 : -1) * (1 - k) * 0.24 * o.force;
+      s.style.opacity = k ? Math.min(1, k * 1.6) : 0; s.style.color = o.color;
+      s.style.transform = `scale(${(size + squash).toFixed(3)},${(size - squash).toFixed(3)}) rotate(${tilt.toFixed(3)}rad)`;
+    });
+    // Everything on the table jumps when a word lands.
+    first.style.transform = `translateY(${(jolt * 0.05 * o.force).toFixed(3)}em) rotate(${(jolt * 0.006 * o.force).toFixed(4)}rad)`;
+  });
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay() { run.restart(); },
+    destroy() { run.stop(); el.replaceChildren(...kept); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Punchline"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Punchline, by Tony Schaffert. https://tonyschaffert.com/effects/punchline/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import punchline from './punchline.js'</i>
+<i class="c">//   const fx = punchline(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { color: <i class="s">'#ff4f9a'</i>, beat: 0.9, force: 1, every: 0 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> punchline(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options };
+  <i class="k">const</i> kept = [...el.childNodes], [setup, punch = <i class="s">''</i>] = el.textContent.split(<i class="s">'|'</i>).map(s =&gt; s.trim());
+  <i class="k">const</i> row = (text, css) =&gt; { <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>); s.style.cssText = <i class="s">`display:block;${css}`</i>; s.textContent = text; <i class="k">return</i> s; };
+  <i class="k">const</i> first = row(setup, <i class="s">''</i>), second = row(<i class="s">''</i>, <i class="s">'margin-top:.35em'</i>);
+  <i class="k">const</i> words = punch.split(/\s+/).map((w, i) =&gt; { <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>); s.style.cssText = <i class="s">'display:inline-block;will-change:transform'</i>; s.textContent = w; second.append(i ? <i class="s">' '</i> : <i class="s">''</i>, s); <i class="k">return</i> s; });
+  el.replaceChildren(first, second);
+  <i class="c">// Ba dum lands the words. The last one is the tss.</i>
+  <i class="k">const</i> at = i =&gt; o.beat + (i === words.length - 1 ? i * 0.17 + 0.32 : i * 0.17);
+  <i class="k">const</i> land = age =&gt; age &lt; 0 ? 0 : Math.min(1, age / 0.13);
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (o.every &amp;&amp; dt &amp;&amp; t &gt; o.every) <i class="k">return</i> run.restart();
+    <i class="k">if</i> (!dt) t = 99;
+    <i class="k">let</i> jolt = 0;
+    words.forEach((s, i) =&gt; {
+      <i class="k">const</i> age = t - at(i), k = land(age), big = i === words.length - 1 ? 1.5 : 1;
+      <i class="k">if</i> (age &gt; 0.13) jolt += Math.exp(-(age - 0.13) * 13) * Math.sin((age - 0.13) * 60) * big;
+      <i class="k">const</i> squash = age &gt; 0.13 ? Math.exp(-(age - 0.13) * 9) * Math.cos((age - 0.13) * 30) * 0.24 * o.force * big : 0;
+      <i class="k">const</i> size = 1 + (1 - k * k) * 1.9 * o.force, tilt = (i % 2 ? 1 : -1) * (1 - k) * 0.24 * o.force;
+      s.style.opacity = k ? Math.min(1, k * 1.6) : 0; s.style.color = o.color;
+      s.style.transform = <i class="s">`scale(${(size + squash).toFixed(3)},${(size - squash).toFixed(3)}) rotate(${tilt.toFixed(3)}rad)`</i>;
+    });
+    <i class="c">// Everything on the table jumps when a word lands.</i>
+    first.style.transform = <i class="s">`translateY(${(jolt * 0.05 * o.force).toFixed(3)}em) rotate(${(jolt * 0.006 * o.force).toFixed(4)}rad)`</i>;
+  });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay() { run.restart(); },
+    destroy() { run.stop(); el.replaceChildren(...kept); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

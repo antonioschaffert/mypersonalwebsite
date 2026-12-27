@@ -1,0 +1,108 @@
+/* /effects/ pages. Loads after /style.css and /blogs/blog.css. Hand-written; the pages come from scripts/build-effects.mjs. */
+.fx-head{padding-top:70px;padding-bottom:34px}
+.fx-head h1{font-size:clamp(46px,7vw,108px);line-height:1.02;font-weight:550;letter-spacing:-.055em;margin:0 0 22px;max-width:12ch}
+.fx-head>p{font-size:19px;line-height:1.6;color:#aeabb8;max-width:46ch;margin:0}
+.fx-filter{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:46px;font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:-.03em}
+.fx-filter a{font-size:inherit;color:#84818f;padding:6px 0}
+.fx-filter a:hover{color:var(--text)}
+.fx-filter a[aria-current=true]{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-color:var(--accent)}
+
+.wall-section{padding-top:26px;padding-bottom:54px;scroll-margin-top:10px}
+.wall-section:last-of-type{padding-bottom:110px}
+.wall-section h2{font-size:22px;letter-spacing:-.6px;margin:0 0 18px}
+.wall-section[hidden]{display:none}
+.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{min-width:0}
+.tile.is-wide{grid-column:span 2}
+.tile a{display:block;position:relative;height:clamp(270px,25vw,380px);border-radius:5px}
+.tile-stage{position:absolute;inset:0;overflow:hidden;border-radius:5px;background:var(--stage);color:var(--ink);display:grid;place-items:center}
+.tile-name{position:absolute;left:0;bottom:0;z-index:2;background:var(--bg);padding:11px 18px 0 0;border-radius:0 5px 0 0;font-size:17px;font-weight:550;letter-spacing:-.3px;line-height:1.4}
+.tile a:hover .tile-name{color:var(--accent)}
+.tile a:focus-visible{outline-offset:4px}
+
+/* The effects themselves sit in these two boxes, on the wall and on their own page. */
+.fx-back{position:absolute;inset:0;display:block}
+.fx-text{display:block;font-weight:800;letter-spacing:-.05em;line-height:1.08;text-align:center;font-size:calc(clamp(52px,6.4vw,104px)*var(--k));max-width:92%}
+.fx-text.is-mono{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:-.03em;text-align:left;width:86%;max-width:none;line-height:1.35;min-height:2.7em}
+.fx-text.is-raised{margin-bottom:.8em}
+.stage .fx-text{font-size:calc(clamp(60px,10vw,180px)*var(--k))}
+
+/* One effect: the stage and its controls share the first screen, so every change is visible as it happens. */
+.fx-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:clamp(560px,calc(100vh - 176px),860px)}
+.stage{position:relative;overflow:hidden;background:var(--stage);color:var(--ink);display:grid;place-items:center}
+.fx-panel{padding:34px max(5vw,28px) 34px 34px;align-self:center}
+.fx-panel h1{font-size:38px;line-height:1.08;font-weight:550;letter-spacing:-.045em;margin:0 0 8px}
+.fx-line{font-size:17px;line-height:1.5;color:#a8a2b3;margin:0 0 26px}
+.fx-controls{display:grid;gap:15px}
+.fx-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:#c9c7cf}
+.fx-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.fx-bar a:hover{color:#fff}
+.fx-step{display:flex;gap:30px}
+.fx-about{padding-top:58px;padding-bottom:62px}
+.fx-about p{font-size:clamp(20px,1.9vw,27px);line-height:1.5;letter-spacing:-.35px;color:#d9d5e0;margin:0;max-width:44ch}
+.fx-about .fx-tip{color:var(--accent);margin-top:18px}
+
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;font-size:15px;color:#c9c5d1}
+.ctl input[type=range]{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:var(--accent)}
+.ctl output{font-variant-numeric:tabular-nums;color:#93919d}
+.ctl input[type=color]{width:52px;height:34px;padding:0;border:1px solid #4b4259;border-radius:5px;background:none;cursor:pointer}
+.ctl input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.ctl input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+.ctl input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.ctl-text{grid-template-columns:1fr;gap:8px}
+.ctl-text input{width:100%;background:#0b0a10;border:1px solid #4b4259;border-radius:6px;padding:12px 14px;color:#fff;font-size:16px}
+.fx-actions{display:flex;gap:12px;margin-top:8px}
+.fx-actions .button{margin:0;min-height:46px;color:var(--text);cursor:pointer}
+
+.fx-code{background:#101014;border-top:1px solid var(--line);padding-top:72px;padding-bottom:84px}
+.fx-code h2{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.04em}
+.fx-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:70px}
+.fx-steps li{min-width:0}
+.fx-steps h3{font-size:22px;font-weight:500;letter-spacing:-.6px;margin:0 0 8px}
+.fx-steps p{color:#a29daa;font-size:15px;margin:0 0 20px}
+.fx-steps .post-actions{flex-direction:column;align-items:flex-start}
+.fx-code .button{gap:16px}
+.fx-steps .copy-btn{min-height:44px}
+.fx-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+.fx-tabs button{background:none;border:0;padding:10px 0;min-height:44px;color:#93919d;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.fx-tabs button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+.fx-use{position:relative}
+.fx-use .copy-btn{position:absolute;top:14px;right:0;background:#101014}
+.fx-use pre,.fx-source pre{margin:0;padding:20px 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.75;color:#d9d6e0;tab-size:2}
+.fx-code code{font-family:inherit}
+.fx-code .share-line{margin-top:46px}
+.fx-source{margin-top:38px;border-top:1px solid var(--line)}
+.fx-source summary{cursor:pointer;padding:18px 0;font-size:15px;color:#c9c7cf}
+.fx-source summary:hover{color:#fff}
+.fx-source pre{max-height:640px;overflow:auto;padding:0 0 20px}
+.fx-source i{font-style:normal}
+.fx-source .c{color:#8a8794}.fx-source .s{color:#e8fb70}.fx-source .k{color:#c5a7ff}
+
+@media(max-width:1050px){
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile a{height:300px}
+  .fx-steps{grid-template-columns:1fr;gap:46px}
+  /* The stage stays pinned while the controls scroll under it. */
+  .fx-top{display:block}
+  .stage{position:sticky;top:0;z-index:2;height:46svh;min-height:280px}
+  .fx-panel{padding:30px 5% 40px}
+}
+@media(max-width:700px){
+  .fx-head{padding-top:44px;padding-bottom:18px}
+  .fx-head>p{font-size:17px}
+  .fx-filter{margin-top:30px;gap:4px 22px}
+  .wall{grid-template-columns:1fr;gap:12px}
+  .tile.is-wide{grid-column:auto}
+  .tile a{height:250px}
+  .fx-text{font-size:calc(17vw*var(--k))}
+  .stage .fx-text{font-size:calc(18vw*var(--k))}
+  .fx-panel{padding-left:6%;padding-right:6%}
+  .fx-panel h1{font-size:34px}
+  .ctl input[type=range]{height:34px}
+  .fx-step>a>span{display:none}
+  .fx-step{gap:18px}
+  .fx-step a{min-width:44px;justify-content:center}
+  .fx-about{padding-top:40px;padding-bottom:44px}
+  .fx-code{padding-top:52px;padding-bottom:58px}
+  .fx-use pre{font-size:12.5px;padding-top:70px}
+}

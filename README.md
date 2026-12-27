@@ -45,6 +45,23 @@ Plain CSS and JavaScript, no libraries. The page is complete without it, and it 
 
 The first prototype, with on/off switches, is on the `motion-sample` branch.
 
+## Effects library
+
+`/effects/` is a browsable wall of background and text effects that anyone can copy. Each one has its own page with live controls, a download, and HTML and React code that carries the chosen settings. All of them are original.
+
+- `effects/src/<slug>.js`: one effect. It exports `defaults` and a function that takes an element and options, and returns `set`, `destroy` and sometimes `replay`. The first line names the shared pieces it needs from `effects/parts/`.
+- `effects/catalog.mjs`: names, copy, colors, controls and search keywords. An effect appears on the site once it is listed here.
+- `dist/effects/effects.css` and `dist/effects/lab.js`: the gallery itself, edited by hand.
+- `dist/effects/<slug>/card.jpg`: the 1200 x 630 picture shown when someone shares the link. It is a screenshot, so retake it if the effect changes. Without one, the page simply has no preview picture.
+
+After any change, rebuild the pages, search entries and sitemap, then commit the output:
+
+```sh
+node scripts/build-effects.mjs && node scripts/build-blog.mjs
+```
+
+`dist/pages.js` is on every page. It lets a click land while one page is still turning into the next.
+
 ## Local preview
 
 ```sh

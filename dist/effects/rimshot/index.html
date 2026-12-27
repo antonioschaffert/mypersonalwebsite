@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Rimshot: Halftone dot wave background | Tony Schaffert</title>
+  <meta name="description" content="Ba dum tss, in dots. Halftone dot wave background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/rimshot/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rimshot: Halftone dot wave background">
+  <meta property="og:description" content="Ba dum tss, in dots. Halftone dot wave background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/rimshot/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/rimshot/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rimshot","description":"Two drum hits and a cymbal roll across a field of dots, right on the beat. The cymbal shivers as it spreads.","url":"https://tonyschaffert.com/effects/rimshot/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="rimshot" data-fn="rimshot" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#e8fb70;--ink:#16101a;--k:1;view-transition-name:fx-rimshot;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="rimshot"></div></div>
+      <div class="fx-panel">
+        <h1>Rimshot</h1>
+        <p class="fx-line">Ba dum tss, in dots.</p>
+        <form class="fx-controls" aria-label="Adjust Rimshot" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-gap"><span>Spacing</span><output for="c-gap">26</output><input type="range" id="c-gap" name="gap" min="14" max="60" step="1" value="26"></label>
+          <label class="ctl ctl-range" for="c-dotSize"><span>Dot size</span><output for="c-dotSize">0.34</output><input type="range" id="c-dotSize" name="dotSize" min="0.1" max="0.9" step="0.02" value="0.34"></label>
+          <label class="ctl ctl-range" for="c-power"><span>Power</span><output for="c-power">1</output><input type="range" id="c-power" name="power" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-every"><span>Seconds between hits</span><output for="c-every">3.4</output><input type="range" id="c-every" name="every" min="1.4" max="8" step="0.2" value="3.4"></label>
+          <label class="ctl ctl-color" for="c-background"><span>Background</span><input type="color" id="c-background" name="background" value="#e8fb70"></label>
+          <label class="ctl ctl-color" for="c-dot"><span>Dots</span><input type="color" id="c-dot" name="dot" value="#16101a"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/heat-lightning/" rel="prev" aria-label="Previous: Heat lightning"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Heat lightning</span></a><a href="/effects/tide-lines/" rel="next" aria-label="Next: Tide lines"><span>Tide lines</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Two drum hits and a cymbal roll across a field of dots, right on the beat. The cymbal shivers as it spreads.</p><p class="fx-tip">Click to hit the cymbal.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 4.9 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/rimshot/rimshot.js" download>Download rimshot.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Rimshot, by Tony Schaffert. https://tonyschaffert.com/effects/rimshot/
+// A background in one file. Nothing to install.
+//
+//   import rimshot from './rimshot.js'
+//   const fx = rimshot(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { background: '#e8fb70', dot: '#16101a', gap: 26, dotSize: 0.34, power: 1, every: 3.4 };
+
+export default function rimshot(el, options) {
+  let o = { ...defaults, ...options }, W = 0, H = 0, now = 0, next = 0.4;
+  const hits = [];
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); run?.refresh(); });
+  const c = box.canvas.getContext('2d');
+  // Ba (low, left), dum (low, right), tss (wide and shivering, from the middle).
+  const hit = (x, y, at, kind) =&gt; { hits.push({ x, y, at, kind }); if (hits.length &gt; 12) hits.shift(); };
+  const joke = at =&gt; { hit(W * 0.26, H * 0.62, at, 'drum'); hit(W * 0.74, H * 0.62, at + 0.2, 'drum'); hit(W * 0.5, H * 0.4, at + 0.52, 'crash'); };
+  const run = loop(el, (t, dt) =&gt; {
+    now = t;
+    if (!dt) { hits.length = 0; joke(t - 0.95); }
+    else if (t &gt; next) { joke(t); next = t + o.every; }
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    c.fillStyle = o.dot; c.beginPath();
+    const g = o.gap, base = g * o.dotSize * 0.42, reach = Math.hypot(W, H), live = hits.filter(h =&gt; t &gt;= h.at &amp;&amp; t - h.at &lt; 2.4);
+    const cols = Math.ceil(W / g) + 1, rows = Math.ceil(H / g) + 1, ox = (W - (cols - 1) * g) / 2, oy = (H - (rows - 1) * g) / 2;
+    for (let j = 0; j &lt; rows; j++) for (let i = 0; i &lt; cols; i++) {
+      let x = ox + i * g, y = oy + j * g, r = base;
+      for (const h of live) {
+        const age = t - h.at, dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy) || 1, crash = h.kind === 'crash';
+        const front = age * reach * (crash ? 0.62 : 0.4), wide = crash ? g * 4.2 : g * 2.2, k = (d - front) / wide;
+        if (k &gt; 2.4 || k &lt; -5) continue;
+        const swell = Math.exp(-k * k) * Math.exp(-age * (crash ? 1.5 : 2.4)) * o.power;
+        const shiver = crash ? 1 + 0.35 * Math.sin(age * 60 + i * 2.1 + j * 1.7) : 1;
+        r += swell * g * (crash ? 0.42 : 0.5) * shiver;
+        x += dx / d * swell * g * 0.45; y += dy / d * swell * g * 0.45;
+      }
+      r = Math.min(r, g * 0.72);
+      c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832);
+    }
+    c.fill();
+  });
+  const tap = e =&gt; { const b = el.getBoundingClientRect(); hit(e.clientX - b.left, e.clientY - b.top, now, 'crash'); next = now + o.every; };
+  el.addEventListener('pointerdown', tap);
+  box.size();
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointerdown', tap); box.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Rimshot"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Rimshot, by Tony Schaffert. https://tonyschaffert.com/effects/rimshot/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import rimshot from './rimshot.js'</i>
+<i class="c">//   const fx = rimshot(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { background: <i class="s">'#e8fb70'</i>, dot: <i class="s">'#16101a'</i>, gap: 26, dotSize: 0.34, power: 1, every: 3.4 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> rimshot(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 0, H = 0, now = 0, next = 0.4;
+  <i class="k">const</i> hits = [];
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); run?.refresh(); });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="c">// Ba (low, left), dum (low, right), tss (wide and shivering, from the middle).</i>
+  <i class="k">const</i> hit = (x, y, at, kind) =&gt; { hits.push({ x, y, at, kind }); <i class="k">if</i> (hits.length &gt; 12) hits.shift(); };
+  <i class="k">const</i> joke = at =&gt; { hit(W * 0.26, H * 0.62, at, <i class="s">'drum'</i>); hit(W * 0.74, H * 0.62, at + 0.2, <i class="s">'drum'</i>); hit(W * 0.5, H * 0.4, at + 0.52, <i class="s">'crash'</i>); };
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    now = t;
+    <i class="k">if</i> (!dt) { hits.length = 0; joke(t - 0.95); }
+    <i class="k">else</i> <i class="k">if</i> (t &gt; next) { joke(t); next = t + o.every; }
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    c.fillStyle = o.dot; c.beginPath();
+    <i class="k">const</i> g = o.gap, base = g * o.dotSize * 0.42, reach = Math.hypot(W, H), live = hits.filter(h =&gt; t &gt;= h.at &amp;&amp; t - h.at &lt; 2.4);
+    <i class="k">const</i> cols = Math.ceil(W / g) + 1, rows = Math.ceil(H / g) + 1, ox = (W - (cols - 1) * g) / 2, oy = (H - (rows - 1) * g) / 2;
+    <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt; rows; j++) <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; cols; i++) {
+      <i class="k">let</i> x = ox + i * g, y = oy + j * g, r = base;
+      <i class="k">for</i> (<i class="k">const</i> h <i class="k">of</i> live) {
+        <i class="k">const</i> age = t - h.at, dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy) || 1, crash = h.kind === <i class="s">'crash'</i>;
+        <i class="k">const</i> front = age * reach * (crash ? 0.62 : 0.4), wide = crash ? g * 4.2 : g * 2.2, k = (d - front) / wide;
+        <i class="k">if</i> (k &gt; 2.4 || k &lt; -5) continue;
+        <i class="k">const</i> swell = Math.exp(-k * k) * Math.exp(-age * (crash ? 1.5 : 2.4)) * o.power;
+        <i class="k">const</i> shiver = crash ? 1 + 0.35 * Math.sin(age * 60 + i * 2.1 + j * 1.7) : 1;
+        r += swell * g * (crash ? 0.42 : 0.5) * shiver;
+        x += dx / d * swell * g * 0.45; y += dy / d * swell * g * 0.45;
+      }
+      r = Math.min(r, g * 0.72);
+      c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832);
+    }
+    c.fill();
+  });
+  <i class="k">const</i> tap = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); hit(e.clientX - b.left, e.clientY - b.top, now, <i class="s">'crash'</i>); next = now + o.every; };
+  el.addEventListener(<i class="s">'pointerdown'</i>, tap);
+  box.size();
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointerdown'</i>, tap); box.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

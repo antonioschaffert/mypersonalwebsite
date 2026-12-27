@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Solar wind: Animated image background | Tony Schaffert</title>
+  <meta name="description" content="Blows light along the strands of any picture you give it. Animated image background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/solar-wind/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solar wind: Animated image background">
+  <meta property="og:description" content="Blows light along the strands of any picture you give it. Animated image background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/solar-wind/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/solar-wind/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Solar wind","description":"It reads which way the strands run, straight from the image, then slides the light along them and sends sparks down the same paths. Fire, hair, grass and smoke all work well. Bring your own picture: it has to sit on your site, or on one that lets other sites use its images.","url":"https://tonyschaffert.com/effects/solar-wind/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="solar-wind" data-fn="solarWind" data-kind="background" data-start="{}" data-needs="{&quot;image&quot;:&quot;/your-picture.jpg&quot;}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#07060a;--ink:#ffffff;--k:1;view-transition-name:fx-solar-wind;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="solar-wind"></div></div>
+      <div class="fx-panel">
+        <h1>Solar wind</h1>
+        <p class="fx-line">Blows light along the strands of any picture you give it.</p>
+        <form class="fx-controls" aria-label="Adjust Solar wind" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-speed"><span>Wind</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0" max="4" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-stretch"><span>Stretch</span><output for="c-stretch">0.06</output><input type="range" id="c-stretch" name="stretch" min="0" max="0.16" step="0.01" value="0.06"></label>
+          <label class="ctl ctl-range" for="c-sparks"><span>Sparks</span><output for="c-sparks">260</output><input type="range" id="c-sparks" name="sparks" min="0" max="600" step="20" value="260"></label>
+          <label class="ctl ctl-range" for="c-push"><span>Cursor push</span><output for="c-push">1</output><input type="range" id="c-push" name="push" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-warm"><span>Warm sparks</span><input type="color" id="c-warm" name="warm" value="#ff9656"></label>
+          <label class="ctl ctl-color" for="c-cool"><span>Cool sparks</span><input type="color" id="c-cool" name="cool" value="#a27eff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/punchline/" rel="prev" aria-label="Previous: Punchline"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Punchline</span></a><a href="/effects/heat-lightning/" rel="next" aria-label="Next: Heat lightning"><span>Heat lightning</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>It reads which way the strands run, straight from the image, then slides the light along them and sends sparks down the same paths. Fire, hair, grass and smoke all work well. Bring your own picture: it has to sit on your site, or on one that lets other sites use its images.</p><p class="fx-tip">Move your cursor through it.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 13.5 KB, no packages. You also need a picture. Put its path in the code.</p><div class="post-actions"><a class="button button-white" href="/effects/solar-wind/solar-wind.js" download>Download solar-wind.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Solar wind, by Tony Schaffert. https://tonyschaffert.com/effects/solar-wind/
+// A background in one file. Nothing to install.
+//
+//   import solarWind from './solar-wind.js'
+//   const fx = solarWind(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { image: '/assets/solar-wind-hero.webp', speed: 1, stretch: 0.06, sparks: 260, push: 1, warm: '#ff9656', cool: '#a27eff' };
+
+const FLOW = `precision highp float;
+uniform vec2 size,scale,offset,mouse,ratio; uniform float time,push,stretch; uniform sampler2D picture,flow;
+void main(){
+  vec2 v=gl_FragCoord.xy/size;v.y=1.-v.y;
+  vec2 uv=v*scale+offset,d=(uv-mouse)*ratio;float r=length(d),f=exp(-r*r/.016)*push;
+  uv-=d/(r+.002)/ratio*f*.028;
+  vec4 q=texture2D(flow,uv);vec2 way=(q.rg*2.-1.)/ratio;
+  // Two copies slide along the strands and trade places before either has gone too far.
+  float n=q.b*.6+uv.x*.35,a=fract(time+n),b=fract(time+n+.5);
+  vec3 A=texture2D(picture,uv-way*(a-.5)*stretch).rgb,B=texture2D(picture,uv-way*(b-.5)*stretch).rgb;
+  gl_FragColor=vec4(mix(B,A,smoothstep(0.,1.,1.-abs(a*2.-1.)))*(1.+f*.35),1.);
+}`;
+
+export default function solarWind(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, map = null, field = null, t0 = 0, gone = false;
+  const FW = 216, sparks = [], mouse = { x: 2, y: 2, tx: 2, ty: 2, on: 0, push: 0 };
+  const top = fill(el, (w, h, dpr) =&gt; { c.setTransform(dpr, 0, 0, dpr, 0, 0); });
+  const c = top.canvas.getContext('2d');
+  const view = shader(el, FLOW, (w, h) =&gt; { W = w; H = h; fit(); run?.refresh(); });
+  const picture = new Image();
+  picture.crossOrigin = 'anonymous';
+
+  // Same framing as background-size: cover
+  function fit() {
+    if (!field) return;
+    const k = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * k, h = picture.naturalHeight * k;
+    map = { w, h, x: (W - w) / 2, y: (H - h) / 2 };
+    view.set('scale', [W / w, H / h]); view.set('offset', [-map.x / w, -map.y / h]);
+  }
+  // Which way does each part of the picture run? Edges say so: a strand runs across its own gradient.
+  function read() {
+    const wide = picture.naturalWidth / picture.naturalHeight, FH = Math.round(FW / wide), n = FW * FH;
+    const g = Object.assign(document.createElement('canvas'), { width: FW, height: FH }).getContext('2d', { willReadFrequently: true });
+    g.drawImage(picture, 0, 0, FW, FH);
+    const px = g.getImageData(0, 0, FW, FH).data, light = new Float32Array(n);
+    for (let i = 0; i &lt; n; i++) light[i] = (px[i * 4] * 0.5 + px[i * 4 + 1] * 0.3 + px[i * 4 + 2] * 0.4) / 255;
+    let xx = new Float32Array(n), xy = new Float32Array(n), yy = new Float32Array(n);
+    for (let y = 1; y &lt; FH - 1; y++) for (let x = 1; x &lt; FW - 1; x++) {
+      const i = y * FW + x, L = light;
+      const gx = L[i + 1 - FW] + 2 * L[i + 1] + L[i + 1 + FW] - L[i - 1 - FW] - 2 * L[i - 1] - L[i - 1 + FW];
+      const gy = L[i + FW - 1] + 2 * L[i + FW] + L[i + FW + 1] - L[i - FW - 1] - 2 * L[i - FW] - L[i - FW + 1];
+      xx[i] = gx * gx; xy[i] = gx * gy; yy[i] = gy * gy;
+    }
+    const pass = (src, r, len, lines, step, stride) =&gt; {
+      const out = new Float32Array(n);
+      for (let l = 0; l &lt; lines; l++) {
+        const at = l * stride; let sum = 0, k = 0;
+        for (let j = 0; j &lt; r; j++) { sum += src[at + j * step]; k++; }
+        for (let j = 0; j &lt; len; j++) {
+          if (j + r &lt; len) { sum += src[at + (j + r) * step]; k++; }
+          if (j - r - 1 &gt;= 0) { sum -= src[at + (j - r - 1) * step]; k--; }
+          out[at + j * step] = sum / k;
+        }
+      }
+      return out;
+    };
+    const blur = (s, r) =&gt; pass(pass(s, r, FW, FH, 1, FW), r, FH, FW, FW, 1);
+    xx = blur(blur(xx, 2), 2); xy = blur(blur(xy, 2), 2); yy = blur(blur(yy, 2), 2);
+    // Overall drift: from the brightest side toward the darkest.
+    let bx = 0, by = 0, sum = 0;
+    for (let i = 0; i &lt; n; i++) { const w = light[i] ** 2; bx += (i % FW) * w; by += (i / FW | 0) * w; sum += w; }
+    const sx = bx / sum / FW &gt; 0.5 ? 1 : 0, sy = by / sum / FH &gt; 0.6 ? 1 : 0;
+    let fx = new Float32Array(n), fy = new Float32Array(n);
+    for (let i = 0; i &lt; n; i++) {
+      let px0 = ((i % FW) / FW - sx) * wide - (sx ? 0.25 : -0.25), py0 = (i / FW | 0) / FH - sy + (sy ? -0.12 : 0.12), m = Math.hypot(px0, py0) || 1;
+      px0 /= m; py0 /= m;
+      const turn = 0.5 * Math.atan2(2 * xy[i], xx[i] - yy[i]) + Math.PI / 2;
+      let vx = Math.cos(turn), vy = Math.sin(turn); const along = vx * px0 + vy * py0;
+      if (along &lt; 0) { vx = -vx; vy = -vy; }
+      const sure = Math.sqrt((xx[i] - yy[i]) ** 2 + 4 * xy[i] ** 2) / (xx[i] + yy[i] + 1e-4) * Math.min(1, Math.abs(along) * 2.2);
+      vx = px0 + (vx - px0) * sure; vy = py0 + (vy - py0) * sure; m = Math.hypot(vx, vy) || 1;
+      fx[i] = vx / m; fy[i] = vy / m;
+    }
+    fx = blur(fx, 1); fy = blur(fy, 1);
+    const bright = [];
+    for (let i = 0; i &lt; n; i++) for (let k = Math.min(4, (light[i] - 0.12) * 7 | 0); k &gt; 0; k--) bright.push(i);
+    field = { fx, fy, px, bright: bright.length ? bright : [n &gt;&gt; 1], FH, wide };
+    view.texture('picture', 0, gl =&gt; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture));
+    const data = new Uint8Array(n * 4);
+    for (let i = 0; i &lt; n; i++) data.set([(fx[i] * 0.5 + 0.5) * 255, (fy[i] * 0.5 + 0.5) * 255, (Math.sin(i % FW * 0.11) * Math.cos((i / FW | 0) * 0.13) * 0.5 + 0.5) * 255, 255], i * 4);
+    view.texture('flow', 1, gl =&gt; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FW, FH, 0, gl.RGBA, gl.UNSIGNED_BYTE, data));
+    view.set('ratio', [wide, 1]);
+    fit();
+  }
+  function spawn(s, anyAge) {
+    const i = field.bright[Math.random() * field.bright.length | 0];
+    s.x = (i % FW + Math.random()) / FW; s.y = ((i / FW | 0) + Math.random()) / field.FH;
+    s.color = field.px[i * 4] &gt; field.px[i * 4 + 2] * 1.15 ? 'warm' : 'cool';
+    s.v = 0.03 + Math.random() ** 2 * 0.11; s.r = 0.5 + Math.random() ** 3 * 1.5; s.vx = s.vy = 0;
+    s.life = 1.6 + Math.random() * 3.2; s.age = anyAge ? Math.random() * s.life : 0; s.wob = Math.random() * 6.28;
+    return s;
+  }
+  const run = loop(el, (t, dt) =&gt; {
+    if (!field) return;
+    const ease = k =&gt; Math.min(1, dt * k);
+    t0 += dt * 0.085 * o.speed;
+    mouse.x += (mouse.tx - mouse.x) * ease(9); mouse.y += (mouse.ty - mouse.y) * ease(9); mouse.push += (mouse.on * o.push - mouse.push) * ease(4);
+    view.set('time', t0 % 1); view.set('stretch', o.stretch); view.set('push', mouse.push); view.set('mouse', [mouse.x, mouse.y]);
+    view.draw();
+    const want = Math.round(o.sparks * Math.min(1, W * H / 500000 + 0.25));
+    while (sparks.length &lt; want) sparks.push(spawn({}, true));
+    sparks.length = want;
+    c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (const s of sparks) {
+      s.age += dt;
+      if (s.age &gt; s.life || s.x &lt; -0.05 || s.x &gt; 1.05 || s.y &lt; -0.05 || s.y &gt; 1.05) spawn(s);
+      const i = Math.min(field.FH - 1, Math.max(0, s.y * field.FH | 0)) * FW + Math.min(FW - 1, Math.max(0, s.x * FW | 0));
+      const wob = Math.sin(t * 1.4 + s.wob) * 0.22, v = s.v * o.speed;
+      let tx = (field.fx[i] - field.fy[i] * wob) * v, ty = (field.fy[i] + field.fx[i] * wob) * v;
+      const dx = (s.x - mouse.x) * field.wide, dy = s.y - mouse.y, r2 = dx * dx + dy * dy;
+      if (r2 &lt; 0.05 &amp;&amp; mouse.push &gt; 0.02) {                       // slip around the pointer
+        const r = Math.sqrt(r2) + 0.01, f = Math.exp(-r2 / 0.012) * mouse.push * 0.34, side = Math.sign(tx * dy - ty * dx) || 1;
+        tx += (dx + dy * side * 0.8) / r * f; ty += (dy - dx * side * 0.8) / r * f;
+      }
+      s.vx += (tx - s.vx) * ease(7); s.vy += (ty - s.vy) * ease(7);
+      s.x += s.vx / field.wide * dt; s.y += s.vy * dt;
+      const X = map.x + s.x * map.w, Y = map.y + s.y * map.h, k = s.age / s.life, a = Math.min(1, k * 6, (1 - k) * 2.5) * 0.9;
+      if (X &lt; -20 || X &gt; W + 20 || Y &lt; -20 || Y &gt; H + 20) continue;
+      c.strokeStyle = c.fillStyle = o[s.color]; c.lineWidth = s.r;
+      c.globalAlpha = a * 0.55; c.beginPath(); c.moveTo(X - s.vx / field.wide * map.w * 0.09, Y - s.vy * map.h * 0.09); c.lineTo(X, Y); c.stroke();
+      c.globalAlpha = a; c.beginPath(); c.arc(X, Y, s.r * 0.8, 0, 6.2832); c.fill();
+    }
+    c.globalAlpha = 1;
+  });
+  const move = e =&gt; {
+    if (!map || e.pointerType === 'touch') return;
+    const b = el.getBoundingClientRect();
+    mouse.tx = (e.clientX - b.left - map.x) / map.w; mouse.ty = (e.clientY - b.top - map.y) / map.h;
+    if (!mouse.on) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+    mouse.on = 1;
+  };
+  const leave = () =&gt; { mouse.on = 0; };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+  picture.onload = () =&gt; { if (!gone) { read(); run.refresh(); } };
+  picture.onerror = () =&gt; console.warn(`Solar wind could not load ${o.image}. Set the image option to a picture on your site.`);
+  picture.src = o.image;
+  top.size(); view.size();
+  return {
+    set(more) { const { image } = o; o = { ...o, ...more }; if (o.image !== image) picture.src = o.image; run.refresh(); },
+    destroy() { gone = true; run.stop(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); view.remove(); top.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.
+function shader(el, source, onSize, options) {
+  const box = fill(el, (w, h) =&gt; {
+    if (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set('size', [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  const gl = box.canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const places = {};
+  let program;
+  if (gl) {
+    gl.getExtension('OES_standard_derivatives');
+    program = gl.createProgram();
+    const parts = [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, source]];
+    for (const [type, code] of parts) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  // Numbers, arrays and '#rrggbb' colors
+  function set(name, value) {
+    if (!gl) return;
+    const at = places[name] ??= gl.getUniformLocation(program, name);
+    const v = typeof value === 'string' ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[`uniform${v.length}f`](at, ...v);
+  }
+  return {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      if (!gl) return;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Solar wind"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Solar wind, by Tony Schaffert. https://tonyschaffert.com/effects/solar-wind/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import solarWind from './solar-wind.js'</i>
+<i class="c">//   const fx = solarWind(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { image: <i class="s">'/assets/solar-wind-hero.webp'</i>, speed: 1, stretch: 0.06, sparks: 260, push: 1, warm: <i class="s">'#ff9656'</i>, cool: <i class="s">'#a27eff'</i> };
+
+<i class="k">const</i> FLOW = <i class="s">`precision highp float;
+uniform vec2 size,scale,offset,mouse,ratio; uniform float time,push,stretch; uniform sampler2D picture,flow;
+void main(){
+  vec2 v=gl_FragCoord.xy/size;v.y=1.-v.y;
+  vec2 uv=v*scale+offset,d=(uv-mouse)*ratio;float r=length(d),f=exp(-r*r/.016)*push;
+  uv-=d/(r+.002)/ratio*f*.028;
+  vec4 q=texture2D(flow,uv);vec2 way=(q.rg*2.-1.)/ratio;
+  // Two copies slide along the strands and trade places before either has gone too far.
+  float n=q.b*.6+uv.x*.35,a=fract(time+n),b=fract(time+n+.5);
+  vec3 A=texture2D(picture,uv-way*(a-.5)*stretch).rgb,B=texture2D(picture,uv-way*(b-.5)*stretch).rgb;
+  gl_FragColor=vec4(mix(B,A,smoothstep(0.,1.,1.-abs(a*2.-1.)))*(1.+f*.35),1.);
+}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> solarWind(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, map = null, field = null, t0 = 0, gone = false;
+  <i class="k">const</i> FW = 216, sparks = [], mouse = { x: 2, y: 2, tx: 2, ty: 2, on: 0, push: 0 };
+  <i class="k">const</i> top = fill(el, (w, h, dpr) =&gt; { c.setTransform(dpr, 0, 0, dpr, 0, 0); });
+  <i class="k">const</i> c = top.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="k">const</i> view = shader(el, FLOW, (w, h) =&gt; { W = w; H = h; fit(); run?.refresh(); });
+  <i class="k">const</i> picture = <i class="k">new</i> Image();
+  picture.crossOrigin = <i class="s">'anonymous'</i>;
+
+  <i class="c">// Same framing as background-size: cover</i>
+  <i class="k">function</i> fit() {
+    <i class="k">if</i> (!field) <i class="k">return</i>;
+    <i class="k">const</i> k = Math.max(W / picture.naturalWidth, H / picture.naturalHeight), w = picture.naturalWidth * k, h = picture.naturalHeight * k;
+    map = { w, h, x: (W - w) / 2, y: (H - h) / 2 };
+    view.set(<i class="s">'scale'</i>, [W / w, H / h]); view.set(<i class="s">'offset'</i>, [-map.x / w, -map.y / h]);
+  }
+  <i class="c">// Which way does each part of the picture run? Edges say so: a strand runs across its own gradient.</i>
+  <i class="k">function</i> read() {
+    <i class="k">const</i> wide = picture.naturalWidth / picture.naturalHeight, FH = Math.round(FW / wide), n = FW * FH;
+    <i class="k">const</i> g = Object.assign(document.createElement(<i class="s">'canvas'</i>), { width: FW, height: FH }).getContext(<i class="s">'2d'</i>, { willReadFrequently: true });
+    g.drawImage(picture, 0, 0, FW, FH);
+    <i class="k">const</i> px = g.getImageData(0, 0, FW, FH).data, light = <i class="k">new</i> Float32Array(n);
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; n; i++) light[i] = (px[i * 4] * 0.5 + px[i * 4 + 1] * 0.3 + px[i * 4 + 2] * 0.4) / 255;
+    <i class="k">let</i> xx = <i class="k">new</i> Float32Array(n), xy = <i class="k">new</i> Float32Array(n), yy = <i class="k">new</i> Float32Array(n);
+    <i class="k">for</i> (<i class="k">let</i> y = 1; y &lt; FH - 1; y++) <i class="k">for</i> (<i class="k">let</i> x = 1; x &lt; FW - 1; x++) {
+      <i class="k">const</i> i = y * FW + x, L = light;
+      <i class="k">const</i> gx = L[i + 1 - FW] + 2 * L[i + 1] + L[i + 1 + FW] - L[i - 1 - FW] - 2 * L[i - 1] - L[i - 1 + FW];
+      <i class="k">const</i> gy = L[i + FW - 1] + 2 * L[i + FW] + L[i + FW + 1] - L[i - FW - 1] - 2 * L[i - FW] - L[i - FW + 1];
+      xx[i] = gx * gx; xy[i] = gx * gy; yy[i] = gy * gy;
+    }
+    <i class="k">const</i> pass = (src, r, len, lines, step, stride) =&gt; {
+      <i class="k">const</i> out = <i class="k">new</i> Float32Array(n);
+      <i class="k">for</i> (<i class="k">let</i> l = 0; l &lt; lines; l++) {
+        <i class="k">const</i> at = l * stride; <i class="k">let</i> sum = 0, k = 0;
+        <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt; r; j++) { sum += src[at + j * step]; k++; }
+        <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt; len; j++) {
+          <i class="k">if</i> (j + r &lt; len) { sum += src[at + (j + r) * step]; k++; }
+          <i class="k">if</i> (j - r - 1 &gt;= 0) { sum -= src[at + (j - r - 1) * step]; k--; }
+          out[at + j * step] = sum / k;
+        }
+      }
+      <i class="k">return</i> out;
+    };
+    <i class="k">const</i> blur = (s, r) =&gt; pass(pass(s, r, FW, FH, 1, FW), r, FH, FW, FW, 1);
+    xx = blur(blur(xx, 2), 2); xy = blur(blur(xy, 2), 2); yy = blur(blur(yy, 2), 2);
+    <i class="c">// Overall drift: from the brightest side toward the darkest.</i>
+    <i class="k">let</i> bx = 0, by = 0, sum = 0;
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; n; i++) { <i class="k">const</i> w = light[i] ** 2; bx += (i % FW) * w; by += (i / FW | 0) * w; sum += w; }
+    <i class="k">const</i> sx = bx / sum / FW &gt; 0.5 ? 1 : 0, sy = by / sum / FH &gt; 0.6 ? 1 : 0;
+    <i class="k">let</i> fx = <i class="k">new</i> Float32Array(n), fy = <i class="k">new</i> Float32Array(n);
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; n; i++) {
+      <i class="k">let</i> px0 = ((i % FW) / FW - sx) * wide - (sx ? 0.25 : -0.25), py0 = (i / FW | 0) / FH - sy + (sy ? -0.12 : 0.12), m = Math.hypot(px0, py0) || 1;
+      px0 /= m; py0 /= m;
+      <i class="k">const</i> turn = 0.5 * Math.atan2(2 * xy[i], xx[i] - yy[i]) + Math.PI / 2;
+      <i class="k">let</i> vx = Math.cos(turn), vy = Math.sin(turn); <i class="k">const</i> along = vx * px0 + vy * py0;
+      <i class="k">if</i> (along &lt; 0) { vx = -vx; vy = -vy; }
+      <i class="k">const</i> sure = Math.sqrt((xx[i] - yy[i]) ** 2 + 4 * xy[i] ** 2) / (xx[i] + yy[i] + 1e-4) * Math.min(1, Math.abs(along) * 2.2);
+      vx = px0 + (vx - px0) * sure; vy = py0 + (vy - py0) * sure; m = Math.hypot(vx, vy) || 1;
+      fx[i] = vx / m; fy[i] = vy / m;
+    }
+    fx = blur(fx, 1); fy = blur(fy, 1);
+    <i class="k">const</i> bright = [];
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; n; i++) <i class="k">for</i> (<i class="k">let</i> k = Math.min(4, (light[i] - 0.12) * 7 | 0); k &gt; 0; k--) bright.push(i);
+    field = { fx, fy, px, bright: bright.length ? bright : [n &gt;&gt; 1], FH, wide };
+    view.texture(<i class="s">'picture'</i>, 0, gl =&gt; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture));
+    <i class="k">const</i> data = <i class="k">new</i> Uint8Array(n * 4);
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; n; i++) data.set([(fx[i] * 0.5 + 0.5) * 255, (fy[i] * 0.5 + 0.5) * 255, (Math.sin(i % FW * 0.11) * Math.cos((i / FW | 0) * 0.13) * 0.5 + 0.5) * 255, 255], i * 4);
+    view.texture(<i class="s">'flow'</i>, 1, gl =&gt; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FW, FH, 0, gl.RGBA, gl.UNSIGNED_BYTE, data));
+    view.set(<i class="s">'ratio'</i>, [wide, 1]);
+    fit();
+  }
+  <i class="k">function</i> spawn(s, anyAge) {
+    <i class="k">const</i> i = field.bright[Math.random() * field.bright.length | 0];
+    s.x = (i % FW + Math.random()) / FW; s.y = ((i / FW | 0) + Math.random()) / field.FH;
+    s.color = field.px[i * 4] &gt; field.px[i * 4 + 2] * 1.15 ? <i class="s">'warm'</i> : <i class="s">'cool'</i>;
+    s.v = 0.03 + Math.random() ** 2 * 0.11; s.r = 0.5 + Math.random() ** 3 * 1.5; s.vx = s.vy = 0;
+    s.life = 1.6 + Math.random() * 3.2; s.age = anyAge ? Math.random() * s.life : 0; s.wob = Math.random() * 6.28;
+    <i class="k">return</i> s;
+  }
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (!field) <i class="k">return</i>;
+    <i class="k">const</i> ease = k =&gt; Math.min(1, dt * k);
+    t0 += dt * 0.085 * o.speed;
+    mouse.x += (mouse.tx - mouse.x) * ease(9); mouse.y += (mouse.ty - mouse.y) * ease(9); mouse.push += (mouse.on * o.push - mouse.push) * ease(4);
+    view.set(<i class="s">'time'</i>, t0 % 1); view.set(<i class="s">'stretch'</i>, o.stretch); view.set(<i class="s">'push'</i>, mouse.push); view.set(<i class="s">'mouse'</i>, [mouse.x, mouse.y]);
+    view.draw();
+    <i class="k">const</i> want = Math.round(o.sparks * Math.min(1, W * H / 500000 + 0.25));
+    <i class="k">while</i> (sparks.length &lt; want) sparks.push(spawn({}, true));
+    sparks.length = want;
+    c.clearRect(0, 0, W, H); c.globalCompositeOperation = <i class="s">'lighter'</i>; c.lineCap = <i class="s">'round'</i>;
+    <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> sparks) {
+      s.age += dt;
+      <i class="k">if</i> (s.age &gt; s.life || s.x &lt; -0.05 || s.x &gt; 1.05 || s.y &lt; -0.05 || s.y &gt; 1.05) spawn(s);
+      <i class="k">const</i> i = Math.min(field.FH - 1, Math.max(0, s.y * field.FH | 0)) * FW + Math.min(FW - 1, Math.max(0, s.x * FW | 0));
+      <i class="k">const</i> wob = Math.sin(t * 1.4 + s.wob) * 0.22, v = s.v * o.speed;
+      <i class="k">let</i> tx = (field.fx[i] - field.fy[i] * wob) * v, ty = (field.fy[i] + field.fx[i] * wob) * v;
+      <i class="k">const</i> dx = (s.x - mouse.x) * field.wide, dy = s.y - mouse.y, r2 = dx * dx + dy * dy;
+      <i class="k">if</i> (r2 &lt; 0.05 &amp;&amp; mouse.push &gt; 0.02) {                       <i class="c">// slip around the pointer</i>
+        <i class="k">const</i> r = Math.sqrt(r2) + 0.01, f = Math.exp(-r2 / 0.012) * mouse.push * 0.34, side = Math.sign(tx * dy - ty * dx) || 1;
+        tx += (dx + dy * side * 0.8) / r * f; ty += (dy - dx * side * 0.8) / r * f;
+      }
+      s.vx += (tx - s.vx) * ease(7); s.vy += (ty - s.vy) * ease(7);
+      s.x += s.vx / field.wide * dt; s.y += s.vy * dt;
+      <i class="k">const</i> X = map.x + s.x * map.w, Y = map.y + s.y * map.h, k = s.age / s.life, a = Math.min(1, k * 6, (1 - k) * 2.5) * 0.9;
+      <i class="k">if</i> (X &lt; -20 || X &gt; W + 20 || Y &lt; -20 || Y &gt; H + 20) continue;
+      c.strokeStyle = c.fillStyle = o[s.color]; c.lineWidth = s.r;
+      c.globalAlpha = a * 0.55; c.beginPath(); c.moveTo(X - s.vx / field.wide * map.w * 0.09, Y - s.vy * map.h * 0.09); c.lineTo(X, Y); c.stroke();
+      c.globalAlpha = a; c.beginPath(); c.arc(X, Y, s.r * 0.8, 0, 6.2832); c.fill();
+    }
+    c.globalAlpha = 1;
+  });
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">if</i> (!map || e.pointerType === <i class="s">'touch'</i>) <i class="k">return</i>;
+    <i class="k">const</i> b = el.getBoundingClientRect();
+    mouse.tx = (e.clientX - b.left - map.x) / map.w; mouse.ty = (e.clientY - b.top - map.y) / map.h;
+    <i class="k">if</i> (!mouse.on) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+    mouse.on = 1;
+  };
+  <i class="k">const</i> leave = () =&gt; { mouse.on = 0; };
+  el.addEventListener(<i class="s">'pointermove'</i>, move); el.addEventListener(<i class="s">'pointerleave'</i>, leave);
+  picture.onload = () =&gt; { <i class="k">if</i> (!gone) { read(); run.refresh(); } };
+  picture.onerror = () =&gt; console.warn(<i class="s">`Solar wind could not load ${o.image}. Set the image option to a picture on your site.`</i>);
+  picture.src = o.image;
+  top.size(); view.size();
+  <i class="k">return</i> {
+    set(more) { <i class="k">const</i> { image } = o; o = { ...o, ...more }; <i class="k">if</i> (o.image !== image) picture.src = o.image; run.refresh(); },
+    destroy() { gone = true; run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); el.removeEventListener(<i class="s">'pointerleave'</i>, leave); view.remove(); top.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.</i>
+<i class="k">function</i> shader(el, source, onSize, options) {
+  <i class="k">const</i> box = fill(el, (w, h) =&gt; {
+    <i class="k">if</i> (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set(<i class="s">'size'</i>, [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias: false, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">const</i> places = {};
+  <i class="k">let</i> program;
+  <i class="k">if</i> (gl) {
+    gl.getExtension(<i class="s">'OES_standard_derivatives'</i>);
+    program = gl.createProgram();
+    <i class="k">const</i> parts = [[gl.VERTEX_SHADER, <i class="s">'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'</i>], [gl.FRAGMENT_SHADER, source]];
+    <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> parts) {
+      <i class="k">const</i> s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, <i class="k">new</i> Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    <i class="k">const</i> p = gl.getAttribLocation(program, <i class="s">'p'</i>);
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  <i class="c">// Numbers, arrays and '#rrggbb' colors</i>
+  <i class="k">function</i> set(name, value) {
+    <i class="k">if</i> (!gl) <i class="k">return</i>;
+    <i class="k">const</i> at = places[name] ??= gl.getUniformLocation(program, name);
+    <i class="k">const</i> v = typeof value === <i class="s">'string'</i> ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[<i class="s">`uniform${v.length}f`</i>](at, ...v);
+  }
+  <i class="k">return</i> {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      <i class="k">if</i> (!gl) <i class="k">return</i>;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> [[<i class="s">'WRAP_S'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'WRAP_T'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'MIN_FILTER'</i>, <i class="s">'LINEAR'</i>], [<i class="s">'MAG_FILTER'</i>, <i class="s">'LINEAR'</i>]]) gl.texParameteri(gl.TEXTURE_2D, gl[<i class="s">`TEXTURE_${k}`</i>], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

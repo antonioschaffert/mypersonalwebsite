@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Typed by hand: Typewriter text effect with typos | Tony Schaffert</title>
+  <meta name="description" content="A typewriter effect that makes mistakes. Typewriter text effect with typos: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/typed-by-hand/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Typed by hand: Typewriter text effect with typos">
+  <meta property="og:description" content="A typewriter effect that makes mistakes. Typewriter text effect with typos: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/typed-by-hand/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/typed-by-hand/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Typed by hand","description":"It slows down at brackets, rests at commas, hits the wrong key now and then, notices, and fixes it. Put a | between lines to type them one after another.","url":"https://tonyschaffert.com/effects/typed-by-hand/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="typed-by-hand" data-fn="typedByHand" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#131316;--ink:#f3f2f4;--k:0.42;view-transition-name:fx-typed-by-hand;view-transition-class:fx-stage"><div class="fx-text is-mono" id="fx" data-fx="typed-by-hand">while(alive) { keepLearning() } | git push --force-with-lease | it works on my machine</div></div>
+      <div class="fx-panel">
+        <h1>Typed by hand</h1>
+        <p class="fx-line">A typewriter effect that makes mistakes.</p>
+        <form class="fx-controls" aria-label="Adjust Typed by hand" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="while(alive) { keepLearning() } | git push --force-with-lease | it works on my machine" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-speed"><span>Speed</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0.3" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-typos"><span>Typos</span><output for="c-typos">0.06</output><input type="range" id="c-typos" name="typos" min="0" max="0.4" step="0.01" value="0.06"></label>
+          <label class="ctl ctl-range" for="c-hold"><span>Rest at the end</span><output for="c-hold">2.2</output><input type="range" id="c-hold" name="hold" min="0.4" max="6" step="0.2" value="2.2"></label>
+          <label class="ctl ctl-color" for="c-caret"><span>Caret</span><input type="color" id="c-caret" name="caret" value="#37dcf5"></label>
+          <label class="ctl ctl-switch" for="c-repeat"><span>Start over</span><input type="checkbox" id="c-repeat" name="repeat" checked></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/neon-sign/" rel="prev" aria-label="Previous: Neon sign"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Neon sign</span></a><a href="/effects/punchline/" rel="next" aria-label="Next: Punchline"><span>Punchline</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>It slows down at brackets, rests at commas, hits the wrong key now and then, notices, and fixes it. Put a | between lines to type them one after another.</p><p class="fx-tip">Raise the typos.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 4.0 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/typed-by-hand/typed-by-hand.js" download>Download typed-by-hand.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Typed by hand, by Tony Schaffert. https://tonyschaffert.com/effects/typed-by-hand/
+// A text effect in one file. Nothing to install.
+//
+//   import typedByHand from './typed-by-hand.js'
+//   const fx = typedByHand(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { caret: '#37dcf5', speed: 1, typos: 0.06, hold: 2.2, repeat: true };
+
+export default function typedByHand(el, options) {
+  let o = { ...defaults, ...options };
+  const kept = [...el.childNodes], text = el.textContent.trim(), lines = text.split('|').map(s =&gt; s.trim()).filter(Boolean);
+  const plain = document.createElement('span'), show = document.createElement('span'), caret = document.createElement('span');
+  plain.textContent = lines.join('. ');
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true'); show.style.whiteSpace = 'pre-wrap';
+  caret.setAttribute('aria-hidden', 'true');
+  caret.style.cssText = 'display:inline-block;width:.09em;height:1.05em;margin-left:.06em;vertical-align:-.16em';
+  el.replaceChildren(plain, show, caret);
+  const NEAR = { a: 's', b: 'v', c: 'x', d: 'f', e: 'r', f: 'g', g: 'h', h: 'j', i: 'o', k: 'l', l: 'k', m: 'n', n: 'm', o: 'p', p: 'o', r: 't', s: 'd', t: 'y', u: 'i', v: 'b', w: 'e', y: 'u' };
+  let keys = [], line = 0, clock = 0, due = 0, pressed = 0;
+  // A line becomes a list of key presses, slips and corrections included.
+  function plan(s) {
+    keys = [];
+    let so = '';
+    [...s].forEach((ch, i) =&gt; {
+      const slip = NEAR[ch.toLowerCase()];
+      if (slip &amp;&amp; i &gt; 2 &amp;&amp; Math.random() &lt; o.typos) {
+        keys.push([so + slip, 0.09], [so + slip, 0.24 + Math.random() * 0.2], [so, 0.13]);
+      }
+      so += ch;
+      const pause = ch === ' ' ? 0.05 : /[.,;:!?]/.test(ch) ? 0.3 : /[(){}[\]]/.test(ch) ? 0.17 : 0.045 + Math.random() * 0.075;
+      keys.push([so, pause]);
+    });
+    keys.push([s, o.hold]);
+    if (o.repeat || line &lt; lines.length - 1) for (let n = s.length - 1; n &gt;= 0; n--) keys.push([s.slice(0, n), 0.022]);
+  }
+  const run = loop(el, (t, dt) =&gt; {
+    caret.style.background = o.caret;
+    if (!dt) { show.textContent = lines[0]; caret.style.opacity = 1; return; }
+    clock += dt * o.speed;
+    while (clock &gt;= due) {
+      if (!keys.length) {
+        if (line &gt;= lines.length) { if (!o.repeat) break; line = 0; }
+        plan(lines[line]); line++;
+        due = clock + 0.25; break;
+      }
+      const [now, wait] = keys.shift();
+      if (show.textContent !== now) { show.textContent = now; pressed = t; }
+      due = clock + wait;
+    }
+    caret.style.opacity = t - pressed &lt; 0.45 || t % 1.06 &lt; 0.53 ? 1 : 0;   // steady while typing, blinking at rest
+  });
+  const again = () =&gt; { keys = []; line = 0; clock = due = 0; show.textContent = ''; };
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay: again,
+    destroy() { run.stop(); el.replaceChildren(...kept); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Typed by hand"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Typed by hand, by Tony Schaffert. https://tonyschaffert.com/effects/typed-by-hand/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import typedByHand from './typed-by-hand.js'</i>
+<i class="c">//   const fx = typedByHand(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { caret: <i class="s">'#37dcf5'</i>, speed: 1, typos: 0.06, hold: 2.2, repeat: true };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> typedByHand(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options };
+  <i class="k">const</i> kept = [...el.childNodes], text = el.textContent.trim(), lines = text.split(<i class="s">'|'</i>).map(s =&gt; s.trim()).filter(Boolean);
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), caret = document.createElement(<i class="s">'span'</i>);
+  plain.textContent = lines.join(<i class="s">'. '</i>);
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>); show.style.whiteSpace = <i class="s">'pre-wrap'</i>;
+  caret.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  caret.style.cssText = <i class="s">'display:inline-block;width:.09em;height:1.05em;margin-left:.06em;vertical-align:-.16em'</i>;
+  el.replaceChildren(plain, show, caret);
+  <i class="k">const</i> NEAR = { a: <i class="s">'s'</i>, b: <i class="s">'v'</i>, c: <i class="s">'x'</i>, d: <i class="s">'f'</i>, e: <i class="s">'r'</i>, f: <i class="s">'g'</i>, g: <i class="s">'h'</i>, h: <i class="s">'j'</i>, i: <i class="s">'o'</i>, k: <i class="s">'l'</i>, l: <i class="s">'k'</i>, m: <i class="s">'n'</i>, n: <i class="s">'m'</i>, o: <i class="s">'p'</i>, p: <i class="s">'o'</i>, r: <i class="s">'t'</i>, s: <i class="s">'d'</i>, t: <i class="s">'y'</i>, u: <i class="s">'i'</i>, v: <i class="s">'b'</i>, w: <i class="s">'e'</i>, y: <i class="s">'u'</i> };
+  <i class="k">let</i> keys = [], line = 0, clock = 0, due = 0, pressed = 0;
+  <i class="c">// A line becomes a list of key presses, slips and corrections included.</i>
+  <i class="k">function</i> plan(s) {
+    keys = [];
+    <i class="k">let</i> so = <i class="s">''</i>;
+    [...s].forEach((ch, i) =&gt; {
+      <i class="k">const</i> slip = NEAR[ch.toLowerCase()];
+      <i class="k">if</i> (slip &amp;&amp; i &gt; 2 &amp;&amp; Math.random() &lt; o.typos) {
+        keys.push([so + slip, 0.09], [so + slip, 0.24 + Math.random() * 0.2], [so, 0.13]);
+      }
+      so += ch;
+      <i class="k">const</i> pause = ch === <i class="s">' '</i> ? 0.05 : /[.,;:!?]/.test(ch) ? 0.3 : /[(){}[\]]/.test(ch) ? 0.17 : 0.045 + Math.random() * 0.075;
+      keys.push([so, pause]);
+    });
+    keys.push([s, o.hold]);
+    <i class="k">if</i> (o.repeat || line &lt; lines.length - 1) <i class="k">for</i> (<i class="k">let</i> n = s.length - 1; n &gt;= 0; n--) keys.push([s.slice(0, n), 0.022]);
+  }
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    caret.style.background = o.caret;
+    <i class="k">if</i> (!dt) { show.textContent = lines[0]; caret.style.opacity = 1; <i class="k">return</i>; }
+    clock += dt * o.speed;
+    <i class="k">while</i> (clock &gt;= due) {
+      <i class="k">if</i> (!keys.length) {
+        <i class="k">if</i> (line &gt;= lines.length) { <i class="k">if</i> (!o.repeat) break; line = 0; }
+        plan(lines[line]); line++;
+        due = clock + 0.25; break;
+      }
+      <i class="k">const</i> [now, wait] = keys.shift();
+      <i class="k">if</i> (show.textContent !== now) { show.textContent = now; pressed = t; }
+      due = clock + wait;
+    }
+    caret.style.opacity = t - pressed &lt; 0.45 || t % 1.06 &lt; 0.53 ? 1 : 0;   <i class="c">// steady while typing, blinking at rest</i>
+  });
+  <i class="k">const</i> again = () =&gt; { keys = []; line = 0; clock = due = 0; show.textContent = <i class="s">''</i>; };
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay: again,
+    destroy() { run.stop(); el.replaceChildren(...kept); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

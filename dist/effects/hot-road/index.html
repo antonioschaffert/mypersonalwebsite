@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Hot road: Heat haze and mirage text effect | Tony Schaffert</title>
+  <meta name="description" content="August asphalt, with a mirage under it. Heat haze and mirage text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/hot-road/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hot road: Heat haze and mirage text effect">
+  <meta property="og:description" content="August asphalt, with a mirage under it. Heat haze and mirage text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/hot-road/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/hot-road/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Hot road","description":"The air above a hot road bends the word, and a broken reflection pools below it. The real text is still there, so it can be selected and read aloud. Leave about one line of space underneath.","url":"https://tonyschaffert.com/effects/hot-road/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="hot-road" data-fn="hotRoad" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#1b0f14;--ink:#ffc9a0;--k:1;view-transition-name:fx-hot-road;view-transition-class:fx-stage"><div class="fx-text is-raised" id="fx" data-fx="hot-road">Florida</div></div>
+      <div class="fx-panel">
+        <h1>Hot road</h1>
+        <p class="fx-line">August asphalt, with a mirage under it.</p>
+        <form class="fx-controls" aria-label="Adjust Hot road" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Florida" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-heat"><span>Heat</span><output for="c-heat">1</output><input type="range" id="c-heat" name="heat" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-reflection"><span>Reflection</span><output for="c-reflection">0.55</output><input type="range" id="c-reflection" name="reflection" min="0" max="1" step="0.05" value="0.55"></label>
+          <label class="ctl ctl-range" for="c-speed"><span>Speed</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0" max="3" step="0.1" value="1"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/loose-letters/" rel="prev" aria-label="Previous: Loose letters"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Loose letters</span></a><a href="/effects/neon-sign/" rel="next" aria-label="Next: Neon sign"><span>Neon sign</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>The air above a hot road bends the word, and a broken reflection pools below it. The real text is still there, so it can be selected and read aloud. Leave about one line of space underneath.</p><p class="fx-tip">Turn the heat up.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 9.0 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/hot-road/hot-road.js" download>Download hot-road.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Hot road, by Tony Schaffert. https://tonyschaffert.com/effects/hot-road/
+// A text effect in one file. Nothing to install.
+//
+//   import hotRoad from './hot-road.js'
+//   const fx = hotRoad(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { heat: 1, reflection: 0.55, speed: 1 };
+
+const ROAD = `precision highp float;
+uniform vec2 size; uniform float time,heat,reflection,ground,em; uniform sampler2D words;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 p=gl_FragCoord.xy;p.y=size.y-p.y;
+  float below=(p.y-ground)/em,y=p.y;
+  if(below&gt;0.)y=ground-(p.y-ground)*(1.+below*.12);                 // the road mirrors the word, slightly squashed
+  float near=exp(-abs(below)*(below&gt;0.?.5:2.1));                    // the air shakes most at the ground
+  float a=noise(vec2(p.x/em*2.2,p.y/em*5.-time*2.6))-.5,b=noise(vec2(p.x/em*6.,p.y/em*13.-time*5.))-.5;
+  vec2 bend=vec2(a*.11+b*.045,a*.04)*em*heat*near*(below&gt;0.?1.9:1.);
+  vec4 c=texture2D(words,(vec2(p.x,y)+bend)/size);
+  if(below&gt;0.){
+    float pool=smoothstep(.2,.62,noise(vec2(p.x/em*.7+time*.12,p.y/em*7.-time*.5))+.42-below*.42);
+    c*=reflection*pool*exp(-below*1.1);
+  }
+  gl_FragColor=c;
+}`;
+
+export default function hotRoad(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, tex = null;
+  const { show, chars, restore } = letters(el), style = getComputedStyle(el), color = style.color, before = el.style.color;
+  // Room for the shimmer around the word, and a full word height of road under it.
+  const view = shader(el, ROAD, (w, h) =&gt; { W = w; H = h; draw(); run?.refresh(); }, { maxDpr: 2, css: 'left:-.5em;top:-.4em;width:calc(100% + 1em);height:calc(200% + .4em);z-index:0' });
+  if (view.gl) el.style.color = 'transparent';
+  function draw() {
+    if (!view.gl) return;
+    const { canvas } = view.gl, k = canvas.width / W, page = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height }), c = page.getContext('2d');
+    const box = canvas.getBoundingClientRect(), from = show.getBoundingClientRect(), em = parseFloat(style.fontSize);
+    c.scale(k, k); c.fillStyle = color; c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    let ground = 0;
+    for (const s of chars) {
+      const m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+      const y = from.top - box.top + s.offsetTop + (s.offsetHeight - up - down) / 2 + up;
+      c.fillText(s.textContent, from.left - box.left + s.offsetLeft, y);
+      ground = Math.max(ground, y);
+    }
+    const { gl } = view;
+    if (!tex) view.texture('words', 0, () =&gt; { tex = gl.getParameter(gl.TEXTURE_BINDING_2D); });
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page);
+    view.set('ground', (ground + em * 0.03) * k); view.set('em', em * k);
+  }
+  const run = loop(el, t =&gt; { view.set('time', t * o.speed); view.set('heat', o.heat); view.set('reflection', o.reflection); view.draw(); });
+  view.size();
+  document.fonts?.ready.then(() =&gt; { draw(); run.refresh(); });
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); view.remove(); restore(); el.style.color = before; },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.
+function shader(el, source, onSize, options) {
+  const box = fill(el, (w, h) =&gt; {
+    if (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set('size', [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  const gl = box.canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const places = {};
+  let program;
+  if (gl) {
+    gl.getExtension('OES_standard_derivatives');
+    program = gl.createProgram();
+    const parts = [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, source]];
+    for (const [type, code] of parts) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  // Numbers, arrays and '#rrggbb' colors
+  function set(name, value) {
+    if (!gl) return;
+    const at = places[name] ??= gl.getUniformLocation(program, name);
+    const v = typeof value === 'string' ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[`uniform${v.length}f`](at, ...v);
+  }
+  return {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      if (!gl) return;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); },
+  };
+}
+
+// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.
+function letters(el, text = el.textContent.trim()) {
+  const kept = [...el.childNodes];
+  const plain = document.createElement('span'), show = document.createElement('span'), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true');
+  show.style.cssText = 'position:relative;display:inline-block';
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    if (i) show.append(' ');
+    const w = document.createElement('span');
+    w.style.cssText = 'display:inline-block;white-space:nowrap';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.style.display = 'inline-block'; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  return { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Hot road"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Hot road, by Tony Schaffert. https://tonyschaffert.com/effects/hot-road/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import hotRoad from './hot-road.js'</i>
+<i class="c">//   const fx = hotRoad(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { heat: 1, reflection: 0.55, speed: 1 };
+
+<i class="k">const</i> ROAD = <i class="s">`precision highp float;
+uniform vec2 size; uniform float time,heat,reflection,ground,em; uniform sampler2D words;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 p=gl_FragCoord.xy;p.y=size.y-p.y;
+  float below=(p.y-ground)/em,y=p.y;
+  if(below&gt;0.)y=ground-(p.y-ground)*(1.+below*.12);                 // the road mirrors the word, slightly squashed
+  float near=exp(-abs(below)*(below&gt;0.?.5:2.1));                    // the air shakes most at the ground
+  float a=noise(vec2(p.x/em*2.2,p.y/em*5.-time*2.6))-.5,b=noise(vec2(p.x/em*6.,p.y/em*13.-time*5.))-.5;
+  vec2 bend=vec2(a*.11+b*.045,a*.04)*em*heat*near*(below&gt;0.?1.9:1.);
+  vec4 c=texture2D(words,(vec2(p.x,y)+bend)/size);
+  if(below&gt;0.){
+    float pool=smoothstep(.2,.62,noise(vec2(p.x/em*.7+time*.12,p.y/em*7.-time*.5))+.42-below*.42);
+    c*=reflection*pool*exp(-below*1.1);
+  }
+  gl_FragColor=c;
+}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> hotRoad(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, tex = null;
+  <i class="k">const</i> { show, chars, restore } = letters(el), style = getComputedStyle(el), color = style.color, before = el.style.color;
+  <i class="c">// Room for the shimmer around the word, and a full word height of road under it.</i>
+  <i class="k">const</i> view = shader(el, ROAD, (w, h) =&gt; { W = w; H = h; draw(); run?.refresh(); }, { maxDpr: 2, css: <i class="s">'left:-.5em;top:-.4em;width:calc(100% + 1em);height:calc(200% + .4em);z-index:0'</i> });
+  <i class="k">if</i> (view.gl) el.style.color = <i class="s">'transparent'</i>;
+  <i class="k">function</i> draw() {
+    <i class="k">if</i> (!view.gl) <i class="k">return</i>;
+    <i class="k">const</i> { canvas } = view.gl, k = canvas.width / W, page = Object.assign(document.createElement(<i class="s">'canvas'</i>), { width: canvas.width, height: canvas.height }), c = page.getContext(<i class="s">'2d'</i>);
+    <i class="k">const</i> box = canvas.getBoundingClientRect(), <i class="k">from</i> = show.getBoundingClientRect(), em = parseFloat(style.fontSize);
+    c.scale(k, k); c.fillStyle = color; c.font = <i class="s">`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`</i>;
+    <i class="k">let</i> ground = 0;
+    <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> chars) {
+      <i class="k">const</i> m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+      <i class="k">const</i> y = <i class="k">from</i>.top - box.top + s.offsetTop + (s.offsetHeight - up - down) / 2 + up;
+      c.fillText(s.textContent, <i class="k">from</i>.left - box.left + s.offsetLeft, y);
+      ground = Math.max(ground, y);
+    }
+    <i class="k">const</i> { gl } = view;
+    <i class="k">if</i> (!tex) view.texture(<i class="s">'words'</i>, 0, () =&gt; { tex = gl.getParameter(gl.TEXTURE_BINDING_2D); });
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page);
+    view.set(<i class="s">'ground'</i>, (ground + em * 0.03) * k); view.set(<i class="s">'em'</i>, em * k);
+  }
+  <i class="k">const</i> run = loop(el, t =&gt; { view.set(<i class="s">'time'</i>, t * o.speed); view.set(<i class="s">'heat'</i>, o.heat); view.set(<i class="s">'reflection'</i>, o.reflection); view.draw(); });
+  view.size();
+  document.fonts?.ready.then(() =&gt; { draw(); run.refresh(); });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); view.remove(); restore(); el.style.color = before; },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.</i>
+<i class="k">function</i> shader(el, source, onSize, options) {
+  <i class="k">const</i> box = fill(el, (w, h) =&gt; {
+    <i class="k">if</i> (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set(<i class="s">'size'</i>, [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias: false, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">const</i> places = {};
+  <i class="k">let</i> program;
+  <i class="k">if</i> (gl) {
+    gl.getExtension(<i class="s">'OES_standard_derivatives'</i>);
+    program = gl.createProgram();
+    <i class="k">const</i> parts = [[gl.VERTEX_SHADER, <i class="s">'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'</i>], [gl.FRAGMENT_SHADER, source]];
+    <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> parts) {
+      <i class="k">const</i> s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, <i class="k">new</i> Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    <i class="k">const</i> p = gl.getAttribLocation(program, <i class="s">'p'</i>);
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  <i class="c">// Numbers, arrays and '#rrggbb' colors</i>
+  <i class="k">function</i> set(name, value) {
+    <i class="k">if</i> (!gl) <i class="k">return</i>;
+    <i class="k">const</i> at = places[name] ??= gl.getUniformLocation(program, name);
+    <i class="k">const</i> v = typeof value === <i class="s">'string'</i> ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[<i class="s">`uniform${v.length}f`</i>](at, ...v);
+  }
+  <i class="k">return</i> {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      <i class="k">if</i> (!gl) <i class="k">return</i>;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> [[<i class="s">'WRAP_S'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'WRAP_T'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'MIN_FILTER'</i>, <i class="s">'LINEAR'</i>], [<i class="s">'MAG_FILTER'</i>, <i class="s">'LINEAR'</i>]]) gl.texParameteri(gl.TEXTURE_2D, gl[<i class="s">`TEXTURE_${k}`</i>], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); },
+  };
+}
+
+<i class="c">// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.</i>
+<i class="k">function</i> letters(el, text = el.textContent.trim()) {
+  <i class="k">const</i> kept = [...el.childNodes];
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  show.style.cssText = <i class="s">'position:relative;display:inline-block'</i>;
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    <i class="k">if</i> (i) show.append(<i class="s">' '</i>);
+    <i class="k">const</i> w = document.createElement(<i class="s">'span'</i>);
+    w.style.cssText = <i class="s">'display:inline-block;white-space:nowrap'</i>;
+    <i class="k">for</i> (<i class="k">const</i> ch <i class="k">of</i> word) {
+      <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>);
+      s.style.display = <i class="s">'inline-block'</i>; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  <i class="k">return</i> { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

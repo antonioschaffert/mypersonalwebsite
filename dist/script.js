@@ -7,7 +7,22 @@ const searchItems = [
   {title:'Blog',description:'Code, snippets and terminal tricks, ready to copy and paste.',href:'/blogs/en/',keywords:'blog posts articles snippets code download tutorials'},
   {title:'The human behind the code',description:'Florida-based developer, Purdue Boilermaker grad, husband, father of two, and Blue’s human.',href:'#about',keywords:'about tony schaffert husband married marriage wife blue golden retriever dog pet spouse best friend family father dad two kids children biography human developing purdue boilermaker graduate grad university florida education home location'},
   {title:'while(alive) { keepLearning() }',description:'Stay curious. Keep building. Never stop learning.',href:'#keep-learning',keywords:'slogan motto learning learn alive curiosity philosophy'},
-  {title:'Things I’ve built',description:'Explore my apps and projects.',href:'#work',keywords:'portfolio work projects developing software things built'}
+  {title:'Things I’ve built',description:'Explore my apps and projects.',href:'#work',keywords:'portfolio work projects developing software things built'},
+  // effects:start (written by scripts/build-effects.mjs)
+  {title:'Effects',description:'Background and text effects to copy, in plain JavaScript or React.',href:'/effects/',keywords:'effects motion design animation library components backgrounds text samples code free copy react'},
+  {title:"Solar wind",description:"Background: Blows light along the strands of any picture you give it.",href:'/effects/solar-wind/',keywords:"effect motion animation Animated image background particles flow field image animate fire sparks webgl shader hero"},
+  {title:"Heat lightning",description:"Background: A summer storm too far away to hear.",href:'/effects/heat-lightning/',keywords:"effect motion animation Lightning storm background storm clouds thunder sky night weather florida webgl shader"},
+  {title:"Rimshot",description:"Background: Ba dum tss, in dots.",href:'/effects/rimshot/',keywords:"effect motion animation Halftone dot wave background dots halftone ripple wave drum joke canvas pattern grid"},
+  {title:"Tide lines",description:"Background: A sea chart that keeps redrawing itself.",href:'/effects/tide-lines/',keywords:"effect motion animation Topographic contour line background topographic contour map waves water ocean lines sea webgl shader"},
+  {title:"Index scan",description:"Background: What a database does while you wait.",href:'/effects/index-scan/',keywords:"effect motion animation Database table scan background database table rows data sql query grid blue-db canvas loading"},
+  {title:"Game board",description:"Background: Every tile is the same. The paths never are.",href:'/effects/game-board/',keywords:"effect motion animation Truchet tile maze background truchet tiles maze pattern puzzle game rotate canvas geometric"},
+  {title:"Spark landing",description:"Text effect: Sparks blow in and set the word alight.",href:'/effects/spark-landing/',keywords:"effect motion animation Text lit by flying sparks text reveal particles sparks fire gradient headline entrance"},
+  {title:"Loose letters",description:"Text effect: Each letter hangs from its own nail.",href:'/effects/loose-letters/',keywords:"effect motion animation Swinging letters text effect text physics swing pendulum hover interactive letters"},
+  {title:"Hot road",description:"Text effect: August asphalt, with a mirage under it.",href:'/effects/hot-road/',keywords:"effect motion animation Heat haze and mirage text effect text heat haze mirage reflection distortion shimmer webgl shader"},
+  {title:"Neon sign",description:"Text effect: Lights up tube by tube. One of them never settles.",href:'/effects/neon-sign/',keywords:"effect motion animation Flickering neon sign text effect text neon glow flicker sign light retro"},
+  {title:"Typed by hand",description:"Text effect: A typewriter effect that makes mistakes.",href:'/effects/typed-by-hand/',keywords:"effect motion animation Typewriter text effect with typos text typewriter typing code terminal caret cursor realistic"},
+  {title:"Punchline",description:"Text effect: Setup, pause, impact.",href:'/effects/punchline/',keywords:"effect motion animation Slam-in punchline text effect text slam impact joke bounce squash kinetic typography entrance"}
+  // effects:end
 ];
 const dialog = document.querySelector('#site-search');
 const input = document.querySelector('#search-input');

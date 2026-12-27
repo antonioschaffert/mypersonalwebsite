@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import effects from '../effects/catalog.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://tonyschaffert.com';
@@ -14,7 +15,7 @@ const HTML_LANG = { en: 'en', pt: 'pt-BR' };
 
 const ui = {
   en: {
-    work: 'My work', blog: 'Blog', switchLabel: 'Ler em português', switchText: 'PT',
+    work: 'My work', effects: 'Effects', blog: 'Blog', switchLabel: 'Ler em português', switchText: 'PT',
     skip: 'Skip to content',
     blogTitle: 'Blog', blogHeadline: ['Notes, snippets,', 'things worth stealing.'],
     blogDescription: 'Code, snippets and terminal tricks from Tony Schaffert, ready to copy and paste.',
@@ -44,7 +45,7 @@ const ui = {
     fileHeader: url => ['Mac terminal aliases, from tonyschaffert.com', url, 'Paste into ~/.zshrc, then run: source ~/.zshrc'],
   },
   pt: {
-    work: 'Projetos', blog: 'Blog', switchLabel: 'Read in English', switchText: 'EN',
+    work: 'Projetos', effects: 'Efeitos', blog: 'Blog', switchLabel: 'Read in English', switchText: 'EN',
     skip: 'Pular para o conteúdo',
     blogTitle: 'Blog', blogHeadline: ['Notas, snippets,', 'coisas para copiar sem culpa.'],
     blogDescription: 'Código, snippets e truques de terminal do Tony Schaffert, prontos para copiar e colar.',
@@ -122,6 +123,7 @@ function head({ lang, title, description, path, altPath, type, jsonLd }) {
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blogs/blog.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script src="/pages.js" defer></script>
   <script src="/blogs/blog.js" defer></script>
 </head>`;
 }
@@ -132,7 +134,7 @@ function header(lang, otherPath) {
   return `<a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
-    <nav aria-label="Main navigation"><a href="/#work">${t.work}</a><a href="/blogs/${lang}/">${t.blog}</a><a class="lang-switch mono" href="${otherPath}" hreflang="${HTML_LANG[other]}" lang="${HTML_LANG[other]}" aria-label="${t.switchLabel}">${t.switchText}</a></nav>
+    <nav aria-label="Main navigation"><a href="/#work">${t.work}</a><a href="/effects/">${t.effects}</a><a href="/blogs/${lang}/">${t.blog}</a><a class="lang-switch mono" href="${otherPath}" hreflang="${HTML_LANG[other]}" lang="${HTML_LANG[other]}" aria-label="${t.switchLabel}">${t.switchText}</a></nav>
   </header>`;
 }
 
@@ -290,7 +292,7 @@ const posts = [];
 for (const file of postFiles) posts.push((await import(pathToFileURL(join(root, 'blog', file)))).default);
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
-const urls = ['/'];   // /lucifer/ is unlisted on purpose
+const urls = ['/', '/effects/', ...effects.map(fx => `/effects/${fx.slug}/`)];   // /lucifer/ is unlisted on purpose
 for (const lang of LANGS) {
   write(`blogs/${lang}/index.html`, indexPage(posts, lang));
   urls.push(`/blogs/${lang}/`);

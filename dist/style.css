@@ -48,6 +48,7 @@
 html:not(.viewer-opening):not(.viewer-closing)::view-transition-old(root){animation:vt-out .22s ease-out both}
 html:not(.viewer-opening):not(.viewer-closing)::view-transition-new(root){animation:lit .62s .1s cubic-bezier(.45,.05,.25,1) both;mask-image:linear-gradient(235deg,#000 calc(var(--lit) - 28%),transparent var(--lit))}
 html:not(.viewer-opening):not(.viewer-closing)::view-transition-group(site-header){z-index:2;animation-duration:.3s}
+::view-transition-group(.fx-stage){z-index:1;animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 ::view-transition-group(.post-title){z-index:3;animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 ::view-transition-old(.post-title),::view-transition-new(.post-title){width:auto;height:100%;animation-duration:.35s}
 ::view-transition-new(.post-title):only-child{animation:vt-in .25s .38s both}
@@ -56,3 +57,6 @@ html:not(.viewer-opening):not(.viewer-closing)::view-transition-group(site-heade
 @keyframes lit{from{--lit:0%}to{--lit:128%}}
 @keyframes vt-in{from{opacity:0}to{opacity:1}}
 @keyframes vt-out{from{opacity:1}to{opacity:0}}
+
+/* Phones have room for three links beside the search button. The human is a scroll away. */
+@media(max-width:700px){.nav-human{display:none}}

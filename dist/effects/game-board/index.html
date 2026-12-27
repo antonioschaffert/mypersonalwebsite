@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Game board: Truchet tile maze background | Tony Schaffert</title>
+  <meta name="description" content="Every tile is the same. The paths never are. Truchet tile maze background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/game-board/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Game board: Truchet tile maze background">
+  <meta property="og:description" content="Every tile is the same. The paths never are. Truchet tile maze background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/game-board/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/game-board/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Game board","description":"One tile with two curves on it, dealt at random. Each quarter turn breaks one path and joins another, so the maze keeps rewriting itself.","url":"https://tonyschaffert.com/effects/game-board/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="game-board" data-fn="gameBoard" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#ad80f4;--ink:#16101a;--k:1;view-transition-name:fx-game-board;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="game-board"></div></div>
+      <div class="fx-panel">
+        <h1>Game board</h1>
+        <p class="fx-line">Every tile is the same. The paths never are.</p>
+        <form class="fx-controls" aria-label="Adjust Game board" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-tile"><span>Tile size</span><output for="c-tile">84</output><input type="range" id="c-tile" name="tile" min="40" max="160" step="4" value="84"></label>
+          <label class="ctl ctl-range" for="c-thickness"><span>Path width</span><output for="c-thickness">0.34</output><input type="range" id="c-thickness" name="thickness" min="0.08" max="0.6" step="0.02" value="0.34"></label>
+          <label class="ctl ctl-range" for="c-turns"><span>Turns</span><output for="c-turns">1</output><input type="range" id="c-turns" name="turns" min="0" max="5" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-background"><span>Background</span><input type="color" id="c-background" name="background" value="#ad80f4"></label>
+          <label class="ctl ctl-color" for="c-path"><span>Path</span><input type="color" id="c-path" name="path" value="#16101a"></label>
+          <label class="ctl ctl-color" for="c-stripe"><span>Stripe</span><input type="color" id="c-stripe" name="stripe" value="#f4e6ff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/index-scan/" rel="prev" aria-label="Previous: Index scan"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Index scan</span></a><a href="/effects/spark-landing/" rel="next" aria-label="Next: Spark landing"><span>Spark landing</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>One tile with two curves on it, dealt at random. Each quarter turn breaks one path and joins another, so the maze keeps rewriting itself.</p><p class="fx-tip">Drag your cursor across the tiles to turn them.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 4.9 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/game-board/game-board.js" download>Download game-board.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Game board, by Tony Schaffert. https://tonyschaffert.com/effects/game-board/
+// A background in one file. Nothing to install.
+//
+//   import gameBoard from './game-board.js'
+//   const fx = gameBoard(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { background: '#ad80f4', path: '#16101a', stripe: '#f4e6ff', tile: 84, thickness: 0.34, turns: 1 };
+
+export default function gameBoard(el, options) {
+  let o = { ...defaults, ...options }, W = 0, H = 0, cols = 0, rows = 0, tiles = [], over = -1, due = 0;
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); deal(); run?.refresh(); });
+  const c = box.canvas.getContext('2d');
+  function deal() {
+    cols = Math.ceil(W / o.tile) + 1; rows = Math.ceil(H / o.tile) + 1;
+    tiles = Array.from({ length: cols * rows }, () =&gt; ({ from: Math.random() * 2 | 0, turn: 0, k: 1 }));
+  }
+  const spin = (i, dir = Math.random() &lt; 0.5 ? -1 : 1) =&gt; { const s = tiles[i]; if (s &amp;&amp; s.k &gt;= 1) { s.from += s.turn; s.turn = dir; s.k = 0; } };
+  const ease = k =&gt; k &lt; 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+  const run = loop(el, (t, dt) =&gt; {
+    due += dt * o.turns * tiles.length * 0.06;
+    while (due &gt; 1) { due--; spin(Math.random() * tiles.length | 0); }
+    const s = o.tile, h = s / 2, ox = (W - cols * s) / 2, oy = (H - rows * s) / 2;
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    // Two passes, so a turning tile slides under its neighbors' stripes and not over them.
+    for (const [color, width] of [[o.path, s * o.thickness], [o.stripe, s * o.thickness * 0.16]]) {
+      c.strokeStyle = color; c.lineWidth = width; c.lineCap = 'butt';
+      tiles.forEach((q, i) =&gt; {
+        if (color === o.path) q.k = Math.min(1, q.k + dt / 0.62);
+        const a = (q.from + q.turn * ease(q.k)) * Math.PI / 2, x = ox + (i % cols) * s + h, y = oy + (i / cols | 0) * s + h, C = Math.cos(a), S = Math.sin(a);
+        for (const [px, py, start] of [[-h, -h, 0], [h, h, Math.PI]]) {
+          c.beginPath(); c.arc(x + px * C - py * S, y + px * S + py * C, h, start + a - 0.012, start + a + Math.PI / 2 + 0.012); c.stroke();
+        }
+      });
+    }
+  });
+  const move = e =&gt; {
+    const b = el.getBoundingClientRect(), s = o.tile;
+    const x = Math.floor((e.clientX - b.left - (W - cols * s) / 2) / s), y = Math.floor((e.clientY - b.top - (H - rows * s) / 2) / s), i = y * cols + x;
+    if (i !== over) { over = i; spin(i, e.movementX &lt; 0 ? -1 : 1); }
+  };
+  el.addEventListener('pointermove', move);
+  box.size();
+  return {
+    set(more) { const tile = o.tile; o = { ...o, ...more }; if (o.tile !== tile) deal(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointermove', move); box.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Game board"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Game board, by Tony Schaffert. https://tonyschaffert.com/effects/game-board/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import gameBoard from './game-board.js'</i>
+<i class="c">//   const fx = gameBoard(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { background: <i class="s">'#ad80f4'</i>, path: <i class="s">'#16101a'</i>, stripe: <i class="s">'#f4e6ff'</i>, tile: 84, thickness: 0.34, turns: 1 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> gameBoard(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 0, H = 0, cols = 0, rows = 0, tiles = [], over = -1, due = 0;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); deal(); run?.refresh(); });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="k">function</i> deal() {
+    cols = Math.ceil(W / o.tile) + 1; rows = Math.ceil(H / o.tile) + 1;
+    tiles = Array.<i class="k">from</i>({ length: cols * rows }, () =&gt; ({ <i class="k">from</i>: Math.random() * 2 | 0, turn: 0, k: 1 }));
+  }
+  <i class="k">const</i> spin = (i, dir = Math.random() &lt; 0.5 ? -1 : 1) =&gt; { <i class="k">const</i> s = tiles[i]; <i class="k">if</i> (s &amp;&amp; s.k &gt;= 1) { s.<i class="k">from</i> += s.turn; s.turn = dir; s.k = 0; } };
+  <i class="k">const</i> ease = k =&gt; k &lt; 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    due += dt * o.turns * tiles.length * 0.06;
+    <i class="k">while</i> (due &gt; 1) { due--; spin(Math.random() * tiles.length | 0); }
+    <i class="k">const</i> s = o.tile, h = s / 2, ox = (W - cols * s) / 2, oy = (H - rows * s) / 2;
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    <i class="c">// Two passes, so a turning tile slides under its neighbors' stripes and not over them.</i>
+    <i class="k">for</i> (<i class="k">const</i> [color, width] <i class="k">of</i> [[o.path, s * o.thickness], [o.stripe, s * o.thickness * 0.16]]) {
+      c.strokeStyle = color; c.lineWidth = width; c.lineCap = <i class="s">'butt'</i>;
+      tiles.forEach((q, i) =&gt; {
+        <i class="k">if</i> (color === o.path) q.k = Math.min(1, q.k + dt / 0.62);
+        <i class="k">const</i> a = (q.<i class="k">from</i> + q.turn * ease(q.k)) * Math.PI / 2, x = ox + (i % cols) * s + h, y = oy + (i / cols | 0) * s + h, C = Math.cos(a), S = Math.sin(a);
+        <i class="k">for</i> (<i class="k">const</i> [px, py, start] <i class="k">of</i> [[-h, -h, 0], [h, h, Math.PI]]) {
+          c.beginPath(); c.arc(x + px * C - py * S, y + px * S + py * C, h, start + a - 0.012, start + a + Math.PI / 2 + 0.012); c.stroke();
+        }
+      });
+    }
+  });
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">const</i> b = el.getBoundingClientRect(), s = o.tile;
+    <i class="k">const</i> x = Math.floor((e.clientX - b.left - (W - cols * s) / 2) / s), y = Math.floor((e.clientY - b.top - (H - rows * s) / 2) / s), i = y * cols + x;
+    <i class="k">if</i> (i !== over) { over = i; spin(i, e.movementX &lt; 0 ? -1 : 1); }
+  };
+  el.addEventListener(<i class="s">'pointermove'</i>, move);
+  box.size();
+  <i class="k">return</i> {
+    set(more) { <i class="k">const</i> tile = o.tile; o = { ...o, ...more }; <i class="k">if</i> (o.tile !== tile) deal(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); box.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Index scan: Database table scan background | Tony Schaffert</title>
+  <meta name="description" content="What a database does while you wait. Database table scan background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/index-scan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Index scan: Database table scan background">
+  <meta property="og:description" content="What a database does while you wait. Database table scan background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/index-scan/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/index-scan/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Index scan","description":"A scan line reads the table row by row. Rows that match light up and fill in, left to right, like results arriving. Made with blue-db in mind.","url":"https://tonyschaffert.com/effects/index-scan/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="index-scan" data-fn="indexScan" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#05070b;--ink:#ffffff;--k:1;view-transition-name:fx-index-scan;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="index-scan"></div></div>
+      <div class="fx-panel">
+        <h1>Index scan</h1>
+        <p class="fx-line">What a database does while you wait.</p>
+        <form class="fx-controls" aria-label="Adjust Index scan" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-speed"><span>Scan speed</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0.2" max="4" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-matches"><span>Matches</span><output for="c-matches">0.16</output><input type="range" id="c-matches" name="matches" min="0" max="0.6" step="0.02" value="0.16"></label>
+          <label class="ctl ctl-range" for="c-rowHeight"><span>Row height</span><output for="c-rowHeight">26</output><input type="range" id="c-rowHeight" name="rowHeight" min="14" max="54" step="1" value="26"></label>
+          <label class="ctl ctl-color" for="c-background"><span>Background</span><input type="color" id="c-background" name="background" value="#05070b"></label>
+          <label class="ctl ctl-color" for="c-row"><span>Rows</span><input type="color" id="c-row" name="row" value="#1a2430"></label>
+          <label class="ctl ctl-color" for="c-match"><span>Match</span><input type="color" id="c-match" name="match" value="#45dcff"></label>
+          <label class="ctl ctl-color" for="c-scan"><span>Scan line</span><input type="color" id="c-scan" name="scan" value="#ffc63b"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/tide-lines/" rel="prev" aria-label="Previous: Tide lines"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Tide lines</span></a><a href="/effects/game-board/" rel="next" aria-label="Next: Game board"><span>Game board</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>A scan line reads the table row by row. Rows that match light up and fill in, left to right, like results arriving. Made with blue-db in mind.</p><p class="fx-tip">Point at a row to pick it out.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 5.6 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/index-scan/index-scan.js" download>Download index-scan.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Index scan, by Tony Schaffert. https://tonyschaffert.com/effects/index-scan/
+// A background in one file. Nothing to install.
+//
+//   import indexScan from './index-scan.js'
+//   const fx = indexScan(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { background: '#05070b', row: '#1a2430', match: '#45dcff', scan: '#ffc63b', rowHeight: 26, matches: 0.16, speed: 1 };
+
+export default function indexScan(el, options) {
+  let o = { ...defaults, ...options }, W = 0, H = 0, head = 0, pass = 1, hover = -1, heat = [];
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; heat = []; c.setTransform(dpr, 0, 0, dpr, 0, 0); run?.refresh(); });
+  const c = box.canvas.getContext('2d');
+  const rand = (a, b, s) =&gt; { const v = Math.sin(a * 127.1 + b * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const run = loop(el, (t, dt) =&gt; {
+    const rh = o.rowHeight, rows = Math.ceil(H / rh), cols = Math.max(3, Math.round(W / 170)), cw = W / cols, bar = rh * 0.38;
+    const from = Math.floor(head);
+    head += dt * 13 * o.speed;
+    if (!dt) { head = rows * 0.62; for (let r = 0; r &lt; head; r++) heat[r] = rand(r, 0, pass) &lt; o.matches ? 1 : 0; }
+    for (let r = Math.max(0, from); r &lt; Math.min(rows, Math.floor(head)); r++) if (rand(r, 0, pass) &lt; o.matches) heat[r] = 1.6;
+    if (head &gt; rows + 14) { head = -2; pass++; }          // a short rest, then the next query
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    for (let r = 0; r &lt; rows; r++) {
+      const y = r * rh, hot = r === hover ? Math.max(0.75, heat[r] || 0) : heat[r] || 0;
+      if (heat[r]) heat[r] = Math.max(0, heat[r] - dt * 0.42);
+      if (hot &gt; 0) { c.globalAlpha = Math.min(1, hot) * 0.16; c.fillStyle = o.match; c.fillRect(0, y, W, rh - 1); }
+      const near = Math.max(0, 1 - Math.abs(r - head) / 2.5);
+      for (let k = 0; k &lt; cols; k++) {
+        const w = cw * (0.22 + rand(r, k + 1, 3) * 0.55), x = k * cw + cw * 0.12;
+        c.globalAlpha = 0.55 + rand(k, r, 9) * 0.45; c.fillStyle = o.row;
+        c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, w, bar, bar / 2); c.fill();
+        // Matching cells fill up left to right, like results arriving.
+        if (hot &gt; 0) { const fillTo = Math.min(1, Math.max(0, (1.6 - (heat[r] || 0.8)) * 5 - k * 0.22)); if (fillTo &gt; 0) { c.globalAlpha = Math.min(1, hot); c.fillStyle = o.match; c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, Math.max(bar, w * fillTo), bar, bar / 2); c.fill(); } }
+        else if (near) { c.globalAlpha = near * 0.35; c.fillStyle = o.scan; c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, w, bar, bar / 2); c.fill(); }
+      }
+    }
+    const y = head * rh;
+    if (y &gt; -rh &amp;&amp; y &lt; H + rh) {
+      const g = c.createLinearGradient(0, y - rh * 3, 0, y);
+      g.addColorStop(0, o.scan + '00'); g.addColorStop(1, o.scan + '38');
+      c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, y - rh * 3, W, rh * 3);
+      c.fillStyle = o.scan; c.fillRect(0, y - 1, W, 2);
+    }
+    c.globalAlpha = 1;
+  });
+  const move = e =&gt; { hover = Math.floor((e.clientY - el.getBoundingClientRect().top) / o.rowHeight); }, leave = () =&gt; { hover = -1; };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+  box.size();
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); box.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Index scan"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Index scan, by Tony Schaffert. https://tonyschaffert.com/effects/index-scan/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import indexScan from './index-scan.js'</i>
+<i class="c">//   const fx = indexScan(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { background: <i class="s">'#05070b'</i>, row: <i class="s">'#1a2430'</i>, match: <i class="s">'#45dcff'</i>, scan: <i class="s">'#ffc63b'</i>, rowHeight: 26, matches: 0.16, speed: 1 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> indexScan(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 0, H = 0, head = 0, pass = 1, hover = -1, heat = [];
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; heat = []; c.setTransform(dpr, 0, 0, dpr, 0, 0); run?.refresh(); });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="k">const</i> rand = (a, b, s) =&gt; { <i class="k">const</i> v = Math.sin(a * 127.1 + b * 311.7 + s * 74.7) * 43758.5453; <i class="k">return</i> v - Math.floor(v); };
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">const</i> rh = o.rowHeight, rows = Math.ceil(H / rh), cols = Math.max(3, Math.round(W / 170)), cw = W / cols, bar = rh * 0.38;
+    <i class="k">const</i> <i class="k">from</i> = Math.floor(head);
+    head += dt * 13 * o.speed;
+    <i class="k">if</i> (!dt) { head = rows * 0.62; <i class="k">for</i> (<i class="k">let</i> r = 0; r &lt; head; r++) heat[r] = rand(r, 0, pass) &lt; o.matches ? 1 : 0; }
+    <i class="k">for</i> (<i class="k">let</i> r = Math.max(0, <i class="k">from</i>); r &lt; Math.min(rows, Math.floor(head)); r++) <i class="k">if</i> (rand(r, 0, pass) &lt; o.matches) heat[r] = 1.6;
+    <i class="k">if</i> (head &gt; rows + 14) { head = -2; pass++; }          <i class="c">// a short rest, then the next query</i>
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    <i class="k">for</i> (<i class="k">let</i> r = 0; r &lt; rows; r++) {
+      <i class="k">const</i> y = r * rh, hot = r === hover ? Math.max(0.75, heat[r] || 0) : heat[r] || 0;
+      <i class="k">if</i> (heat[r]) heat[r] = Math.max(0, heat[r] - dt * 0.42);
+      <i class="k">if</i> (hot &gt; 0) { c.globalAlpha = Math.min(1, hot) * 0.16; c.fillStyle = o.match; c.fillRect(0, y, W, rh - 1); }
+      <i class="k">const</i> near = Math.max(0, 1 - Math.abs(r - head) / 2.5);
+      <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; cols; k++) {
+        <i class="k">const</i> w = cw * (0.22 + rand(r, k + 1, 3) * 0.55), x = k * cw + cw * 0.12;
+        c.globalAlpha = 0.55 + rand(k, r, 9) * 0.45; c.fillStyle = o.row;
+        c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, w, bar, bar / 2); c.fill();
+        <i class="c">// Matching cells fill up left to right, like results arriving.</i>
+        <i class="k">if</i> (hot &gt; 0) { <i class="k">const</i> fillTo = Math.min(1, Math.max(0, (1.6 - (heat[r] || 0.8)) * 5 - k * 0.22)); <i class="k">if</i> (fillTo &gt; 0) { c.globalAlpha = Math.min(1, hot); c.fillStyle = o.match; c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, Math.max(bar, w * fillTo), bar, bar / 2); c.fill(); } }
+        <i class="k">else</i> <i class="k">if</i> (near) { c.globalAlpha = near * 0.35; c.fillStyle = o.scan; c.beginPath(); c.roundRect(x, y + (rh - bar) / 2, w, bar, bar / 2); c.fill(); }
+      }
+    }
+    <i class="k">const</i> y = head * rh;
+    <i class="k">if</i> (y &gt; -rh &amp;&amp; y &lt; H + rh) {
+      <i class="k">const</i> g = c.createLinearGradient(0, y - rh * 3, 0, y);
+      g.addColorStop(0, o.scan + <i class="s">'00'</i>); g.addColorStop(1, o.scan + <i class="s">'38'</i>);
+      c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, y - rh * 3, W, rh * 3);
+      c.fillStyle = o.scan; c.fillRect(0, y - 1, W, 2);
+    }
+    c.globalAlpha = 1;
+  });
+  <i class="k">const</i> move = e =&gt; { hover = Math.floor((e.clientY - el.getBoundingClientRect().top) / o.rowHeight); }, leave = () =&gt; { hover = -1; };
+  el.addEventListener(<i class="s">'pointermove'</i>, move); el.addEventListener(<i class="s">'pointerleave'</i>, leave);
+  box.size();
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); el.removeEventListener(<i class="s">'pointerleave'</i>, leave); box.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
