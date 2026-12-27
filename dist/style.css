@@ -43,7 +43,7 @@
    Browsers without view transitions just load the page. */
 @property --lit{syntax:'<percentage>';inherits:false;initial-value:0%}
 @media(prefers-reduced-motion:no-preference){
-@view-transition{navigation:auto}
+/* Each page allows transitions in its own <head>. From here, a cached page can start drawing before the browser knows. */
 .site-header{view-transition-name:site-header}
 html:not(.viewer-opening):not(.viewer-closing)::view-transition-old(root){animation:vt-out .22s ease-out both}
 html:not(.viewer-opening):not(.viewer-closing)::view-transition-new(root){animation:lit .62s .1s cubic-bezier(.45,.05,.25,1) both;mask-image:linear-gradient(235deg,#000 calc(var(--lit) - 28%),transparent var(--lit))}

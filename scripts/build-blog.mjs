@@ -104,6 +104,7 @@ function head({ lang, title, description, path, altPath, type, jsonLd }) {
   return `<!doctype html>
 <html lang="${HTML_LANG[lang]}">
 <head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0e">
