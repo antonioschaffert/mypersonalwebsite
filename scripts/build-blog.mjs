@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import effects from '../effects/catalog.mjs';
+import { iconTags } from '../logo/icons.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://tonyschaffert.com';
@@ -120,7 +121,7 @@ function head({ lang, title, description, path, altPath, type, jsonLd }) {
   <meta property="og:site_name" content="Tony Schaffert">
   <meta property="og:locale" content="${lang === 'pt' ? 'pt_BR' : 'en_US'}">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  ${iconTags}
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blogs/blog.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
@@ -313,6 +314,7 @@ const chooser = `<!doctype html>
   <meta name="robots" content="noindex, follow">
   <title>Blog | Tony Schaffert</title>
   <link rel="canonical" href="${SITE}/blogs/en/">
+  ${iconTags}
   <script>location.replace((navigator.language || '').toLowerCase().startsWith('pt') ? '/blogs/pt/' : '/blogs/en/');</script>
   <noscript><meta http-equiv="refresh" content="0; url=/blogs/en/"></noscript>
   <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;background:#0b0b0e;color:#f3f2f4;font:18px/1.6 Arial,sans-serif;text-align:center}a{color:#c5a7ff}</style>

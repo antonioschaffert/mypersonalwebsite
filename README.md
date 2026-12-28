@@ -41,6 +41,7 @@ The TS ribbon is one folded ribbon in Blue's cyan and amber. In page headers a n
 - `logo/shape.json`: the ribbon itself, as drawing coordinates. `logo/colors.mjs`: the color sets. `logo/ts-logo.js`: the `<ts-logo>` element, with its options listed at the top.
 - `dist/assets/ts-logo.svg` is the still logo, `dist/assets/ts-logo-live.svg` lights up and changes color by itself anywhere a picture works, and `dist/ts-logo.js` is the element for web pages: `<ts-logo glow cycle="3"></ts-logo>`.
 - After editing anything in `logo/`, run `node scripts/build-logo.mjs` and commit the output. It also writes `dist/favicon.svg`.
+- If the logo itself changed, also run `node scripts/build-icons.mjs` (Mac with Chrome) for `favicon.ico` and the iPhone icon, and raise the number in `logo/icons.mjs` and in the hand-written pages, or browsers keep showing the old icon.
 
 ## Motion
 

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import catalog from '../effects/catalog.mjs';
+import { iconTags } from '../logo/icons.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://tonyschaffert.com';
@@ -46,7 +47,7 @@ const head = ({ title, description, path, image, jsonLd }) => `<!doctype html>
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">` : `
   <meta name="twitter:card" content="summary">`}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  ${iconTags}
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blogs/blog.css">
   <link rel="stylesheet" href="/effects/effects.css">
