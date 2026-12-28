@@ -52,13 +52,14 @@ const head = ({ title, description, path, image, jsonLd }) => `<!doctype html>
   <link rel="stylesheet" href="/effects/effects.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
   <script src="/blogs/blog.js" defer></script>
   <script src="/effects/lab.js" type="module"></script>
 </head>
 <body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
     <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
   </header>`;
 const footer = `<footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">${new Date().getUTCFullYear()}</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top">${icon('M12 20V4M5 11l7-7 7 7')}</a></footer>

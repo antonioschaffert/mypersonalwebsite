@@ -34,6 +34,14 @@ Lúcifer is hidden from the homepage, search and sitemap. `/lucifer/` still work
 
 The biography, search index, and structured metadata include Purdue University and Florida. The closing motto is `while(alive) { keepLearning() }`.
 
+## Logo
+
+The TS ribbon is one folded ribbon in Blue's cyan and amber. In page headers a neon outline draws itself around it while someone points at it.
+
+- `logo/shape.json`: the ribbon itself, as drawing coordinates. `logo/colors.mjs`: the color sets. `logo/ts-logo.js`: the `<ts-logo>` element, with its options listed at the top.
+- `dist/assets/ts-logo.svg` is the still logo, `dist/assets/ts-logo-live.svg` lights up and changes color by itself anywhere a picture works, and `dist/ts-logo.js` is the element for web pages: `<ts-logo glow cycle="3"></ts-logo>`.
+- After editing anything in `logo/`, run `node scripts/build-logo.mjs` and commit the output. It also writes `dist/favicon.svg`.
+
 ## Motion
 
 Plain CSS and JavaScript, no libraries. The page is complete without it, and it all stays still when the visitor has reduced motion turned on.

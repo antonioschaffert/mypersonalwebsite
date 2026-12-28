@@ -125,6 +125,7 @@ function head({ lang, title, description, path, altPath, type, jsonLd }) {
   <link rel="stylesheet" href="/blogs/blog.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
   <script src="/blogs/blog.js" defer></script>
 </head>`;
 }
@@ -134,7 +135,7 @@ function header(lang, otherPath) {
   const other = lang === 'en' ? 'pt' : 'en';
   return `<a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
     <nav aria-label="Main navigation"><a href="/#work">${t.work}</a><a href="/effects/">${t.effects}</a><a href="/blogs/${lang}/">${t.blog}</a><a class="lang-switch mono" href="${otherPath}" hreflang="${HTML_LANG[other]}" lang="${HTML_LANG[other]}" aria-label="${t.switchLabel}">${t.switchText}</a></nav>
   </header>`;
 }
