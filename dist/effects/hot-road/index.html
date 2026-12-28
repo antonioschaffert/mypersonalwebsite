@@ -53,7 +53,7 @@
     <section class="fx-code section-wrap" aria-labelledby="code-title">
       <h2 id="code-title">Take it</h2>
       <ol class="fx-steps">
-        <li><h3>Get the file</h3><p>One file, 9.0 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/hot-road/hot-road.js" download>Download hot-road.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Hot road, by Tony Schaffert. https://tonyschaffert.com/effects/hot-road/
+        <li><h3>Get the file</h3><p>One file, 9.1 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/hot-road/hot-road.js" download>Download hot-road.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Hot road, by Tony Schaffert. https://tonyschaffert.com/effects/hot-road/
 // A text effect in one file. Nothing to install.
 //
 //   import hotRoad from './hot-road.js'
@@ -83,15 +83,15 @@ void main(){
 
 export default function hotRoad(el, options) {
   let o = { ...defaults, ...options }, W = 1, H = 1, tex = null;
-  const { show, chars, restore } = letters(el), style = getComputedStyle(el), color = style.color, before = el.style.color;
+  const { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor;
   // Room for the shimmer around the word, and a full word height of road under it.
   const view = shader(el, ROAD, (w, h) =&gt; { W = w; H = h; draw(); run?.refresh(); }, { maxDpr: 2, css: 'left:-.5em;top:-.4em;width:calc(100% + 1em);height:calc(200% + .4em);z-index:0' });
-  if (view.gl) el.style.color = 'transparent';
+  if (view.gl) el.style.webkitTextFillColor = 'transparent';               // hides the real text, but its color can still be read
   function draw() {
     if (!view.gl) return;
     const { canvas } = view.gl, k = canvas.width / W, page = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height }), c = page.getContext('2d');
     const box = canvas.getBoundingClientRect(), from = show.getBoundingClientRect(), em = parseFloat(style.fontSize);
-    c.scale(k, k); c.fillStyle = color; c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    c.scale(k, k); c.fillStyle = style.color; c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     let ground = 0;
     for (const s of chars) {
       const m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
@@ -111,7 +111,7 @@ export default function hotRoad(el, options) {
   document.fonts?.ready.then(() =&gt; { draw(); run.refresh(); });
   return {
     set(more) { o = { ...o, ...more }; run.refresh(); },
-    destroy() { run.stop(); view.remove(); restore(); el.style.color = before; },
+    destroy() { run.stop(); view.remove(); restore(); el.style.webkitTextFillColor = before; },
   };
 }
 
@@ -272,15 +272,15 @@ void main(){
 
 <i class="k">export</i> <i class="k">default</i> <i class="k">function</i> hotRoad(el, options) {
   <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, tex = null;
-  <i class="k">const</i> { show, chars, restore } = letters(el), style = getComputedStyle(el), color = style.color, before = el.style.color;
+  <i class="k">const</i> { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor;
   <i class="c">// Room for the shimmer around the word, and a full word height of road under it.</i>
   <i class="k">const</i> view = shader(el, ROAD, (w, h) =&gt; { W = w; H = h; draw(); run?.refresh(); }, { maxDpr: 2, css: <i class="s">'left:-.5em;top:-.4em;width:calc(100% + 1em);height:calc(200% + .4em);z-index:0'</i> });
-  <i class="k">if</i> (view.gl) el.style.color = <i class="s">'transparent'</i>;
+  <i class="k">if</i> (view.gl) el.style.webkitTextFillColor = <i class="s">'transparent'</i>;               <i class="c">// hides the real text, but its color can still be read</i>
   <i class="k">function</i> draw() {
     <i class="k">if</i> (!view.gl) <i class="k">return</i>;
     <i class="k">const</i> { canvas } = view.gl, k = canvas.width / W, page = Object.assign(document.createElement(<i class="s">'canvas'</i>), { width: canvas.width, height: canvas.height }), c = page.getContext(<i class="s">'2d'</i>);
     <i class="k">const</i> box = canvas.getBoundingClientRect(), <i class="k">from</i> = show.getBoundingClientRect(), em = parseFloat(style.fontSize);
-    c.scale(k, k); c.fillStyle = color; c.font = <i class="s">`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`</i>;
+    c.scale(k, k); c.fillStyle = style.color; c.font = <i class="s">`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`</i>;
     <i class="k">let</i> ground = 0;
     <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> chars) {
       <i class="k">const</i> m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
@@ -300,7 +300,7 @@ void main(){
   document.fonts?.ready.then(() =&gt; { draw(); run.refresh(); });
   <i class="k">return</i> {
     set(more) { o = { ...o, ...more }; run.refresh(); },
-    destroy() { run.stop(); view.remove(); restore(); el.style.color = before; },
+    destroy() { run.stop(); view.remove(); restore(); el.style.webkitTextFillColor = before; },
   };
 }
 

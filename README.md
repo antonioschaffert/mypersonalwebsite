@@ -40,7 +40,7 @@ Plain CSS and JavaScript, no libraries. The page is complete without it, and it 
 
 - **Screenshot viewer.** Clicking an app screenshot opens it in place, using view transitions where the browser has them. A card that shows only an icon can list its screenshots in a `<template class="card-screens">`, as Dad Jokes Vault does. Up to three per card are animated.
 - **Solar wind.** The strands' directions are read from `solar-wind-hero.webp` in the browser, so replacing that image keeps the effect working. Skipped for visitors with data saver on.
-- **Blue.** Walks along the bottom of the page as you scroll, hides if he stops on top of text, and lies down on the footer line. The motto types itself out once.
+- **Blue.** Walks along the bottom of the page as you scroll, hides after stopping on top of text, and lies down on the footer line. The motto types itself out once.
 - **Page transitions** between the homepage and the blog are at the end of `dist/style.css`.
 
 The first prototype, with on/off switches, is on the `motion-sample` branch.
@@ -49,7 +49,7 @@ The first prototype, with on/off switches, is on the `motion-sample` branch.
 
 `/effects/` is a browsable wall of background and text effects that anyone can copy. Each one has its own page with live controls, a download, and HTML and React code that carries the chosen settings. All of them are original.
 
-- `effects/src/<slug>.js`: one effect. It exports `defaults` and a function that takes an element and options, and returns `set`, `destroy` and sometimes `replay`. The first line names the shared pieces it needs from `effects/parts/`.
+- `effects/src/<slug>.js`: one effect. It exports `defaults` and a function that takes an element and options, and returns `set`, `destroy` and sometimes `replay`. The first line names the shared pieces it needs from `effects/parts/`. Taffy and Rubber neon can be grabbed; pass `hands: false` where a drag should do nothing, as the gallery tiles do.
 - `effects/catalog.mjs`: names, copy, colors, controls and search keywords. An effect appears on the site once it is listed here.
 - `dist/effects/effects.css` and `dist/effects/lab.js`: the gallery itself, edited by hand.
 - `dist/effects/<slug>/card.jpg`: the 1200 x 630 picture shown when someone shares the link. It is a screenshot, so retake it if the effect changes. Without one, the page simply has no preview picture.
@@ -65,6 +65,8 @@ node scripts/build-effects.mjs && node scripts/build-blog.mjs
 ## New Year page
 
 `/2027/` is a short scene: Blue pulls the loose tube of a neon 2026 until the 6 becomes a 7, then a message types itself. The tube, the numbers and Blue all stretch and spring back, and once the scene is over visitors can pull a number and let it go. Everything is in `dist/2027/`: the page and its words in `index.html`, the drawing and timing in `scene.js`. The dog is a copy of the one in `dist/motion.js` with three extra poses. `card.jpg` is the picture shown when someone shares the link.
+
+`/blue/` is Blue's yard. It opens with Blue hauling 2027 into view on a leash, one rubber number at a time, and then it is a toy: type a trick (English or Portuguese), throw the ball, hold it up high, take it back and play tug, pet Blue, or pull a number. Everything is in `dist/blue/`: the page in `index.html`, the rest in `play.js`. Poses are in `POSE`, tricks in `DO`, the words for each trick in `KNOWS`, and what the page says back in `SAYS`. `/blue/?say=backflip` opens the page and does that trick. After January, change the opening in `start()` if 2027 should no longer be the welcome.
 
 ## Local preview
 

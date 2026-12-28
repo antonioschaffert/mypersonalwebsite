@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Play with Blue | Tony Schaffert</title>
+  <meta name="description" content="Type a trick or throw the ball. Blue, a neon golden retriever, does the rest.">
+  <link rel="canonical" href="https://tonyschaffert.com/blue/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play with Blue">
+  <meta property="og:description" content="Type a trick or throw the ball. Blue does the rest.">
+  <meta property="og:url" content="https://tonyschaffert.com/blue/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/blue/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body{overflow-x:hidden}
+    .site-header{border-color:transparent;position:relative;z-index:2}
+    .yard{position:relative;height:calc(100svh - 100px);min-height:520px}
+    #scene{position:absolute;left:0;top:-100px;width:100%;height:calc(100% + 100px);display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    .yard h1,.yard label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .desk{position:absolute;left:0;right:0;top:var(--desk,74%);display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 5%;pointer-events:none}
+    .ask{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+    #say{pointer-events:auto;width:min(100%,14ch);padding:0;border:0;border-radius:6px;background:none;color:#f3f2f4;font:400 clamp(30px,3.7vw,54px)/1.25 'JetBrains Mono',monospace;letter-spacing:-.045em;text-align:center;caret-color:#37dcf5;outline:0}
+    #say::placeholder{color:#76727f;opacity:1}
+    #say:focus-visible{outline:2px solid #37dcf5;outline-offset:3px}
+    #say.typed:focus-visible{outline-color:transparent}
+    #say.done{color:#ffc63b}
+    #note{margin:0;min-height:1.5em;color:#a5a2ad;font-size:15px;text-align:center}
+    .tricks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .tricks button{pointer-events:auto;min-height:44px;padding:0 16px;border:1px solid #3a3842;border-radius:5px;background:#0b0b0ecc;color:#c9c7cf;font-size:14px;cursor:pointer}
+    .tricks button:hover{color:#fff;border-color:#6d6a78}
+    @media(max-width:700px){.yard{height:calc(100svh - 80px)}#scene{top:-80px;height:calc(100% + 80px)}.desk{gap:10px}.tricks{gap:7px}.tricks button{padding:0 13px}#note{font-size:14px}}
+  </style>
+  <script src="/pages.js" defer></script>
+  <script src="/blue/play.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="yard">
+    <h1>Play with Blue</h1>
+    <canvas id="scene" role="img" aria-label="Blue, a neon golden retriever, in a yard at night with a glowing rubber ball."></canvas>
+    <div class="desk">
+    <form class="ask">
+      <label for="say">Tell Blue what to do</label>
+      <input id="say" type="text" placeholder="type a trick" maxlength="24" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <p id="note" role="status"></p>
+    </form>
+    <div class="tricks" role="group" aria-label="Tricks Blue knows">
+      <button type="button">2027</button><button type="button">Sit</button><button type="button">Roll over</button><button type="button">Spin</button><button type="button">Speak</button><button type="button">Backflip</button><button type="button">Dance</button><button type="button">Dig</button><button type="button">Sleep</button><button type="button">Squirrel!</button>
+    </div>
+    </div>
+  </main>
+</body>
+</html>

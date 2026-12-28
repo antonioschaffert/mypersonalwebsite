@@ -28,15 +28,15 @@ void main(){
 
 export default function hotRoad(el, options) {
   let o = { ...defaults, ...options }, W = 1, H = 1, tex = null;
-  const { show, chars, restore } = letters(el), style = getComputedStyle(el), color = style.color, before = el.style.color;
+  const { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor;
   // Room for the shimmer around the word, and a full word height of road under it.
   const view = shader(el, ROAD, (w, h) => { W = w; H = h; draw(); run?.refresh(); }, { maxDpr: 2, css: 'left:-.5em;top:-.4em;width:calc(100% + 1em);height:calc(200% + .4em);z-index:0' });
-  if (view.gl) el.style.color = 'transparent';
+  if (view.gl) el.style.webkitTextFillColor = 'transparent';               // hides the real text, but its color can still be read
   function draw() {
     if (!view.gl) return;
     const { canvas } = view.gl, k = canvas.width / W, page = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height }), c = page.getContext('2d');
     const box = canvas.getBoundingClientRect(), from = show.getBoundingClientRect(), em = parseFloat(style.fontSize);
-    c.scale(k, k); c.fillStyle = color; c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    c.scale(k, k); c.fillStyle = style.color; c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     let ground = 0;
     for (const s of chars) {
       const m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
@@ -56,7 +56,7 @@ export default function hotRoad(el, options) {
   document.fonts?.ready.then(() => { draw(); run.refresh(); });
   return {
     set(more) { o = { ...o, ...more }; run.refresh(); },
-    destroy() { run.stop(); view.remove(); restore(); el.style.color = before; },
+    destroy() { run.stop(); view.remove(); restore(); el.style.webkitTextFillColor = before; },
   };
 }
 

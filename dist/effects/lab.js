@@ -1,7 +1,8 @@
 // The /effects/ pages: live tiles on the wall, and the controls and code on each effect's own page.
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
-// Some browsers run this before the styles are in. Effects measure the page, so wait for them.
-await Promise.all($$('link[rel=stylesheet]').map(l => l.sheet || new Promise(r => { l.onload = l.onerror = r; })));
+// Safari can run this before the styles apply. Effects measure the page and read its colors, so wait until effects.css is in.
+const box = $('.stage,.tile-stage');
+for (let tries = 0; box && getComputedStyle(box).display !== 'grid' && tries < 300; tries++) await new Promise(r => setTimeout(r, 16));
 const load = slug => import(`/effects/${slug}/${slug}.js`);
 
 /* The wall: an effect starts when its tile comes near the screen. */

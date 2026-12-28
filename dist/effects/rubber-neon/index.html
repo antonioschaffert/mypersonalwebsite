@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Rubber neon: Stretchy neon text effect | Tony Schaffert</title>
+  <meta name="description" content="Your name in neon tubes that stretch. Stretchy neon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/rubber-neon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rubber neon: Stretchy neon text effect">
+  <meta property="og:description" content="Your name in neon tubes that stretch. Stretchy neon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/rubber-neon/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/rubber-neon/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rubber neon","description":"Every letter is drawn as real tubes would be bent, with its own small alphabet, so there is no font to load. Pull a tube and it gets thin, then snaps back and shakes its neighbors. This is what Blue pulls on in the 2027 sign.","url":"https://tonyschaffert.com/effects/rubber-neon/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><span class="brand-mark">ts<span>_</span></span><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="rubber-neon" data-fn="rubberNeon" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#190d2b;--ink:#ffffff;--k:1.3;view-transition-name:fx-rubber-neon;view-transition-class:fx-stage"><div class="fx-text" id="fx" data-fx="rubber-neon">Pull me</div></div>
+      <div class="fx-panel">
+        <h1>Rubber neon</h1>
+        <p class="fx-line">Your name in neon tubes that stretch.</p>
+        <form class="fx-controls" aria-label="Adjust Rubber neon" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Pull me" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-stretch"><span>Stretch</span><output for="c-stretch">1</output><input type="range" id="c-stretch" name="stretch" min="0.2" max="1.6" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-bounce"><span>Bounce</span><output for="c-bounce">1</output><input type="range" id="c-bounce" name="bounce" min="0.2" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-glow"><span>Glow</span><output for="c-glow">1</output><input type="range" id="c-glow" name="glow" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-thickness"><span>Tube</span><output for="c-thickness">1</output><input type="range" id="c-thickness" name="thickness" min="0.4" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-from"><span>First color</span><input type="color" id="c-from" name="from" value="#ffb13b"></label>
+          <label class="ctl ctl-color" for="c-to"><span>Last color</span><input type="color" id="c-to" name="to" value="#b06bff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/taffy/" rel="prev" aria-label="Previous: Taffy"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Taffy</span></a><a href="/effects/solar-wind/" rel="next" aria-label="Next: Solar wind"><span>Solar wind</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Every letter is drawn as real tubes would be bent, with its own small alphabet, so there is no font to load. Pull a tube and it gets thin, then snaps back and shakes its neighbors. This is what Blue pulls on in the 2027 sign.</p><p class="fx-tip">Type your name, then pull on it.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 20.8 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/rubber-neon/rubber-neon.js" download>Download rubber-neon.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Rubber neon, by Tony Schaffert. https://tonyschaffert.com/effects/rubber-neon/
+// A text effect in one file. Nothing to install.
+//
+//   import rubberNeon from './rubber-neon.js'
+//   const fx = rubberNeon(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { from: '#ffb13b', to: '#b06bff', glow: 1, thickness: 1, stretch: 1, bounce: 1, hands: true, every: 0 };
+
+// One bent tube per line, on a grid where a capital is 100 tall: [width, path].
+const O = 'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0', C = 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80', P = 'M6 100V0H32C64 0 64 54 32 54H6';
+const TUBES = {
+  A: [62, 'M3 100L31 0L59 100M13 66H49'], B: [63, 'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'], C: [61, C], D: [62, 'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'],
+  E: [58, 'M56 0H6V100H57M6 48H48'], F: [57, 'M56 0H6V100M6 48H46'], G: [62, 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'], H: [62, 'M6 0V100M56 0V100M6 48H56'],
+  I: [12, 'M6 0V100'], J: [56, 'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'], K: [60, 'M6 0V100M56 0L6 58M25 36L58 100'], L: [56, 'M6 0V100H54'],
+  M: [76, 'M5 100V0L38 62L71 0V100'], N: [62, 'M6 100V0L56 100V0'], O: [62, O], P: [59, P], Q: [64, O + 'M38 74L61 106'], R: [61, P + 'M32 54L58 100'],
+  S: [61, 'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'], T: [62, 'M2 0H60M31 0V100'], U: [62, 'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'],
+  V: [62, 'M3 0L31 100L59 0'], W: [82, 'M3 0L22 100L41 22L60 100L79 0'], X: [62, 'M5 0L57 100M57 0L5 100'], Y: [62, 'M3 0L31 48L59 0M31 48V100'], Z: [62, 'M5 0H57L4 100H58'],
+  0: [62, O], 1: [36, 'M8 18L30 0V100'], 2: [62, 'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'], 3: [61, 'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'],
+  4: [62, 'M46 100V0L3 70H60'], 5: [61, 'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'], 6: [62, 'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'],
+  7: [62, 'M2 0H60C42 30 25 62 21 100'], 8: [62, 'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'], 9: [62, 'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'],
+  '.': [12, 'M6 95V100'], ',': [14, 'M9 94C10 104 7 110 3 114'], '!': [12, 'M6 0V68M6 95V100'], '?': [56, 'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'], &quot;'&quot;: [12, 'M6 0V20'], '&quot;': [28, 'M6 0V20M22 0V20'],
+  '-': [44, 'M4 50H40'], '+': [54, 'M27 27V75M3 51H51'], '=': [54, 'M3 40H51M3 62H51'], '/': [46, 'M3 104L43 -4'], ':': [12, 'M6 34V39M6 90V95'], '#': [66, 'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'], '&amp;': [68, 'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'],
+  '(': [26, 'M22 -4C0 26 0 74 22 104'], ')': [26, 'M4 -4C26 26 26 74 4 104'], '♥': [84, 'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'],
+};
+TUBES['’'] = TUBES[&quot;'&quot;]; TUBES['❤'] = TUBES['♥'];
+// Accents, drawn over the middle of the letter below them.
+const MARKS = { '\u0301': 'M-6 -14L9 -28', '\u0300': 'M6 -14L-9 -28', '\u0302': 'M-13 -14L0 -28L13 -14', '\u0303': 'M-16 -16C-9 -30 9 -8 16 -22', '\u0308': 'M-10 -20V-17M10 -20V-17', '\u0327': 'M0 100C12 106 8 120 -7 117' };
+
+export default function rubberNeon(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, dirty = true, clock = 0, next = 0, held = null, tug = null;
+  const CAP = 0.74, GAP = 22, { show, chars, restore } = letters(el), before = el.style.webkitTextFillColor;
+  const ruler = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  el.style.webkitTextFillColor = 'transparent';
+  // Every letter is a set of tubes, and every tube a row of points on springs. x, y: how far each point is from home.
+  const signs = chars.map((s, i) =&gt; {
+    const [base, ...marks] = s.textContent.toUpperCase().normalize('NFD'), [w, path] = TUBES[base] || [40, ''];
+    const lines = [...path.split(/(?=M)/), ...marks.map(m =&gt; MARKS[m]).filter(Boolean)].filter(Boolean);
+    const tubes = lines.map((d, n) =&gt; {
+      ruler.setAttribute('d', d);
+      const long = ruler.getTotalLength(), count = Math.max(4, Math.min(120, Math.round(long / 2.7))), shift = n &gt;= path.split(/(?=M)/).filter(Boolean).length ? w / 2 : 0;
+      const home = Array.from({ length: count }, (_, k) =&gt; { const p = ruler.getPointAtLength(long * k / (count - 1)); return [(p.x + shift + GAP / 2) / 100, p.y / 100]; });
+      const ring = count &gt; 8 &amp;&amp; Math.hypot(home[0][0] - home[count - 1][0], home[0][1] - home[count - 1][1]) &lt; 0.01;
+      return { home, ring, rest: long / 100 / (count - 1), q: home.map(() =&gt; ({ x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0 })) };
+    });
+    // Where two tubes of one letter touch, or a tube comes back to itself, they are joined.
+    const joins = [], close = (a, b) =&gt; Math.hypot(a[0] - b[0], a[1] - b[1]);
+    for (const { home, ring, q } of tubes) if (!ring) for (const end of [0, home.length - 1]) { let best = [0.05]; home.forEach((p, k) =&gt; { const d = close(p, home[end]); if (Math.abs(k - end) &gt; 8 &amp;&amp; d &lt; best[0]) best = [d, q[end], q[k]]; }); if (best[1]) joins.push(best.slice(1)); }
+    tubes.forEach((a, n) =&gt; tubes.slice(n + 1).forEach(b =&gt; {
+      let best = [0.06];
+      a.home.forEach((p, i) =&gt; b.home.forEach((r, j) =&gt; { const d = close(p, r); if (d &lt; best[0]) best = [d, a.q[i], b.q[j]]; }));
+      if (best[1]) joins.push(best.slice(1));
+    }));
+    s.style.width = `${((w + GAP) / 100 * CAP).toFixed(3)}em`;
+    return { tubes, joins, x: 0, y: 0, on: 0, at: 0.15 + i * Math.min(0.13, 1.1 / chars.length), awake: true };
+  });
+
+  const box = fill(el, (w, hh, dpr) =&gt; { W = w; H = hh; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: 'left:-1.3em;top:-1.3em;width:calc(100% + 2.6em);height:calc(100% + 2.6em);z-index:0' });
+  const c = box.canvas.getContext('2d');
+  function measure() {
+    show.style.fontSize = '';                                                // a word too long for its space shrinks until it fits
+    const room = Math.min(el.clientWidth, (el.parentElement?.clientWidth ?? 1e9) * 0.94);
+    if (show.offsetWidth &gt; room + 1) show.style.fontSize = `${(room / show.offsetWidth).toFixed(3)}em`;
+    const a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1, em = parseFloat(getComputedStyle(show).fontSize);
+    h = em * CAP; dirty = true;
+    chars.forEach((s, i) =&gt; { signs[i].x = (b.left - a.left) / k + s.offsetLeft; signs[i].y = (b.top - a.top) / k + s.offsetTop + (s.offsetHeight - h) / 2; });
+  }
+
+  // The color walks around the wheel the short way, so the middle letters stay bright.
+  const wheel = hex =&gt; { const [r, g, b] = [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b), l = hi - d / 2; return [d ? (hi === r ? (g - b) / d + 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360 : 0, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l]; };
+  let colors = [];
+  function dye() { const a = wheel(o.from), b = wheel(o.to), turn = ((b[0] - a[0] + 540) % 360) - 180; colors = signs.map((_, i) =&gt; { const t = signs.length &gt; 1 ? i / (signs.length - 1) : 0; return [a[0] + turn * t, (a[1] + (b[1] - a[1]) * t) * 100, (a[2] + (b[2] - a[2]) * t) * 100]; }); dirty = true; }
+  const ink = ([a, s, l], alpha, white = 0) =&gt; `hsla(${a.toFixed(1)},${s.toFixed(1)}%,${(l + (100 - l) * white).toFixed(1)}%,${alpha})`;
+
+  const kick = (sign, power) =&gt; { sign.awake = true; sign.tubes.forEach(({ home, q }) =&gt; q.forEach((p, k) =&gt; { p.vx += (home[k][0] - 0.35) * h * power; p.vy += (home[k][1] - 0.5) * h * power * 1.3; })); };
+  // Rubber: it follows the hand at first, then gets harder and harder to pull.
+  const reach = () =&gt; { const far = Math.hypot(held.x, held.y) || 1, most = 1.5 * h * o.stretch, r = most * Math.tanh(far / most) / far; return [held.x * r, held.y * r]; };
+  function step(dt) {
+    signs.forEach((sign, i) =&gt; {
+      if (!sign.awake) return;
+      const mine = held?.sign === sign ? held : null, [gx, gy] = mine ? reach() : [0, 0];
+      let busy = mine ? 1 : 0;
+      for (const { home, ring, q } of sign.tubes) {
+        const n = q.length;
+        for (let k = 0; k &lt; n; k++) {
+          const p = q[k], a = q[k ? k - 1 : ring ? n - 2 : 0], b = q[k &lt; n - 1 ? k + 1 : ring ? 1 : n - 1], far = mine ? (home[k][0] - mine.at[0]) ** 2 + (home[k][1] - mine.at[1]) ** 2 : 0, K = (620 - 380 * home[k][1]) * (mine ? 3 : 1), lean = mine ? 0.5 * Math.exp(-far * 4) + 0.5 * Math.exp(-far * 38) : 0, D = 4.4 / Math.max(0.15, o.bounce);
+          p.ax = -K * (p.x - gx * lean) - D * p.vx + 13000 * (a.x + b.x - 2 * p.x) + 34 * (a.vx + b.vx - 2 * p.vx);
+          p.ay = -K * (p.y - gy * lean) - D * p.vy + 13000 * (a.y + b.y - 2 * p.y) + 34 * (a.vy + b.vy - 2 * p.vy);
+        }
+        for (const p of q) { p.vx += p.ax * dt; p.vy += p.ay * dt; p.x += p.vx * dt; p.y += p.vy * dt; busy = Math.max(busy, Math.abs(p.x) + Math.abs(p.y) + (Math.abs(p.vx) + Math.abs(p.vy)) * 0.05); }
+        if (ring) Object.assign(q[n - 1], q[0]);
+      }
+      for (const [a, b] of sign.joins) for (const key of ['x', 'y', 'vx', 'vy']) a[key] = b[key] = (a[key] + b[key]) / 2;
+      if (mine) { const { p } = mine; p.x += (gx - p.x) * 0.3; p.y += (gy - p.y) * 0.3; p.vx = p.vy = 0; if (mine.ring) Object.assign(mine.ring, p); }
+      if (busy &lt; 0.06) { sign.awake = false; sign.tubes.forEach(({ q }) =&gt; q.forEach(p =&gt; { p.x = p.y = p.vx = p.vy = 0; })); }
+    });
+  }
+
+  function take(sign, tube, k) {
+    const last = tube.q.length - 1;
+    held = { sign, p: tube.q[k], ring: tube.ring &amp;&amp; (k === 0 || k === last) ? tube.q[last - k] : null, at: tube.home[k], home: [sign.x + tube.home[k][0] * h, sign.y + tube.home[k][1] * h], x: 0, y: 0 };
+    sign.awake = true;
+  }
+  function letGo() {
+    if (!held) return;
+    const at = signs.indexOf(held.sign), { x, y } = held.p;                    // the neighbors feel it too
+    signs.forEach((s, i) =&gt; { const d = Math.abs(i - at); if (d &amp;&amp; d &lt; 4 &amp;&amp; s.y === held.sign.y) { s.awake = true; s.tubes.forEach(({ home, q }) =&gt; q.forEach((p, k) =&gt; { p.vx += x * (3.4 / d) * (0.4 + home[k][1]); p.vy += y * (2.2 / d); })); } });
+    held = null;
+  }
+  // An unseen hand: takes one letter, pulls, lets go.
+  function pull(i = Math.random() * signs.length | 0) {
+    const sign = signs[i], tube = sign?.tubes[0];
+    if (!tube || held) return;
+    take(sign, tube, tube.q.length * (0.12 + Math.random() * 0.76) | 0);
+    const a = Math.atan2(held.home[1] - sign.y - h / 2, (held.home[0] - sign.x - 0.4 * h) * 0.8) + (Math.random() - 0.5) * 0.7, far = h * (0.8 + Math.random() * 0.5);
+    tug = { at: clock, x: Math.cos(a) * far, y: Math.sin(a) * far };
+  }
+
+  function draw() {
+    c.clearRect(0, 0, W, H); c.lineCap = c.lineJoin = 'round';
+    const t = Math.max(1.6, h * 0.05 * o.thickness);
+    signs.forEach((sign, i) =&gt; {
+      const on = sign.on, color = colors[i], path = new Path2D(), thin = [];
+      for (const { home, ring, rest, q } of sign.tubes) {
+        const at = k =&gt; [sign.x + home[k][0] * h + q[k].x, sign.y + home[k][1] * h + q[k].y], n = q.length;
+        let p = at(0), was = p, most = 1;
+        const runs = [];
+        path.moveTo(...p);
+        for (let k = 1; k &lt; n; k++) { const r = at(k), far = Math.hypot(r[0] - p[0], r[1] - p[1]) / (rest * h); path.quadraticCurveTo(p[0], p[1], (p[0] + r[0]) / 2, (p[1] + r[1]) / 2); most = Math.max(most, far); runs.push([was, p, was = [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2], far]); p = r; }
+        path.lineTo(...p); if (ring) path.closePath();
+        runs.push([was, p, p, 1]);
+        if (most &gt; 1.12) thin.push(runs);
+      }
+      c.strokeStyle = 'rgba(150,145,170,.2)'; c.lineWidth = t; c.stroke(path);
+      if (on &lt;= 0) return;
+      c.globalCompositeOperation = 'lighter';
+      for (let g = 0; g &lt; 12; g++) { const u = g / 11; c.strokeStyle = ink(color, ((0.014 + 0.085 * (1 - u) ** 3) * on * o.glow).toFixed(4)); c.lineWidth = t * (1.4 + 11 * u ** 1.5); c.stroke(path); }
+      c.globalCompositeOperation = 'source-over';
+      for (const [white, width] of [[0, 1], [0.84, 0.46]]) {
+        c.strokeStyle = ink(color, Math.min(1, on), white);
+        if (!thin.length) { c.lineWidth = t * width; c.stroke(path); continue; }
+        // A stretched tube gets thinner where it is stretched.
+        for (const { home, q, rest } of sign.tubes) {
+          const n = q.length, at = k =&gt; [sign.x + home[k][0] * h + q[k].x, sign.y + home[k][1] * h + q[k].y];
+          let w = [];
+          for (let k = 1; k &lt; n; k++) { const a = at(k - 1), b = at(k); w.push(Math.min(1.08, Math.max(0.34, (rest * h / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)) ** 0.8))); }
+          for (let r = 0; r &lt; 4; r++) w = w.map((v, k) =&gt; (w[Math.max(0, k - 1)] + 2 * v + w[Math.min(w.length - 1, k + 1)]) / 4);
+          for (let k = 1; k &lt; n; k++) { c.lineWidth = t * width * w[k - 1]; c.beginPath(); c.moveTo(...at(k - 1)); c.lineTo(...at(k)); c.stroke(); }
+        }
+      }
+    });
+  }
+
+  let begun = false;
+  const run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    if (still) { signs.forEach(s =&gt; { s.on = 1; s.tubes.forEach(({ q }) =&gt; q.forEach(p =&gt; { p.x = p.y = p.vx = p.vy = 0; })); }); return draw(); }
+    if (!begun) { begun = true; next = 1.9 + (o.every || 0) * 0.3; }
+    signs.forEach(s =&gt; {
+      if (t &gt; s.at &amp;&amp; !s.lit) { s.lit = true; kick(s, 7); }                    // each letter jumps as it catches
+      const age = t - s.at, on = !s.lit ? 0 : age &lt; 0.09 ? 0.7 : age &lt; 0.15 ? 0.15 : 1 + 0.5 * Math.exp(-(age - 0.15) * 5);
+      if (Math.abs(on - s.on) &gt; 0.004) { s.on = on; dirty = true; }
+    });
+    if (t &gt; next) { pull(next &lt; 3 ? Math.floor(signs.length * 0.6) : undefined); next = o.every ? t + o.every : Infinity; }
+    if (tug) { const u = Math.min(1, (t - tug.at) / 0.42), e = u * u * (3 - 2 * u); if (held) { held.x = tug.x * e; held.y = tug.y * e; } if (u === 1) { tug = null; letGo(); } }
+    const count = Math.max(1, Math.round(dt * 240)), moving = signs.some(s =&gt; s.awake);
+    for (let k = 0; k &lt; count; k++) step(dt / count);
+    if (moving || dirty) draw();
+    dirty = false;
+  });
+
+  const nearest = (x, y, far) =&gt; {
+    let best = null;
+    for (const sign of signs) for (const tube of sign.tubes) tube.home.forEach((p, k) =&gt; { const d = Math.hypot(sign.x + p[0] * h + tube.q[k].x - x, sign.y + p[1] * h + tube.q[k].y - y); if (d &lt; far) { far = d; best = [sign, tube, k]; } });
+    return best;
+  };
+  const local = (x, y) =&gt; { const b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; return [(x - b.left) / k, (y - b.top) / k]; };
+  const hands = grab(el, {
+    find(x, y, now) {
+      if (still || !o.hands) return null;
+      const hit = nearest(...local(x, y), Math.max(22, h * 0.3));
+      if (hit &amp;&amp; now) { tug = null; next = Infinity; take(...hit); }
+      return hit;
+    },
+    hold(x, y) { if (!held) return; const p = local(x, y); held.x = p[0] - held.home[0]; held.y = p[1] - held.home[1]; },
+    drop() { letGo(); if (o.every) next = clock + o.every; },
+    // Brushing past without pressing strums the tubes a little.
+    pass(x, y, dx, dy) {
+      if (still) return;
+      const [px, py] = local(x, y), near = h * 0.22;
+      for (const s of signs) for (const { home, q } of s.tubes) q.forEach((p, k) =&gt; { const d = Math.hypot(s.x + home[k][0] * h - px, s.y + home[k][1] * h - py); if (d &lt; near) { s.awake = true; const f = (1 - d / near) * 9; p.vx += Math.max(-40, Math.min(40, dx)) * f; p.vy += Math.max(-40, Math.min(40, dy)) * f; } });
+    },
+  });
+  dye(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  return {
+    set(more) { o = { ...o, ...more }; dye(); run.refresh(); },
+    replay() { held = tug = null; begun = false; signs.forEach(s =&gt; { s.lit = false; s.on = 0; }); dirty = true; run.restart(); },
+    destroy() { run.stop(); hands.remove(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.
+function letters(el, text = el.textContent.trim()) {
+  const kept = [...el.childNodes];
+  const plain = document.createElement('span'), show = document.createElement('span'), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true');
+  show.style.cssText = 'position:relative;display:inline-block';
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    if (i) show.append(' ');
+    const w = document.createElement('span');
+    w.style.cssText = 'display:inline-block;white-space:nowrap';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.style.display = 'inline-block'; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  return { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.
+// Scrolling only stops while something is actually held.
+function grab(el, { find, hold, drop, pass }) {
+  let id = null, last = null;
+  const down = e =&gt; {
+    if (e.button || id !== null || !find(e.clientX, e.clientY, true)) return;
+    id = e.pointerId; el.style.cursor = 'grabbing'; hold(e.clientX, e.clientY);
+  };
+  const move = e =&gt; {
+    if (e.pointerId === id) return hold(e.clientX, e.clientY);
+    if (id !== null || e.pointerType !== 'mouse') return;
+    if (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? 'grab' : '';
+  };
+  const up = e =&gt; { if (e.pointerId !== id) return; id = null; el.style.cursor = ''; drop(); };
+  const quiet = e =&gt; { const p = e.touches ? e.touches[0] : e; if (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  const select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = 'none';
+  const list = [[el, 'pointerdown', down], [window, 'pointermove', move], [window, 'pointerup', up], [window, 'pointercancel', up], [el, 'mousedown', quiet], [el, 'touchstart', quiet]];
+  for (const [on, name, fn] of list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  return { remove() { for (const [on, name, fn] of list) on.removeEventListener(name, fn); el.style.cursor = ''; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Rubber neon"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Rubber neon, by Tony Schaffert. https://tonyschaffert.com/effects/rubber-neon/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import rubberNeon from './rubber-neon.js'</i>
+<i class="c">//   const fx = rubberNeon(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { <i class="k">from</i>: <i class="s">'#ffb13b'</i>, to: <i class="s">'#b06bff'</i>, glow: 1, thickness: 1, stretch: 1, bounce: 1, hands: true, every: 0 };
+
+<i class="c">// One bent tube per line, on a grid where a capital is 100 tall: [width, path].</i>
+<i class="k">const</i> O = <i class="s">'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0'</i>, C = <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80'</i>, P = <i class="s">'M6 100V0H32C64 0 64 54 32 54H6'</i>;
+<i class="k">const</i> TUBES = {
+  A: [62, <i class="s">'M3 100L31 0L59 100M13 66H49'</i>], B: [63, <i class="s">'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'</i>], C: [61, C], D: [62, <i class="s">'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'</i>],
+  E: [58, <i class="s">'M56 0H6V100H57M6 48H48'</i>], F: [57, <i class="s">'M56 0H6V100M6 48H46'</i>], G: [62, <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'</i>], H: [62, <i class="s">'M6 0V100M56 0V100M6 48H56'</i>],
+  I: [12, <i class="s">'M6 0V100'</i>], J: [56, <i class="s">'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'</i>], K: [60, <i class="s">'M6 0V100M56 0L6 58M25 36L58 100'</i>], L: [56, <i class="s">'M6 0V100H54'</i>],
+  M: [76, <i class="s">'M5 100V0L38 62L71 0V100'</i>], N: [62, <i class="s">'M6 100V0L56 100V0'</i>], O: [62, O], P: [59, P], Q: [64, O + <i class="s">'M38 74L61 106'</i>], R: [61, P + <i class="s">'M32 54L58 100'</i>],
+  S: [61, <i class="s">'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'</i>], T: [62, <i class="s">'M2 0H60M31 0V100'</i>], U: [62, <i class="s">'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'</i>],
+  V: [62, <i class="s">'M3 0L31 100L59 0'</i>], W: [82, <i class="s">'M3 0L22 100L41 22L60 100L79 0'</i>], X: [62, <i class="s">'M5 0L57 100M57 0L5 100'</i>], Y: [62, <i class="s">'M3 0L31 48L59 0M31 48V100'</i>], Z: [62, <i class="s">'M5 0H57L4 100H58'</i>],
+  0: [62, O], 1: [36, <i class="s">'M8 18L30 0V100'</i>], 2: [62, <i class="s">'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'</i>], 3: [61, <i class="s">'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'</i>],
+  4: [62, <i class="s">'M46 100V0L3 70H60'</i>], 5: [61, <i class="s">'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'</i>], 6: [62, <i class="s">'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'</i>],
+  7: [62, <i class="s">'M2 0H60C42 30 25 62 21 100'</i>], 8: [62, <i class="s">'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'</i>], 9: [62, <i class="s">'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'</i>],
+  <i class="s">'.'</i>: [12, <i class="s">'M6 95V100'</i>], <i class="s">','</i>: [14, <i class="s">'M9 94C10 104 7 110 3 114'</i>], <i class="s">'!'</i>: [12, <i class="s">'M6 0V68M6 95V100'</i>], <i class="s">'?'</i>: [56, <i class="s">'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'</i>], &quot;<i class="s">'&quot;: [12, '</i>M6 0V20<i class="s">'], '</i>&quot;<i class="s">': [28, '</i>M6 0V20M22 0V20'],
+  <i class="s">'-'</i>: [44, <i class="s">'M4 50H40'</i>], <i class="s">'+'</i>: [54, <i class="s">'M27 27V75M3 51H51'</i>], <i class="s">'='</i>: [54, <i class="s">'M3 40H51M3 62H51'</i>], <i class="s">'/'</i>: [46, <i class="s">'M3 104L43 -4'</i>], <i class="s">':'</i>: [12, <i class="s">'M6 34V39M6 90V95'</i>], <i class="s">'#'</i>: [66, <i class="s">'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'</i>], <i class="s">'&amp;'</i>: [68, <i class="s">'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'</i>],
+  <i class="s">'('</i>: [26, <i class="s">'M22 -4C0 26 0 74 22 104'</i>], <i class="s">')'</i>: [26, <i class="s">'M4 -4C26 26 26 74 4 104'</i>], <i class="s">'♥'</i>: [84, <i class="s">'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'</i>],
+};
+TUBES[<i class="s">'’'</i>] = TUBES[&quot;<i class="s">'&quot;]; TUBES['</i>❤<i class="s">'] = TUBES['</i>♥'];
+<i class="c">// Accents, drawn over the middle of the letter below them.</i>
+<i class="k">const</i> MARKS = { <i class="s">'\u0301'</i>: <i class="s">'M-6 -14L9 -28'</i>, <i class="s">'\u0300'</i>: <i class="s">'M6 -14L-9 -28'</i>, <i class="s">'\u0302'</i>: <i class="s">'M-13 -14L0 -28L13 -14'</i>, <i class="s">'\u0303'</i>: <i class="s">'M-16 -16C-9 -30 9 -8 16 -22'</i>, <i class="s">'\u0308'</i>: <i class="s">'M-10 -20V-17M10 -20V-17'</i>, <i class="s">'\u0327'</i>: <i class="s">'M0 100C12 106 8 120 -7 117'</i> };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> rubberNeon(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, dirty = true, clock = 0, next = 0, held = null, tug = null;
+  <i class="k">const</i> CAP = 0.74, GAP = 22, { show, chars, restore } = letters(el), before = el.style.webkitTextFillColor;
+  <i class="k">const</i> ruler = document.createElementNS(<i class="s">'http://www.w3.org/2000/svg'</i>, <i class="s">'path'</i>);
+  el.style.webkitTextFillColor = <i class="s">'transparent'</i>;
+  <i class="c">// Every letter is a set of tubes, and every tube a row of points on springs. x, y: how far each point is from home.</i>
+  <i class="k">const</i> signs = chars.map((s, i) =&gt; {
+    <i class="k">const</i> [base, ...marks] = s.textContent.toUpperCase().normalize(<i class="s">'NFD'</i>), [w, path] = TUBES[base] || [40, <i class="s">''</i>];
+    <i class="k">const</i> lines = [...path.split(/(?=M)/), ...marks.map(m =&gt; MARKS[m]).filter(Boolean)].filter(Boolean);
+    <i class="k">const</i> tubes = lines.map((d, n) =&gt; {
+      ruler.setAttribute(<i class="s">'d'</i>, d);
+      <i class="k">const</i> long = ruler.getTotalLength(), count = Math.max(4, Math.min(120, Math.round(long / 2.7))), shift = n &gt;= path.split(/(?=M)/).filter(Boolean).length ? w / 2 : 0;
+      <i class="k">const</i> home = Array.<i class="k">from</i>({ length: count }, (_, k) =&gt; { <i class="k">const</i> p = ruler.getPointAtLength(long * k / (count - 1)); <i class="k">return</i> [(p.x + shift + GAP / 2) / 100, p.y / 100]; });
+      <i class="k">const</i> ring = count &gt; 8 &amp;&amp; Math.hypot(home[0][0] - home[count - 1][0], home[0][1] - home[count - 1][1]) &lt; 0.01;
+      <i class="k">return</i> { home, ring, rest: long / 100 / (count - 1), q: home.map(() =&gt; ({ x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0 })) };
+    });
+    <i class="c">// Where two tubes of one letter touch, or a tube comes back to itself, they are joined.</i>
+    <i class="k">const</i> joins = [], close = (a, b) =&gt; Math.hypot(a[0] - b[0], a[1] - b[1]);
+    <i class="k">for</i> (<i class="k">const</i> { home, ring, q } <i class="k">of</i> tubes) <i class="k">if</i> (!ring) <i class="k">for</i> (<i class="k">const</i> end <i class="k">of</i> [0, home.length - 1]) { <i class="k">let</i> best = [0.05]; home.forEach((p, k) =&gt; { <i class="k">const</i> d = close(p, home[end]); <i class="k">if</i> (Math.abs(k - end) &gt; 8 &amp;&amp; d &lt; best[0]) best = [d, q[end], q[k]]; }); <i class="k">if</i> (best[1]) joins.push(best.slice(1)); }
+    tubes.forEach((a, n) =&gt; tubes.slice(n + 1).forEach(b =&gt; {
+      <i class="k">let</i> best = [0.06];
+      a.home.forEach((p, i) =&gt; b.home.forEach((r, j) =&gt; { <i class="k">const</i> d = close(p, r); <i class="k">if</i> (d &lt; best[0]) best = [d, a.q[i], b.q[j]]; }));
+      <i class="k">if</i> (best[1]) joins.push(best.slice(1));
+    }));
+    s.style.width = <i class="s">`${((w + GAP) / 100 * CAP).toFixed(3)}em`</i>;
+    <i class="k">return</i> { tubes, joins, x: 0, y: 0, on: 0, at: 0.15 + i * Math.min(0.13, 1.1 / chars.length), awake: true };
+  });
+
+  <i class="k">const</i> box = fill(el, (w, hh, dpr) =&gt; { W = w; H = hh; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: <i class="s">'left:-1.3em;top:-1.3em;width:calc(100% + 2.6em);height:calc(100% + 2.6em);z-index:0'</i> });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="k">function</i> measure() {
+    show.style.fontSize = <i class="s">''</i>;                                                <i class="c">// a word too long for its space shrinks until it fits</i>
+    <i class="k">const</i> room = Math.min(el.clientWidth, (el.parentElement?.clientWidth ?? 1e9) * 0.94);
+    <i class="k">if</i> (show.offsetWidth &gt; room + 1) show.style.fontSize = <i class="s">`${(room / show.offsetWidth).toFixed(3)}em`</i>;
+    <i class="k">const</i> a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1, em = parseFloat(getComputedStyle(show).fontSize);
+    h = em * CAP; dirty = true;
+    chars.forEach((s, i) =&gt; { signs[i].x = (b.left - a.left) / k + s.offsetLeft; signs[i].y = (b.top - a.top) / k + s.offsetTop + (s.offsetHeight - h) / 2; });
+  }
+
+  <i class="c">// The color walks around the wheel the short way, so the middle letters stay bright.</i>
+  <i class="k">const</i> wheel = hex =&gt; { <i class="k">const</i> [r, g, b] = [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b), l = hi - d / 2; <i class="k">return</i> [d ? (hi === r ? (g - b) / d + 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360 : 0, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l]; };
+  <i class="k">let</i> colors = [];
+  <i class="k">function</i> dye() { <i class="k">const</i> a = wheel(o.<i class="k">from</i>), b = wheel(o.to), turn = ((b[0] - a[0] + 540) % 360) - 180; colors = signs.map((_, i) =&gt; { <i class="k">const</i> t = signs.length &gt; 1 ? i / (signs.length - 1) : 0; <i class="k">return</i> [a[0] + turn * t, (a[1] + (b[1] - a[1]) * t) * 100, (a[2] + (b[2] - a[2]) * t) * 100]; }); dirty = true; }
+  <i class="k">const</i> ink = ([a, s, l], alpha, white = 0) =&gt; <i class="s">`hsla(${a.toFixed(1)},${s.toFixed(1)}%,${(l + (100 - l) * white).toFixed(1)}%,${alpha})`</i>;
+
+  <i class="k">const</i> kick = (sign, power) =&gt; { sign.awake = true; sign.tubes.forEach(({ home, q }) =&gt; q.forEach((p, k) =&gt; { p.vx += (home[k][0] - 0.35) * h * power; p.vy += (home[k][1] - 0.5) * h * power * 1.3; })); };
+  <i class="c">// Rubber: it follows the hand at first, then gets harder and harder to pull.</i>
+  <i class="k">const</i> reach = () =&gt; { <i class="k">const</i> far = Math.hypot(held.x, held.y) || 1, most = 1.5 * h * o.stretch, r = most * Math.tanh(far / most) / far; <i class="k">return</i> [held.x * r, held.y * r]; };
+  <i class="k">function</i> step(dt) {
+    signs.forEach((sign, i) =&gt; {
+      <i class="k">if</i> (!sign.awake) <i class="k">return</i>;
+      <i class="k">const</i> mine = held?.sign === sign ? held : null, [gx, gy] = mine ? reach() : [0, 0];
+      <i class="k">let</i> busy = mine ? 1 : 0;
+      <i class="k">for</i> (<i class="k">const</i> { home, ring, q } <i class="k">of</i> sign.tubes) {
+        <i class="k">const</i> n = q.length;
+        <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; n; k++) {
+          <i class="k">const</i> p = q[k], a = q[k ? k - 1 : ring ? n - 2 : 0], b = q[k &lt; n - 1 ? k + 1 : ring ? 1 : n - 1], far = mine ? (home[k][0] - mine.at[0]) ** 2 + (home[k][1] - mine.at[1]) ** 2 : 0, K = (620 - 380 * home[k][1]) * (mine ? 3 : 1), lean = mine ? 0.5 * Math.exp(-far * 4) + 0.5 * Math.exp(-far * 38) : 0, D = 4.4 / Math.max(0.15, o.bounce);
+          p.ax = -K * (p.x - gx * lean) - D * p.vx + 13000 * (a.x + b.x - 2 * p.x) + 34 * (a.vx + b.vx - 2 * p.vx);
+          p.ay = -K * (p.y - gy * lean) - D * p.vy + 13000 * (a.y + b.y - 2 * p.y) + 34 * (a.vy + b.vy - 2 * p.vy);
+        }
+        <i class="k">for</i> (<i class="k">const</i> p <i class="k">of</i> q) { p.vx += p.ax * dt; p.vy += p.ay * dt; p.x += p.vx * dt; p.y += p.vy * dt; busy = Math.max(busy, Math.abs(p.x) + Math.abs(p.y) + (Math.abs(p.vx) + Math.abs(p.vy)) * 0.05); }
+        <i class="k">if</i> (ring) Object.assign(q[n - 1], q[0]);
+      }
+      <i class="k">for</i> (<i class="k">const</i> [a, b] <i class="k">of</i> sign.joins) <i class="k">for</i> (<i class="k">const</i> key <i class="k">of</i> [<i class="s">'x'</i>, <i class="s">'y'</i>, <i class="s">'vx'</i>, <i class="s">'vy'</i>]) a[key] = b[key] = (a[key] + b[key]) / 2;
+      <i class="k">if</i> (mine) { <i class="k">const</i> { p } = mine; p.x += (gx - p.x) * 0.3; p.y += (gy - p.y) * 0.3; p.vx = p.vy = 0; <i class="k">if</i> (mine.ring) Object.assign(mine.ring, p); }
+      <i class="k">if</i> (busy &lt; 0.06) { sign.awake = false; sign.tubes.forEach(({ q }) =&gt; q.forEach(p =&gt; { p.x = p.y = p.vx = p.vy = 0; })); }
+    });
+  }
+
+  <i class="k">function</i> take(sign, tube, k) {
+    <i class="k">const</i> last = tube.q.length - 1;
+    held = { sign, p: tube.q[k], ring: tube.ring &amp;&amp; (k === 0 || k === last) ? tube.q[last - k] : null, at: tube.home[k], home: [sign.x + tube.home[k][0] * h, sign.y + tube.home[k][1] * h], x: 0, y: 0 };
+    sign.awake = true;
+  }
+  <i class="k">function</i> letGo() {
+    <i class="k">if</i> (!held) <i class="k">return</i>;
+    <i class="k">const</i> at = signs.indexOf(held.sign), { x, y } = held.p;                    <i class="c">// the neighbors feel it too</i>
+    signs.forEach((s, i) =&gt; { <i class="k">const</i> d = Math.abs(i - at); <i class="k">if</i> (d &amp;&amp; d &lt; 4 &amp;&amp; s.y === held.sign.y) { s.awake = true; s.tubes.forEach(({ home, q }) =&gt; q.forEach((p, k) =&gt; { p.vx += x * (3.4 / d) * (0.4 + home[k][1]); p.vy += y * (2.2 / d); })); } });
+    held = null;
+  }
+  <i class="c">// An unseen hand: takes one letter, pulls, lets go.</i>
+  <i class="k">function</i> pull(i = Math.random() * signs.length | 0) {
+    <i class="k">const</i> sign = signs[i], tube = sign?.tubes[0];
+    <i class="k">if</i> (!tube || held) <i class="k">return</i>;
+    take(sign, tube, tube.q.length * (0.12 + Math.random() * 0.76) | 0);
+    <i class="k">const</i> a = Math.atan2(held.home[1] - sign.y - h / 2, (held.home[0] - sign.x - 0.4 * h) * 0.8) + (Math.random() - 0.5) * 0.7, far = h * (0.8 + Math.random() * 0.5);
+    tug = { at: clock, x: Math.cos(a) * far, y: Math.sin(a) * far };
+  }
+
+  <i class="k">function</i> draw() {
+    c.clearRect(0, 0, W, H); c.lineCap = c.lineJoin = <i class="s">'round'</i>;
+    <i class="k">const</i> t = Math.max(1.6, h * 0.05 * o.thickness);
+    signs.forEach((sign, i) =&gt; {
+      <i class="k">const</i> on = sign.on, color = colors[i], path = <i class="k">new</i> Path2D(), thin = [];
+      <i class="k">for</i> (<i class="k">const</i> { home, ring, rest, q } <i class="k">of</i> sign.tubes) {
+        <i class="k">const</i> at = k =&gt; [sign.x + home[k][0] * h + q[k].x, sign.y + home[k][1] * h + q[k].y], n = q.length;
+        <i class="k">let</i> p = at(0), was = p, most = 1;
+        <i class="k">const</i> runs = [];
+        path.moveTo(...p);
+        <i class="k">for</i> (<i class="k">let</i> k = 1; k &lt; n; k++) { <i class="k">const</i> r = at(k), far = Math.hypot(r[0] - p[0], r[1] - p[1]) / (rest * h); path.quadraticCurveTo(p[0], p[1], (p[0] + r[0]) / 2, (p[1] + r[1]) / 2); most = Math.max(most, far); runs.push([was, p, was = [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2], far]); p = r; }
+        path.lineTo(...p); <i class="k">if</i> (ring) path.closePath();
+        runs.push([was, p, p, 1]);
+        <i class="k">if</i> (most &gt; 1.12) thin.push(runs);
+      }
+      c.strokeStyle = <i class="s">'rgba(150,145,170,.2)'</i>; c.lineWidth = t; c.stroke(path);
+      <i class="k">if</i> (on &lt;= 0) <i class="k">return</i>;
+      c.globalCompositeOperation = <i class="s">'lighter'</i>;
+      <i class="k">for</i> (<i class="k">let</i> g = 0; g &lt; 12; g++) { <i class="k">const</i> u = g / 11; c.strokeStyle = ink(color, ((0.014 + 0.085 * (1 - u) ** 3) * on * o.glow).toFixed(4)); c.lineWidth = t * (1.4 + 11 * u ** 1.5); c.stroke(path); }
+      c.globalCompositeOperation = <i class="s">'source-over'</i>;
+      <i class="k">for</i> (<i class="k">const</i> [white, width] <i class="k">of</i> [[0, 1], [0.84, 0.46]]) {
+        c.strokeStyle = ink(color, Math.min(1, on), white);
+        <i class="k">if</i> (!thin.length) { c.lineWidth = t * width; c.stroke(path); continue; }
+        <i class="c">// A stretched tube gets thinner where it is stretched.</i>
+        <i class="k">for</i> (<i class="k">const</i> { home, q, rest } <i class="k">of</i> sign.tubes) {
+          <i class="k">const</i> n = q.length, at = k =&gt; [sign.x + home[k][0] * h + q[k].x, sign.y + home[k][1] * h + q[k].y];
+          <i class="k">let</i> w = [];
+          <i class="k">for</i> (<i class="k">let</i> k = 1; k &lt; n; k++) { <i class="k">const</i> a = at(k - 1), b = at(k); w.push(Math.min(1.08, Math.max(0.34, (rest * h / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)) ** 0.8))); }
+          <i class="k">for</i> (<i class="k">let</i> r = 0; r &lt; 4; r++) w = w.map((v, k) =&gt; (w[Math.max(0, k - 1)] + 2 * v + w[Math.min(w.length - 1, k + 1)]) / 4);
+          <i class="k">for</i> (<i class="k">let</i> k = 1; k &lt; n; k++) { c.lineWidth = t * width * w[k - 1]; c.beginPath(); c.moveTo(...at(k - 1)); c.lineTo(...at(k)); c.stroke(); }
+        }
+      }
+    });
+  }
+
+  <i class="k">let</i> begun = false;
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    <i class="k">if</i> (still) { signs.forEach(s =&gt; { s.on = 1; s.tubes.forEach(({ q }) =&gt; q.forEach(p =&gt; { p.x = p.y = p.vx = p.vy = 0; })); }); <i class="k">return</i> draw(); }
+    <i class="k">if</i> (!begun) { begun = true; next = 1.9 + (o.every || 0) * 0.3; }
+    signs.forEach(s =&gt; {
+      <i class="k">if</i> (t &gt; s.at &amp;&amp; !s.lit) { s.lit = true; kick(s, 7); }                    <i class="c">// each letter jumps as it catches</i>
+      <i class="k">const</i> age = t - s.at, on = !s.lit ? 0 : age &lt; 0.09 ? 0.7 : age &lt; 0.15 ? 0.15 : 1 + 0.5 * Math.exp(-(age - 0.15) * 5);
+      <i class="k">if</i> (Math.abs(on - s.on) &gt; 0.004) { s.on = on; dirty = true; }
+    });
+    <i class="k">if</i> (t &gt; next) { pull(next &lt; 3 ? Math.floor(signs.length * 0.6) : undefined); next = o.every ? t + o.every : Infinity; }
+    <i class="k">if</i> (tug) { <i class="k">const</i> u = Math.min(1, (t - tug.at) / 0.42), e = u * u * (3 - 2 * u); <i class="k">if</i> (held) { held.x = tug.x * e; held.y = tug.y * e; } <i class="k">if</i> (u === 1) { tug = null; letGo(); } }
+    <i class="k">const</i> count = Math.max(1, Math.round(dt * 240)), moving = signs.some(s =&gt; s.awake);
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; count; k++) step(dt / count);
+    <i class="k">if</i> (moving || dirty) draw();
+    dirty = false;
+  });
+
+  <i class="k">const</i> nearest = (x, y, far) =&gt; {
+    <i class="k">let</i> best = null;
+    <i class="k">for</i> (<i class="k">const</i> sign <i class="k">of</i> signs) <i class="k">for</i> (<i class="k">const</i> tube <i class="k">of</i> sign.tubes) tube.home.forEach((p, k) =&gt; { <i class="k">const</i> d = Math.hypot(sign.x + p[0] * h + tube.q[k].x - x, sign.y + p[1] * h + tube.q[k].y - y); <i class="k">if</i> (d &lt; far) { far = d; best = [sign, tube, k]; } });
+    <i class="k">return</i> best;
+  };
+  <i class="k">const</i> local = (x, y) =&gt; { <i class="k">const</i> b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; <i class="k">return</i> [(x - b.left) / k, (y - b.top) / k]; };
+  <i class="k">const</i> hands = grab(el, {
+    find(x, y, now) {
+      <i class="k">if</i> (still || !o.hands) <i class="k">return</i> null;
+      <i class="k">const</i> hit = nearest(...local(x, y), Math.max(22, h * 0.3));
+      <i class="k">if</i> (hit &amp;&amp; now) { tug = null; next = Infinity; take(...hit); }
+      <i class="k">return</i> hit;
+    },
+    hold(x, y) { <i class="k">if</i> (!held) <i class="k">return</i>; <i class="k">const</i> p = local(x, y); held.x = p[0] - held.home[0]; held.y = p[1] - held.home[1]; },
+    drop() { letGo(); <i class="k">if</i> (o.every) next = clock + o.every; },
+    <i class="c">// Brushing past without pressing strums the tubes a little.</i>
+    pass(x, y, dx, dy) {
+      <i class="k">if</i> (still) <i class="k">return</i>;
+      <i class="k">const</i> [px, py] = local(x, y), near = h * 0.22;
+      <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> signs) <i class="k">for</i> (<i class="k">const</i> { home, q } <i class="k">of</i> s.tubes) q.forEach((p, k) =&gt; { <i class="k">const</i> d = Math.hypot(s.x + home[k][0] * h - px, s.y + home[k][1] * h - py); <i class="k">if</i> (d &lt; near) { s.awake = true; <i class="k">const</i> f = (1 - d / near) * 9; p.vx += Math.max(-40, Math.min(40, dx)) * f; p.vy += Math.max(-40, Math.min(40, dy)) * f; } });
+    },
+  });
+  dye(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; dye(); run.refresh(); },
+    replay() { held = tug = null; begun = false; signs.forEach(s =&gt; { s.lit = false; s.on = 0; }); dirty = true; run.restart(); },
+    destroy() { run.stop(); hands.remove(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.</i>
+<i class="k">function</i> letters(el, text = el.textContent.trim()) {
+  <i class="k">const</i> kept = [...el.childNodes];
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  show.style.cssText = <i class="s">'position:relative;display:inline-block'</i>;
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    <i class="k">if</i> (i) show.append(<i class="s">' '</i>);
+    <i class="k">const</i> w = document.createElement(<i class="s">'span'</i>);
+    w.style.cssText = <i class="s">'display:inline-block;white-space:nowrap'</i>;
+    <i class="k">for</i> (<i class="k">const</i> ch <i class="k">of</i> word) {
+      <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>);
+      s.style.display = <i class="s">'inline-block'</i>; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  <i class="k">return</i> { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+<i class="c">// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.</i>
+<i class="c">// Scrolling only stops while something is actually held.</i>
+<i class="k">function</i> grab(el, { find, hold, drop, pass }) {
+  <i class="k">let</i> id = null, last = null;
+  <i class="k">const</i> down = e =&gt; {
+    <i class="k">if</i> (e.button || id !== null || !find(e.clientX, e.clientY, true)) <i class="k">return</i>;
+    id = e.pointerId; el.style.cursor = <i class="s">'grabbing'</i>; hold(e.clientX, e.clientY);
+  };
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">if</i> (e.pointerId === id) <i class="k">return</i> hold(e.clientX, e.clientY);
+    <i class="k">if</i> (id !== null || e.pointerType !== <i class="s">'mouse'</i>) <i class="k">return</i>;
+    <i class="k">if</i> (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? <i class="s">'grab'</i> : <i class="s">''</i>;
+  };
+  <i class="k">const</i> up = e =&gt; { <i class="k">if</i> (e.pointerId !== id) <i class="k">return</i>; id = null; el.style.cursor = <i class="s">''</i>; drop(); };
+  <i class="k">const</i> quiet = e =&gt; { <i class="k">const</i> p = e.touches ? e.touches[0] : e; <i class="k">if</i> (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  <i class="k">const</i> select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = <i class="s">'none'</i>;
+  <i class="k">const</i> list = [[el, <i class="s">'pointerdown'</i>, down], [window, <i class="s">'pointermove'</i>, move], [window, <i class="s">'pointerup'</i>, up], [window, <i class="s">'pointercancel'</i>, up], [el, <i class="s">'mousedown'</i>, quiet], [el, <i class="s">'touchstart'</i>, quiet]];
+  <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  <i class="k">return</i> { remove() { <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.removeEventListener(name, fn); el.style.cursor = <i class="s">''</i>; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

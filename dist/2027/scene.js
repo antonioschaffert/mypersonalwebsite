@@ -25,9 +25,9 @@ const SIX = even([...bez([.5, 0], [.26, .1], [.03, .36], [.03, .69]), ...arc(.31
 const SEVEN = even([[.02, 0], [.6, 0], ...bez([.6, 0], [.42, .3], [.25, .62], [.21, 1])], [.6, 0]);
 
 /* ---------- Layout ---------- */
-let W, H, dpr, h, S, F, left, top, step, siding;
+let sharp = 2, slow = 0, W, H, dpr, h, S, F, left, top, step, siding;
 function size() {
-  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, sharp);
   cv.width = W * dpr; cv.height = H * dpr;
   const small = W < 700, gap = small ? 1.42 : 1.16;                // room under the sign for a leap
   F = Math.round(H * (small ? .67 : .74));                         // the ground
@@ -311,8 +311,10 @@ function act(dt) {
   for (let i = sparks.length; i--;) { const s = sparks[i]; s.age += dt; s.vy += 5.5 * h * dt; s.vx *= 1 - dt * .9; s.x += s.vx * dt; s.y += s.vy * dt; if (s.y > F && s.vy > 0) { s.y = F; s.vy *= -.42; s.vx *= .7; } if (s.age > s.life) sparks.splice(i, 1); }
 }
 let owed = 0;
+// A computer that cannot keep up gets a slightly less sharp picture instead of a slower one.
+function keepUp(ms) { if (ms > 200) return; slow += (ms - slow) * .03; if (slow > 23 && dpr > 1) { sharp = Math.max(1, dpr - .5); size(); slow = 12; } }
 function frame(now) {
-  raf = requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame); keepUp(now - last);
   owed += Math.min(.05, (now - last) / 1000); last = now;
   while (owed >= 1 / 120) { act(1 / 120); ropeStep(1 / 120); wobble(1 / 120); owed -= 1 / 120; }
   draw();
