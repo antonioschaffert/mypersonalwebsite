@@ -371,7 +371,7 @@ const Blue = (() => {
   let box, cv, c, trail, scale = .8, raf = 0, last = 0, clock = 0;
   let x = null, v = 0, phase = 0, amp = 0, face = 1, turn = 1, sit = 1, lie = 0, perk = 0, still = 9, lookAt = 0, blink = 0, wag = 0;
   const ptr = { x: 0, y: 0, t: -9 };
-  let motto = null, start = 0, covered = false, checked = false, tick = 0;
+  let motto = null, start = 0, covered = false, checked = false, tick = 0, lastY = 0, quiet = 0, link, blocked = false, called = false;   // called: someone points at Blue
 
   function cap(p, x1, y1, r1, x2, y2, r2) {
     const d = Math.hypot(x2 - x1, y2 - y1);
@@ -482,7 +482,13 @@ const Blue = (() => {
     c.restore();
   }
 
-  // When he stops on top of something you might be reading, he steps out of the way.
+  // Blue is a link to /blue/, except when resting on top of something else you can press.
+  function onButton(y) {
+    const l = linkX(), rt = l + link.offsetWidth, top = y - link.offsetHeight;
+    return $$('main a, main button, main input, .site-header a, .site-header button').some(e => { const b = e.getBoundingClientRect(); return b.width && b.left < rt && b.right > l && b.top < y && b.bottom > top; });
+  }
+  const linkX = () => clamp(x + 22 * scale, innerWidth * .02, innerWidth * .98 - 160 * scale);
+  // Blue steps out of the way after stopping on top of something you might be reading.
   function onText(y) {
     const l = x + (face > 0 ? 18 : 44) * scale, rt = x + (face > 0 ? 160 : 186) * scale, top = y - 80 * scale, range = document.createRange();
     const hit = b => b.left < rt && b.right > l && b.top < y && b.bottom > top;
@@ -499,6 +505,7 @@ const Blue = (() => {
   function size() {
     scale = innerWidth < 700 ? .48 : .8; checked = false; const dpr = Math.min(devicePixelRatio || 1, 2);
     cv.style.width = VW * scale + 'px'; cv.style.height = VH * scale + 'px'; cv.width = VW * scale * dpr; cv.height = VH * scale * dpr;
+    link.style.width = 160 * scale + 'px'; link.style.height = Math.max(44, 88 * scale) + 'px';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); x = null;
     start = ($('.hero-bottom .mono')?.getBoundingClientRect().right || 0) - 2 * scale;
   }
@@ -520,26 +527,32 @@ const Blue = (() => {
     amp += ((moving ? clamp(.45 + sp / 420, .45, 1.15) : 0) - amp) * Math.min(1, dt * 9);
     phase += Math.min(sp / (43 * scale * Math.max(.5, amp)), 3.3) * dt;
     const atEnd = prog > .965, ease = Math.min(1, dt * 5.5);
-    const wantLie = still > .55 && atEnd ? 1 : 0, wantSit = still > .55 && !atEnd ? 1 : 0;
+    const wantLie = still > .55 && atEnd && !called ? 1 : 0, wantSit = still > .55 && !wantLie ? 1 : 0;
     lie += (wantLie - lie) * ease * .7; sit += (wantSit - sit) * ease;
 
     const db = $('#blue-db')?.getBoundingClientRect(), near = db && db.top < innerHeight * .62 && db.bottom > innerHeight * .35;
-    perk += ((near ? 1 : 0) - perk) * Math.min(1, dt * 6);
+    perk += ((near || called ? 1 : 0) - perk) * Math.min(1, dt * 6);
     const cheer = motto?.cheer > clock ? 1 : 0, happy = Math.max(perk, cheer);
     wag = Math.sin(clock * lerp(3.2, 15, happy)) * lerp(.22, .85, happy) * lerp(1, .5, amp);
     // Glances at the cursor while sitting
     let look = 0;
     if (clock - ptr.t < 2.5 && still > .8) { const hx = x + w * (face > 0 ? .62 : .38), hy = floorY() - 70 * scale; look = clamp(Math.atan2(ptr.y - hy, Math.max(60, (ptr.x - hx) * face)), -.42, .3); }
     lookAt += (look - lookAt) * Math.min(1, dt * 5);
-    const asleep = lie > .95 && still > 5 && !cheer; blink = asleep || (clock % 4.3) < .13 ? 1 : 0;
+    const asleep = lie > .95 && still > 5 && !cheer && !called; blink = asleep || (clock % 4.3) < .13 ? 1 : 0;
 
     const y = floorY();
     box.style.transform = `translate3d(0,${y}px,0)`;
     cv.style.transform = `translate3d(${x}px,${-G * scale}px,0)`;
     trail.style.transform = `scaleX(${Math.max(0, x + w * .4 - pad) / 100})`;
-    if (moving) checked = covered = false;
-    else if (!checked && still > .3) { checked = true; covered = !atEnd && onText(y); }
+    // On a phone Blue barely moves as the page scrolls, so a scroll counts too.
+    quiet = scrollY === lastY ? quiet + dt : 0; lastY = scrollY;
+    if (moving || !quiet) checked = covered = false;
+    else if (!checked && Math.min(still, quiet) > .3) { checked = true; covered = !atEnd && onText(y); blocked = onButton(y); }
     cv.style.opacity = covered ? 0 : 1;
+    const ready = checked && !covered && !blocked;
+    link.style.transform = `translate3d(${linkX()}px,${-link.offsetHeight}px,0)`;
+    link.style.setProperty('--up', lerp(88, 34, lie) * scale + 6 + 'px');      // the label sits just above Blue, sitting or lying down
+    link.classList.toggle('ready', ready); link.classList.toggle('offer', ready && still > 1.2 && (atEnd || prog < .02));
     if (covered && still > 1) return;                 // out of sight: nothing to draw
     if (still > 1 && tick++ % 2) return;              // at rest: half the frames is plenty
     paint();
@@ -572,9 +585,10 @@ const Blue = (() => {
     })();
   }
   function init() {
-    box = document.createElement('div'); box.className = 'blue-floor'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<div class="blue-line"></div><div class="blue-trail"></div><canvas class="blue-dog"></canvas>';
-    cv = $('canvas', box); c = cv.getContext('2d'); trail = $('.blue-trail', box);
+    box = document.createElement('div'); box.className = 'blue-floor';
+    box.innerHTML = '<div class="blue-line"></div><div class="blue-trail"></div><canvas class="blue-dog" aria-hidden="true"></canvas><a class="blue-play" href="/blue/"><span>Play with Blue</span></a>';
+    cv = $('canvas', box); c = cv.getContext('2d'); trail = $('.blue-trail', box); link = $('.blue-play', box);
+    for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { link.addEventListener(on, () => { called = true; }); link.addEventListener(off, () => { called = false; }); }
     addEventListener('resize', () => box.isConnected && size());
     addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = clock; }, { passive: true });
     document.fonts?.ready.then(() => { if (box.isConnected) size(); });

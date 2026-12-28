@@ -40,7 +40,7 @@ Plain CSS and JavaScript, no libraries. The page is complete without it, and it 
 
 - **Screenshot viewer.** Clicking an app screenshot opens it in place, using view transitions where the browser has them. A card that shows only an icon can list its screenshots in a `<template class="card-screens">`, as Dad Jokes Vault does. Up to three per card are animated.
 - **Solar wind.** The strands' directions are read from `solar-wind-hero.webp` in the browser, so replacing that image keeps the effect working. Skipped for visitors with data saver on.
-- **Blue.** Walks along the bottom of the page as you scroll, hides after stopping on top of text, and lies down on the footer line. The motto types itself out once.
+- **Blue.** Walks along the bottom of the page as you scroll, hides after stopping on top of text, and lies down on the footer line. Blue is also a link to `/blue/`, except when resting over another link or button. The motto types itself out once.
 - **Page transitions** between the homepage and the blog are at the end of `dist/style.css`.
 
 The first prototype, with on/off switches, is on the `motion-sample` branch.

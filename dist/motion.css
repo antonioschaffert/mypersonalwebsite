@@ -57,6 +57,13 @@
 .blue-line{left:5%;right:5%;background:var(--line)}
 .blue-trail{left:5%;width:100px;height:2px;top:-2px;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#37dcf5)}
 .blue-dog{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s}
+.blue-play{position:absolute;left:0;top:0;pointer-events:none;outline:0;-webkit-tap-highlight-color:transparent}
+.blue-play.ready{pointer-events:auto;cursor:pointer}
+.blue-play span{position:absolute;right:50%;bottom:var(--up,50px);transform:translate(50%,6px);padding:5px 10px;border:1px solid #1a7886;border-radius:5px;background:#0b0b0e;color:#d5f6fc;font-size:13px;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
+.blue-play.offer span,.blue-play.ready:hover span,.blue-play:focus-visible span{opacity:1;transform:translate(50%,0)}
+.blue-play.offer span{pointer-events:auto}
+.blue-play.ready:hover span{border-color:#37dcf5}
+.blue-play:focus-visible span{outline:2px solid #37dcf5;outline-offset:3px}
 @media(max-width:700px){.blue-line,.blue-trail{left:6%}.blue-line{right:6%}}
 .blue-on .life-motto .ch{visibility:hidden}
 .blue-on .life-motto .ch.on{visibility:visible}
