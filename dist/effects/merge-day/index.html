@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Merge day: Git branch graph background | Tony Schaffert</title>
+  <meta name="description" content="A code history that keeps branching and always comes home. Git branch graph background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/merge-day/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merge day: Git branch graph background">
+  <meta property="og:description" content="A code history that keeps branching and always comes home. Git branch graph background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/merge-day/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/merge-day/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Merge day","description":"Drawn like a subway map. Branches split off, collect a few commits with honest messages, and merge back into the main line. You can pass in your own list of messages.","url":"https://tonyschaffert.com/effects/merge-day/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="merge-day" data-fn="mergeDay" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#f4f5fb;--ink:#16101a;--k:1;view-transition-name:fx-merge-day;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="merge-day"></div></div>
+      <div class="fx-panel">
+        <h1>Merge day</h1>
+        <p class="fx-line">A code history that keeps branching and always comes home.</p>
+        <form class="fx-controls" aria-label="Adjust Merge day" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-speed"><span>Speed</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-branches"><span>Branches</span><output for="c-branches">1</output><input type="range" id="c-branches" name="branches" min="0" max="2.4" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-thickness"><span>Line width</span><output for="c-thickness">1</output><input type="range" id="c-thickness" name="thickness" min="0.4" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-background"><span>Background</span><input type="color" id="c-background" name="background" value="#f4f5fb"></label>
+          <label class="ctl ctl-color" for="c-main"><span>Main line</span><input type="color" id="c-main" name="main" value="#16101a"></label>
+          <label class="ctl ctl-color" for="c-first"><span>First branch</span><input type="color" id="c-first" name="first" value="#ff4b2e"></label>
+          <label class="ctl ctl-color" for="c-second"><span>Second branch</span><input type="color" id="c-second" name="second" value="#2f62ff"></label>
+          <label class="ctl ctl-color" for="c-third"><span>Third branch</span><input type="color" id="c-third" name="third" value="#0fae78"></label>
+          <label class="ctl ctl-switch" for="c-messages"><span>Messages</span><input type="checkbox" id="c-messages" name="messages" checked></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/sprinkler/" rel="prev" aria-label="Previous: Sprinkler"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Sprinkler</span></a><a href="/effects/spark-landing/" rel="next" aria-label="Next: Spark landing"><span>Spark landing</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Drawn like a subway map. Branches split off, collect a few commits with honest messages, and merge back into the main line. You can pass in your own list of messages.</p><p class="fx-tip">Click an empty row to start a branch. Click a branch to merge it.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 10.3 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/merge-day/merge-day.js" download>Download merge-day.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Merge day, by Tony Schaffert. https://tonyschaffert.com/effects/merge-day/
+// A background in one file. Nothing to install.
+//
+//   import mergeDay from './merge-day.js'
+//   const fx = mergeDay(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = {
+  background: '#f4f5fb', main: '#16101a', first: '#ff4b2e', second: '#2f62ff', third: '#0fae78', speed: 1, branches: 1, thickness: 1, messages: true,
+  say: ['first commit', 'fix typo', 'fix the fix', 'wip', 'wip again', 'add tests', 'works on my machine', 'undo that', 'final', 'final final', 'rename things', 'small change', 'not so small change', 'please work', 'oh, that is why', 'clean up', 'remove console.log', 'add dad joke', 'ship it', 'bump version'],
+};
+
+export default function mergeDay(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, row = 50, most = 3, now = 0, made = 0, busy, lines, dots, spoken, asked = [], said = 0, flash = -9, hover = null;
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); row = Math.max(38, Math.min(66, h / 9)); const n = Math.max(1, Math.min(4, Math.floor((h / 2 - 26) / row))); if (n !== most || !busy) { most = n; begin(); } run?.refresh(); });
+  const c = box.canvas.getContext('2d'), STEP = 84, tau = 6.2832;
+  function begin() { busy = new Map(); lines = []; dots = []; spoken = {}; made = -1; now = Math.max(now, 0); const start = now; made = Math.floor(start) - Math.ceil(W / STEP) - 2; while (made &lt; Math.ceil(now) + 1) next(++made); }
+  const ink = k =&gt; [o.first, o.second, o.third][k % 3], X = k =&gt; W * 0.8 - (now - k) * STEP, Y = r =&gt; H / 2 + r * row;
+  const dot = (k, r, tone, join) =&gt; {
+    let msg = null;
+    if (k - (spoken[r] ?? -9) &gt;= 3 &amp;&amp; (join || Math.random() &lt; 0.6)) { msg = join ? 'merge' : o.say[said++ * 7 % o.say.length]; spoken[r] = k; }
+    dots.push({ k, r, tone, join, msg, big: 0, side: r &gt; 0 ? 1 : -1 });
+  };
+  // Decides what happens at step k: who commits, who branches off, who comes home.
+  function next(k) {
+    const homes = [], taken = new Set([0, ...busy.keys()]);
+    lines.push({ a: 0, b: 0, k, tone: -1 });
+    for (const [r, b] of [...busy]) {
+      const age = k - b.from, wants = asked.includes(r);
+      if (age &gt;= 2 &amp;&amp; !homes.length &amp;&amp; (wants || (age &gt; 3 &amp;&amp; Math.random() &lt; 0.3))) { lines.push({ a: r, b: 0, k, tone: b.tone }); homes.push(b.tone); busy.delete(r); continue; }
+      lines.push({ a: r, b: r, k, tone: b.tone });
+      if (Math.random() &lt; 0.55) dot(k, r, b.tone);
+    }
+    if (homes.length) dot(k, 0, homes[0], true); else if (Math.random() &lt; 0.4) dot(k, 0, -1);
+    const free = []; for (let r = 1; r &lt;= most; r++) for (const q of [r, -r]) if (!taken.has(q)) free.push(q);
+    const want = asked.find(r =&gt; free.includes(r)), open = want ?? (Math.random() &lt; 0.42 * o.branches ? free[Math.random() * Math.min(free.length, 3) | 0] : undefined);
+    asked = [];
+    if (open !== undefined) {
+      const near = open - Math.sign(open), from = near &amp;&amp; busy.has(near) &amp;&amp; Math.random() &lt; 0.5 ? near : 0, used = [...busy.values()].map(b =&gt; b.tone), tone = [0, 1, 2].sort(() =&gt; Math.random() - 0.5).sort((a, b) =&gt; used.filter(u =&gt; u === a).length - used.filter(u =&gt; u === b).length)[0];
+      lines.push({ a: from, b: open, k, tone }); busy.set(open, { from: k, tone });
+      if (!dots.some(d =&gt; d.k === k - 1 &amp;&amp; d.r === from)) dots.push({ k: k - 1, r: from, tone: from ? busy.get(from).tone : -1, big: 0, side: from &gt; 0 ? 1 : -1 });
+    }
+    // A message moves to the other side of its dot if a line is about to cross it, or stays quiet.
+    const hit = (d, side) =&gt; lines.some(l =&gt; l.a !== l.b &amp;&amp; (l.k === d.k || l.k === d.k + 1) &amp;&amp; d.r + side * 0.45 &gt; Math.min(l.a, l.b) &amp;&amp; d.r + side * 0.45 &lt; Math.max(l.a, l.b));
+    for (const d of dots) if (d.msg &amp;&amp; d.k &gt;= k - 1 &amp;&amp; hit(d, d.side)) { if (hit(d, -d.side)) d.msg = null; else d.side = -d.side; }
+    const old = k - Math.ceil(W / STEP) - 5; lines = lines.filter(l =&gt; l.k &gt; old); dots = dots.filter(d =&gt; d.k &gt; old);
+  }
+  const bend = u =&gt; u * u * u * (u * (u * 6 - 15) + 10), tone = t =&gt; t &lt; 0 ? o.main : ink(t);
+
+  function draw(still) {
+    const w = 6 * o.thickness, edge = X(now);
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    c.save(); c.beginPath(); c.rect(0, 0, edge, H); c.clip(); c.lineJoin = 'round'; c.lineCap = 'butt';
+    const trace = l =&gt; { const x = X(l.k - 1), a = Y(l.a), b = Y(l.b); c.beginPath(); c.moveTo(x - 2, a); if (l.a === l.b) c.lineTo(x + STEP + 2, b); else { for (let i = 1; i &lt;= 26; i++) c.lineTo(x + STEP * i / 26, a + (b - a) * bend(i / 26)); c.lineTo(x + STEP + 2, b); } };
+    for (const l of lines) if (l.a === l.b &amp;&amp; l.a) { trace(l); c.strokeStyle = tone(l.tone); c.lineWidth = w; c.stroke(); }
+    // A line that crosses others gets a gap around it, the way a subway map does it.
+    for (const l of lines) if (l.a !== l.b) { trace(l); c.strokeStyle = o.background; c.lineWidth = w * 2.3; c.stroke(); c.strokeStyle = tone(l.tone); c.lineWidth = w; c.stroke(); }
+    for (const l of lines) if (l.a === l.b &amp;&amp; !l.a) { trace(l); c.strokeStyle = o.main; c.lineWidth = w * 1.25; c.stroke(); }
+    c.restore();
+
+    c.font = '500 13px &quot;JetBrains Mono&quot;, ui-monospace, Menlo, monospace'; c.textAlign = 'center'; c.lineJoin = 'round';
+    for (const d of dots) {
+      const age = (now - d.k) / 0.8, x = X(d.k), y = Y(d.r); if (age &lt; 0 || x &lt; -120) continue;
+      const pop = still ? 1 : 1 - Math.exp(-age * 7) * Math.cos(age * 16), r = (d.join ? 10.5 : 7.5) * (0.75 + 0.25 * o.thickness) * pop * (1 + d.big * 0.5);
+      if (d.join &amp;&amp; age &lt; 1.1 &amp;&amp; !still) { c.strokeStyle = tone(d.tone); c.globalAlpha = (1 - age / 1.1) ** 2; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 12 + age * 44, 0, tau); c.stroke(); c.globalAlpha = 1; }
+      c.fillStyle = d.join ? tone(d.tone) : o.background; c.strokeStyle = d.join ? o.main : tone(d.tone); c.lineWidth = 4 * (0.6 + 0.4 * o.thickness); c.beginPath(); c.arc(x, y, Math.max(0, r), 0, tau); c.fill(); c.stroke();
+      if (d.join) { c.fillStyle = o.background; c.beginPath(); c.arc(x, y, Math.max(0, r * 0.3), 0, tau); c.fill(); }
+      const text = d.msg || (d.big &gt; 0.02 ? 'commit' : null), k = Math.max(o.messages &amp;&amp; d.msg ? Math.min(1, Math.max(0, age * 3 - 0.3)) : 0, d.big);
+      if (text &amp;&amp; k &gt; 0.01) { const ty = y + (d.side &gt; 0 ? 28 : -20) + d.side * 6 * (1 - k); c.globalAlpha = k; c.strokeStyle = o.background; c.lineWidth = 5; c.strokeText(text, x, ty); c.fillStyle = o.main; c.fillText(text, x, ty); c.globalAlpha = 1; }
+    }
+    // The growing ends
+    for (const l of lines) if (l.k - 1 &lt;= now &amp;&amp; l.k &gt; now) {
+      const y = Y(l.a) + (Y(l.b) - Y(l.a)) * bend(now - l.k + 1), beat = still ? 0.5 : 0.5 + 0.5 * Math.sin(now * 9);
+      c.fillStyle = tone(l.tone); c.globalAlpha = 0.18; c.beginPath(); c.arc(edge, y, w * (1.7 + beat * 0.9), 0, tau); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(edge, y, w * 0.95, 0, tau); c.fill();
+    }
+  }
+
+  const run = loop(el, (t, dt) =&gt; {
+    if (!busy) return;
+    now += dt * 0.8 * o.speed;
+    while (made &lt; Math.ceil(now) + 1) next(++made);
+    let best = null, far = 34;
+    if (hover) for (const d of dots) { const z = Math.hypot(X(d.k) - hover[0], Y(d.r) - hover[1]); if (z &lt; far &amp;&amp; d.k &lt;= now) { far = z; best = d; } }
+    for (const d of dots) d.big += ((d === best ? 1 : 0) - d.big) * Math.min(1, dt * 14);
+    draw(!dt);
+  });
+  const at = e =&gt; { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  const move = e =&gt; { hover = at(e); }, out = () =&gt; { hover = null; };
+  // A click on an empty row starts a branch there. A click on a branch brings it home.
+  const tap = e =&gt; { const [, y] = at(e), r = Math.max(-most, Math.min(most, Math.round((y - H / 2) / row) || (y &gt; H / 2 ? 1 : -1))); asked.push(r); };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerleave', out); el.addEventListener('pointerdown', tap);
+  box.size();
+  document.fonts?.ready.then(() =&gt; run.refresh());
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', out); el.removeEventListener('pointerdown', tap); box.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Merge day"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Merge day, by Tony Schaffert. https://tonyschaffert.com/effects/merge-day/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import mergeDay from './merge-day.js'</i>
+<i class="c">//   const fx = mergeDay(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = {
+  background: <i class="s">'#f4f5fb'</i>, main: <i class="s">'#16101a'</i>, first: <i class="s">'#ff4b2e'</i>, second: <i class="s">'#2f62ff'</i>, third: <i class="s">'#0fae78'</i>, speed: 1, branches: 1, thickness: 1, messages: true,
+  say: [<i class="s">'first commit'</i>, <i class="s">'fix typo'</i>, <i class="s">'fix the fix'</i>, <i class="s">'wip'</i>, <i class="s">'wip again'</i>, <i class="s">'add tests'</i>, <i class="s">'works on my machine'</i>, <i class="s">'undo that'</i>, <i class="s">'final'</i>, <i class="s">'final final'</i>, <i class="s">'rename things'</i>, <i class="s">'small change'</i>, <i class="s">'not so small change'</i>, <i class="s">'please work'</i>, <i class="s">'oh, that is why'</i>, <i class="s">'clean up'</i>, <i class="s">'remove console.log'</i>, <i class="s">'add dad joke'</i>, <i class="s">'ship it'</i>, <i class="s">'bump version'</i>],
+};
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> mergeDay(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, row = 50, most = 3, now = 0, made = 0, busy, lines, dots, spoken, asked = [], said = 0, flash = -9, hover = null;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); row = Math.max(38, Math.min(66, h / 9)); <i class="k">const</i> n = Math.max(1, Math.min(4, Math.floor((h / 2 - 26) / row))); <i class="k">if</i> (n !== most || !busy) { most = n; begin(); } run?.refresh(); });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>), STEP = 84, tau = 6.2832;
+  <i class="k">function</i> begin() { busy = <i class="k">new</i> Map(); lines = []; dots = []; spoken = {}; made = -1; now = Math.max(now, 0); <i class="k">const</i> start = now; made = Math.floor(start) - Math.ceil(W / STEP) - 2; <i class="k">while</i> (made &lt; Math.ceil(now) + 1) next(++made); }
+  <i class="k">const</i> ink = k =&gt; [o.first, o.second, o.third][k % 3], X = k =&gt; W * 0.8 - (now - k) * STEP, Y = r =&gt; H / 2 + r * row;
+  <i class="k">const</i> dot = (k, r, tone, join) =&gt; {
+    <i class="k">let</i> msg = null;
+    <i class="k">if</i> (k - (spoken[r] ?? -9) &gt;= 3 &amp;&amp; (join || Math.random() &lt; 0.6)) { msg = join ? <i class="s">'merge'</i> : o.say[said++ * 7 % o.say.length]; spoken[r] = k; }
+    dots.push({ k, r, tone, join, msg, big: 0, side: r &gt; 0 ? 1 : -1 });
+  };
+  <i class="c">// Decides what happens at step k: who commits, who branches off, who comes home.</i>
+  <i class="k">function</i> next(k) {
+    <i class="k">const</i> homes = [], taken = <i class="k">new</i> Set([0, ...busy.keys()]);
+    lines.push({ a: 0, b: 0, k, tone: -1 });
+    <i class="k">for</i> (<i class="k">const</i> [r, b] <i class="k">of</i> [...busy]) {
+      <i class="k">const</i> age = k - b.<i class="k">from</i>, wants = asked.includes(r);
+      <i class="k">if</i> (age &gt;= 2 &amp;&amp; !homes.length &amp;&amp; (wants || (age &gt; 3 &amp;&amp; Math.random() &lt; 0.3))) { lines.push({ a: r, b: 0, k, tone: b.tone }); homes.push(b.tone); busy.delete(r); continue; }
+      lines.push({ a: r, b: r, k, tone: b.tone });
+      <i class="k">if</i> (Math.random() &lt; 0.55) dot(k, r, b.tone);
+    }
+    <i class="k">if</i> (homes.length) dot(k, 0, homes[0], true); <i class="k">else</i> <i class="k">if</i> (Math.random() &lt; 0.4) dot(k, 0, -1);
+    <i class="k">const</i> free = []; <i class="k">for</i> (<i class="k">let</i> r = 1; r &lt;= most; r++) <i class="k">for</i> (<i class="k">const</i> q <i class="k">of</i> [r, -r]) <i class="k">if</i> (!taken.has(q)) free.push(q);
+    <i class="k">const</i> want = asked.find(r =&gt; free.includes(r)), open = want ?? (Math.random() &lt; 0.42 * o.branches ? free[Math.random() * Math.min(free.length, 3) | 0] : undefined);
+    asked = [];
+    <i class="k">if</i> (open !== undefined) {
+      <i class="k">const</i> near = open - Math.sign(open), <i class="k">from</i> = near &amp;&amp; busy.has(near) &amp;&amp; Math.random() &lt; 0.5 ? near : 0, used = [...busy.values()].map(b =&gt; b.tone), tone = [0, 1, 2].sort(() =&gt; Math.random() - 0.5).sort((a, b) =&gt; used.filter(u =&gt; u === a).length - used.filter(u =&gt; u === b).length)[0];
+      lines.push({ a: <i class="k">from</i>, b: open, k, tone }); busy.set(open, { <i class="k">from</i>: k, tone });
+      <i class="k">if</i> (!dots.some(d =&gt; d.k === k - 1 &amp;&amp; d.r === <i class="k">from</i>)) dots.push({ k: k - 1, r: <i class="k">from</i>, tone: <i class="k">from</i> ? busy.get(<i class="k">from</i>).tone : -1, big: 0, side: <i class="k">from</i> &gt; 0 ? 1 : -1 });
+    }
+    <i class="c">// A message moves to the other side of its dot if a line is about to cross it, or stays quiet.</i>
+    <i class="k">const</i> hit = (d, side) =&gt; lines.some(l =&gt; l.a !== l.b &amp;&amp; (l.k === d.k || l.k === d.k + 1) &amp;&amp; d.r + side * 0.45 &gt; Math.min(l.a, l.b) &amp;&amp; d.r + side * 0.45 &lt; Math.max(l.a, l.b));
+    <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> dots) <i class="k">if</i> (d.msg &amp;&amp; d.k &gt;= k - 1 &amp;&amp; hit(d, d.side)) { <i class="k">if</i> (hit(d, -d.side)) d.msg = null; <i class="k">else</i> d.side = -d.side; }
+    <i class="k">const</i> old = k - Math.ceil(W / STEP) - 5; lines = lines.filter(l =&gt; l.k &gt; old); dots = dots.filter(d =&gt; d.k &gt; old);
+  }
+  <i class="k">const</i> bend = u =&gt; u * u * u * (u * (u * 6 - 15) + 10), tone = t =&gt; t &lt; 0 ? o.main : ink(t);
+
+  <i class="k">function</i> draw(still) {
+    <i class="k">const</i> w = 6 * o.thickness, edge = X(now);
+    c.fillStyle = o.background; c.fillRect(0, 0, W, H);
+    c.save(); c.beginPath(); c.rect(0, 0, edge, H); c.clip(); c.lineJoin = <i class="s">'round'</i>; c.lineCap = <i class="s">'butt'</i>;
+    <i class="k">const</i> trace = l =&gt; { <i class="k">const</i> x = X(l.k - 1), a = Y(l.a), b = Y(l.b); c.beginPath(); c.moveTo(x - 2, a); <i class="k">if</i> (l.a === l.b) c.lineTo(x + STEP + 2, b); <i class="k">else</i> { <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt;= 26; i++) c.lineTo(x + STEP * i / 26, a + (b - a) * bend(i / 26)); c.lineTo(x + STEP + 2, b); } };
+    <i class="k">for</i> (<i class="k">const</i> l <i class="k">of</i> lines) <i class="k">if</i> (l.a === l.b &amp;&amp; l.a) { trace(l); c.strokeStyle = tone(l.tone); c.lineWidth = w; c.stroke(); }
+    <i class="c">// A line that crosses others gets a gap around it, the way a subway map does it.</i>
+    <i class="k">for</i> (<i class="k">const</i> l <i class="k">of</i> lines) <i class="k">if</i> (l.a !== l.b) { trace(l); c.strokeStyle = o.background; c.lineWidth = w * 2.3; c.stroke(); c.strokeStyle = tone(l.tone); c.lineWidth = w; c.stroke(); }
+    <i class="k">for</i> (<i class="k">const</i> l <i class="k">of</i> lines) <i class="k">if</i> (l.a === l.b &amp;&amp; !l.a) { trace(l); c.strokeStyle = o.main; c.lineWidth = w * 1.25; c.stroke(); }
+    c.restore();
+
+    c.font = <i class="s">'500 13px &quot;JetBrains Mono&quot;, ui-monospace, Menlo, monospace'</i>; c.textAlign = <i class="s">'center'</i>; c.lineJoin = <i class="s">'round'</i>;
+    <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> dots) {
+      <i class="k">const</i> age = (now - d.k) / 0.8, x = X(d.k), y = Y(d.r); <i class="k">if</i> (age &lt; 0 || x &lt; -120) continue;
+      <i class="k">const</i> pop = still ? 1 : 1 - Math.exp(-age * 7) * Math.cos(age * 16), r = (d.join ? 10.5 : 7.5) * (0.75 + 0.25 * o.thickness) * pop * (1 + d.big * 0.5);
+      <i class="k">if</i> (d.join &amp;&amp; age &lt; 1.1 &amp;&amp; !still) { c.strokeStyle = tone(d.tone); c.globalAlpha = (1 - age / 1.1) ** 2; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 12 + age * 44, 0, tau); c.stroke(); c.globalAlpha = 1; }
+      c.fillStyle = d.join ? tone(d.tone) : o.background; c.strokeStyle = d.join ? o.main : tone(d.tone); c.lineWidth = 4 * (0.6 + 0.4 * o.thickness); c.beginPath(); c.arc(x, y, Math.max(0, r), 0, tau); c.fill(); c.stroke();
+      <i class="k">if</i> (d.join) { c.fillStyle = o.background; c.beginPath(); c.arc(x, y, Math.max(0, r * 0.3), 0, tau); c.fill(); }
+      <i class="k">const</i> text = d.msg || (d.big &gt; 0.02 ? <i class="s">'commit'</i> : null), k = Math.max(o.messages &amp;&amp; d.msg ? Math.min(1, Math.max(0, age * 3 - 0.3)) : 0, d.big);
+      <i class="k">if</i> (text &amp;&amp; k &gt; 0.01) { <i class="k">const</i> ty = y + (d.side &gt; 0 ? 28 : -20) + d.side * 6 * (1 - k); c.globalAlpha = k; c.strokeStyle = o.background; c.lineWidth = 5; c.strokeText(text, x, ty); c.fillStyle = o.main; c.fillText(text, x, ty); c.globalAlpha = 1; }
+    }
+    <i class="c">// The growing ends</i>
+    <i class="k">for</i> (<i class="k">const</i> l <i class="k">of</i> lines) <i class="k">if</i> (l.k - 1 &lt;= now &amp;&amp; l.k &gt; now) {
+      <i class="k">const</i> y = Y(l.a) + (Y(l.b) - Y(l.a)) * bend(now - l.k + 1), beat = still ? 0.5 : 0.5 + 0.5 * Math.sin(now * 9);
+      c.fillStyle = tone(l.tone); c.globalAlpha = 0.18; c.beginPath(); c.arc(edge, y, w * (1.7 + beat * 0.9), 0, tau); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(edge, y, w * 0.95, 0, tau); c.fill();
+    }
+  }
+
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (!busy) <i class="k">return</i>;
+    now += dt * 0.8 * o.speed;
+    <i class="k">while</i> (made &lt; Math.ceil(now) + 1) next(++made);
+    <i class="k">let</i> best = null, far = 34;
+    <i class="k">if</i> (hover) <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> dots) { <i class="k">const</i> z = Math.hypot(X(d.k) - hover[0], Y(d.r) - hover[1]); <i class="k">if</i> (z &lt; far &amp;&amp; d.k &lt;= now) { far = z; best = d; } }
+    <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> dots) d.big += ((d === best ? 1 : 0) - d.big) * Math.min(1, dt * 14);
+    draw(!dt);
+  });
+  <i class="k">const</i> at = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); <i class="k">return</i> [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  <i class="k">const</i> move = e =&gt; { hover = at(e); }, out = () =&gt; { hover = null; };
+  <i class="c">// A click on an empty row starts a branch there. A click on a branch brings it home.</i>
+  <i class="k">const</i> tap = e =&gt; { <i class="k">const</i> [, y] = at(e), r = Math.max(-most, Math.min(most, Math.round((y - H / 2) / row) || (y &gt; H / 2 ? 1 : -1))); asked.push(r); };
+  el.addEventListener(<i class="s">'pointermove'</i>, move); el.addEventListener(<i class="s">'pointerleave'</i>, out); el.addEventListener(<i class="s">'pointerdown'</i>, tap);
+  box.size();
+  document.fonts?.ready.then(() =&gt; run.refresh());
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); el.removeEventListener(<i class="s">'pointerleave'</i>, out); el.removeEventListener(<i class="s">'pointerdown'</i>, tap); box.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

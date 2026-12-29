@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Night swim: Glowing water background | Tony Schaffert</title>
+  <meta name="description" content="Dark water that lights up wherever something moves. Glowing water background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/night-swim/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Night swim: Glowing water background">
+  <meta property="og:description" content="Dark water that lights up wherever something moves. Glowing water background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/night-swim/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/night-swim/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Night swim","description":"On warm nights some Florida lagoons glow when you touch them, because the water is full of tiny living lights. Here it is real moving water: it curls, carries the light along and slowly goes dark. The fish leave trails of their own, and dart away if you come too close.","url":"https://tonyschaffert.com/effects/night-swim/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="night-swim" data-fn="nightSwim" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#03101f;--ink:#ffffff;--k:1;view-transition-name:fx-night-swim;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="night-swim"></div></div>
+      <div class="fx-panel">
+        <h1>Night swim</h1>
+        <p class="fx-line">Dark water that lights up wherever something moves.</p>
+        <form class="fx-controls" aria-label="Adjust Night swim" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-bright"><span>Brightness</span><output for="c-bright">1</output><input type="range" id="c-bright" name="bright" min="0.2" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-lasts"><span>How long it lasts</span><output for="c-lasts">1</output><input type="range" id="c-lasts" name="lasts" min="0.2" max="4" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-grain"><span>Sparkle</span><output for="c-grain">1</output><input type="range" id="c-grain" name="grain" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-fish"><span>Fish</span><output for="c-fish">5</output><input type="range" id="c-fish" name="fish" min="0" max="14" step="1" value="5"></label>
+          <label class="ctl ctl-color" for="c-water"><span>Water</span><input type="color" id="c-water" name="water" value="#03101f"></label>
+          <label class="ctl ctl-color" for="c-glow"><span>Glow</span><input type="color" id="c-glow" name="glow" value="#2fd4ff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/open-strings/" rel="prev" aria-label="Previous: Open strings"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Open strings</span></a><a href="/effects/sprinkler/" rel="next" aria-label="Next: Sprinkler"><span>Sprinkler</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>On warm nights some Florida lagoons glow when you touch them, because the water is full of tiny living lights. Here it is real moving water: it curls, carries the light along and slowly goes dark. The fish leave trails of their own, and dart away if you come too close.</p><p class="fx-tip">Drag your hand through the water. Click to splash.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 13.2 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/night-swim/night-swim.js" download>Download night-swim.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Night swim, by Tony Schaffert. https://tonyschaffert.com/effects/night-swim/
+// A background in one file. Nothing to install.
+//
+//   import nightSwim from './night-swim.js'
+//   const fx = nightSwim(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { water: '#03101f', glow: '#2fd4ff', bright: 1, lasts: 1, grain: 1, fish: 5 };
+
+const SEA = `precision highp float;
+uniform vec2 size;uniform float time,bright,grain,px;uniform vec3 water,glow;uniform sampler2D field;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+// Plankton: one tiny dot per square, each with its own size and its own blink.
+float specks(vec2 p,float fill){vec2 i=floor(p),f=fract(p)-.5;float h=hash(i);vec2 at=vec2(hash(i+7.3),hash(i+3.1))*.6-.3;
+  float r=mix(.09,.3,h*h);return step(1.-fill,h)*smoothstep(r,r*.25,length(f-at))*(.55+.45*sin(time*(2.+h*5.)+h*40.));}
+void main(){
+  vec2 p=gl_FragCoord.xy/px,uv=gl_FragCoord.xy/size;uv.y=1.-uv.y;
+  float swell=noise(p*.006+time*.08)+.5*noise(p*.014-time*.06);
+  vec4 f=texture2D(field,uv+(swell-.7)*.006);float g=f.r*f.r,fresh=f.g*f.g;
+  vec3 c=water*(.55+.7*swell);
+  c+=glow*(g*.56+g*g*.4)*bright;
+  c+=mix(glow,vec3(1.),.62)*fresh*fresh*.7*bright;
+  float s=specks(p/5.,.55)+specks(p/3.1+40.,.4)*.8;
+  c+=mix(glow,vec3(1.),.45)*s*grain*(smoothstep(.015,.55,g)*1.25*bright+.035);
+  c+=(hash(gl_FragCoord.xy+time)-.5)*.014;
+  gl_FragColor=vec4(c,1.);
+}`;
+
+export default function nightSwim(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, cell = 6, nx = 0, ny = 0, f = null, fish = [], clock = 0;
+  const view = shader(el, SEA, (w, h) =&gt; { W = w; H = h; build(); view_(); run?.refresh(); });
+  const view_ = () =&gt; { for (const k of ['water', 'glow', 'bright', 'grain']) view.set(k, o[k]); view.set('px', view.gl ? view.gl.canvas.width / W : 1); };
+  // The water is a grid of squares that carry light, and push on each other so it curls instead of smearing.
+  function build() {
+    cell = Math.max(5, Math.sqrt(W * H / 24000)); nx = Math.ceil(W / cell) + 2; ny = Math.ceil(H / cell) + 2;
+    const n = nx * ny, a = () =&gt; new Float32Array(n);
+    f = { u: a(), v: a(), g: a(), w: a(), p: a(), d: a(), t: a(), px: new Uint8Array(n * 4) };
+    fish = []; school();
+  }
+  const school = () =&gt; { while (fish.length &lt; Math.round(o.fish)) { const i = fish.length; fish.push({ x: nx * (0.18 + 0.64 * (i * 0.618 % 1)), y: ny * (0.2 + 0.6 * (i * 0.382 % 1)), a: i * 2.4, turn: 0, pace: 5, next: 0.4 + i * 0.7, big: 0.75 + (i * 0.618 % 1) * 0.6, seed: i * 3.1 }); } fish.length = Math.round(o.fish); };
+  // Stirs the water at x, y (in squares): adds light and a push.
+  function stir(x, y, r, light, vx, vy) {
+    const R = Math.ceil(r * 2.2);
+    for (let j = Math.max(1, (y | 0) - R); j &lt;= Math.min(ny - 2, (y | 0) + R); j++) for (let i = Math.max(1, (x | 0) - R); i &lt;= Math.min(nx - 2, (x | 0) + R); i++) {
+      const k = Math.exp(-((i - x) ** 2 + (j - y) ** 2) / (r * r)), q = j * nx + i; if (k &lt; 0.02) continue;
+      f.g[q] = Math.min(1.25, f.g[q] + light * k); f.w[q] = Math.min(1, f.w[q] + light * k * 0.8);
+      f.u[q] += (vx - f.u[q]) * k * 0.6; f.v[q] += (vy - f.v[q]) * k * 0.6;
+    }
+  }
+  // Every square asks: where did my water come from? Then takes what was there.
+  function carry(name, dt, keep) {
+    const from = f[name], to = f.t, { u, v } = f;
+    for (let j = 1; j &lt; ny - 1; j++) for (let i = 1; i &lt; nx - 1; i++) {
+      const q = j * nx + i, x = Math.max(0.5, Math.min(nx - 1.5, i - u[q] * dt)), y = Math.max(0.5, Math.min(ny - 1.5, j - v[q] * dt)), a = x | 0, b = y | 0, s = x - a, t = y - b, z = b * nx + a;
+      to[q] = ((from[z] * (1 - s) + from[z + 1] * s) * (1 - t) + (from[z + nx] * (1 - s) + from[z + nx + 1] * s) * t) * keep;
+    }
+    f[name] = to; f.t = from;
+  }
+  // The grid blurs small whirls away, so this gives them back a little spin.
+  function curl(dt) {
+    const { u, v, d } = f;
+    for (let j = 1; j &lt; ny - 1; j++) for (let i = 1; i &lt; nx - 1; i++) { const q = j * nx + i; d[q] = (v[q + 1] - v[q - 1] - u[q + nx] + u[q - nx]) / 2; }
+    for (let j = 2; j &lt; ny - 2; j++) for (let i = 2; i &lt; nx - 2; i++) {
+      const q = j * nx + i, gx = Math.abs(d[q + 1]) - Math.abs(d[q - 1]), gy = Math.abs(d[q + nx]) - Math.abs(d[q - nx]), k = 9 * dt * d[q] / (Math.hypot(gx, gy) + 0.01);
+      u[q] += gy * k; v[q] -= gx * k;
+    }
+  }
+  function settle() {
+    const { u, v, p, d } = f;
+    for (let j = 1; j &lt; ny - 1; j++) for (let i = 1; i &lt; nx - 1; i++) { const q = j * nx + i; d[q] = (u[q + 1] - u[q - 1] + v[q + nx] - v[q - nx]) / 2; p[q] *= 0.8; }
+    for (let k = 0; k &lt; 10; k++) for (let j = 1; j &lt; ny - 1; j++) for (let i = 1; i &lt; nx - 1; i++) { const q = j * nx + i; p[q] = (p[q - 1] + p[q + 1] + p[q - nx] + p[q + nx] - d[q]) / 4; }
+    for (let j = 1; j &lt; ny - 1; j++) for (let i = 1; i &lt; nx - 1; i++) { const q = j * nx + i; u[q] -= (p[q + 1] - p[q - 1]) / 2; v[q] -= (p[q + nx] - p[q - nx]) / 2; }
+  }
+  function swim(dt) {
+    for (const z of fish) {
+      if (clock &gt; z.next) { z.pace = 34 + 22 * z.big; z.turn = (Math.random() - 0.5) * 5; z.next = clock + 1.6 + Math.random() * 3.6; }
+      z.pace += (6 - z.pace) * dt * 1.5; z.turn += ((Math.sin(clock * 0.7 + z.seed) * 0.9) - z.turn) * dt * 1.8;
+      const ex = z.x &lt; nx * 0.1 ? 1 : z.x &gt; nx * 0.9 ? -1 : 0, ey = z.y &lt; ny * 0.14 ? 1 : z.y &gt; ny * 0.86 ? -1 : 0;
+      if (ex || ey) { const want = Math.atan2(ey || Math.sin(z.a) * 0.4, ex || Math.cos(z.a) * 0.4), off = Math.atan2(Math.sin(want - z.a), Math.cos(want - z.a)); z.turn += off * dt * 22; }
+      z.a += z.turn * dt; const cx = Math.cos(z.a), cy = Math.sin(z.a), way = z.pace * dt, steps = Math.max(1, Math.ceil(way / 1.2));
+      for (let k = 0; k &lt; steps; k++) {
+        z.x += cx * way / steps; z.y += cy * way / steps;
+        const tail = Math.sin(clock * (8 + z.pace * 0.35) + k * 0.5) * 1.1 * z.big, fast = Math.min(1, z.pace / 30);
+        stir(z.x, z.y, 0.95 * z.big, (0.07 + 0.3 * fast) / Math.sqrt(steps), cx * z.pace * 0.55, cy * z.pace * 0.55);
+        stir(z.x - cx * 3.4 * z.big - cy * tail, z.y - cy * 3.4 * z.big + cx * tail, 0.8 * z.big, (0.04 + 0.2 * fast) / Math.sqrt(steps), -cy * tail * 9, cx * tail * 9);
+      }
+    }
+  }
+  function step(dt) {
+    swim(dt); carry('u', dt, 1 - dt * 0.55); carry('v', dt, 1 - dt * 0.55); curl(dt); settle();
+    carry('g', dt, Math.exp(-dt * 0.42 / Math.max(0.1, o.lasts))); carry('w', dt, Math.exp(-dt * 3.4));
+  }
+  function show() {
+    const { g, w, px } = f, { gl } = view; if (!gl) return;
+    for (let q = 0; q &lt; g.length; q++) { px[q * 4] = Math.sqrt(Math.min(1, g[q])) * 255; px[q * 4 + 1] = Math.sqrt(Math.min(1, w[q])) * 255; px[q * 4 + 3] = 255; }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, nx, ny, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    view.set('time', clock); view.draw();
+  }
+  view.texture('field', 0, () =&gt; {});
+
+  const run = loop(el, (t, dt) =&gt; {
+    if (!f) return;
+    clock = t;
+    if (!dt &amp;&amp; !f.posed) { f.posed = true; for (clock = 0; clock &lt; 3.2; clock += 1 / 40) { const a = clock * 2.1, r = 0.12 + clock * 0.05; if (clock &gt; 1.2) stir(nx / 2 + Math.cos(a) * r * nx, ny / 2 + Math.sin(a) * r * ny * 1.4, 2, 0.3, -Math.sin(a) * 26, Math.cos(a) * 26); step(1 / 40); } }
+    if (dt) step(dt);
+    show();
+  });
+  let last = null;
+  const at = e =&gt; { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W / cell + 0.5, (e.clientY - b.top) / b.height * H / cell + 0.5]; };
+  const move = e =&gt; {
+    const [x, y] = at(e), now = performance.now();
+    if (last &amp;&amp; now - last.t &lt; 120) {
+      const dx = x - last.x, dy = y - last.y, far = Math.hypot(dx, dy), n = Math.min(60, Math.ceil(far / 1.4)), gap = Math.max(8, now - last.t) / 1000, k = Math.min(1, 70 / (far / gap || 1)) / gap * 0.8;
+      for (let i = 1; i &lt;= n; i++) stir(last.x + dx * i / n, last.y + dy * i / n, 2, Math.min(0.6, 0.18 + far * 0.04), dx * k, dy * k);
+      for (const z of fish) if (Math.hypot(z.x - x, z.y - y) &lt; 11 &amp;&amp; z.pace &lt; 20) { z.a = Math.atan2(z.y - y, z.x - x); z.pace = 48; z.turn = 0; z.next = clock + 2; }      // they do not like company
+    }
+    last = { x, y, t: now };
+  };
+  const splash = e =&gt; { const [x, y] = at(e); for (let i = 0; i &lt; 40; i++) { const a = i / 40 * 6.2832; stir(x + Math.cos(a) * 4, y + Math.sin(a) * 4, 1.6, 0.3, Math.cos(a) * 46, Math.sin(a) * 46); } last = null; };
+  el.addEventListener('pointermove', move); el.addEventListener('pointerdown', splash);
+  view.size();
+  return {
+    set(more) { o = { ...o, ...more }; school(); view_(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', splash); view.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.
+function shader(el, source, onSize, options) {
+  const box = fill(el, (w, h) =&gt; {
+    if (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set('size', [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  const gl = box.canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const places = {};
+  let program;
+  if (gl) {
+    gl.getExtension('OES_standard_derivatives');
+    program = gl.createProgram();
+    const parts = [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, source]];
+    for (const [type, code] of parts) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  // Numbers, arrays and '#rrggbb' colors
+  function set(name, value) {
+    if (!gl) return;
+    const at = places[name] ??= gl.getUniformLocation(program, name);
+    const v = typeof value === 'string' ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[`uniform${v.length}f`](at, ...v);
+  }
+  return {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      if (!gl) return;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Night swim"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Night swim, by Tony Schaffert. https://tonyschaffert.com/effects/night-swim/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import nightSwim from './night-swim.js'</i>
+<i class="c">//   const fx = nightSwim(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { water: <i class="s">'#03101f'</i>, glow: <i class="s">'#2fd4ff'</i>, bright: 1, lasts: 1, grain: 1, fish: 5 };
+
+<i class="k">const</i> SEA = <i class="s">`precision highp float;
+uniform vec2 size;uniform float time,bright,grain,px;uniform vec3 water,glow;uniform sampler2D field;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+// Plankton: one tiny dot per square, each with its own size and its own blink.
+float specks(vec2 p,float fill){vec2 i=floor(p),f=fract(p)-.5;float h=hash(i);vec2 at=vec2(hash(i+7.3),hash(i+3.1))*.6-.3;
+  float r=mix(.09,.3,h*h);return step(1.-fill,h)*smoothstep(r,r*.25,length(f-at))*(.55+.45*sin(time*(2.+h*5.)+h*40.));}
+void main(){
+  vec2 p=gl_FragCoord.xy/px,uv=gl_FragCoord.xy/size;uv.y=1.-uv.y;
+  float swell=noise(p*.006+time*.08)+.5*noise(p*.014-time*.06);
+  vec4 f=texture2D(field,uv+(swell-.7)*.006);float g=f.r*f.r,fresh=f.g*f.g;
+  vec3 c=water*(.55+.7*swell);
+  c+=glow*(g*.56+g*g*.4)*bright;
+  c+=mix(glow,vec3(1.),.62)*fresh*fresh*.7*bright;
+  float s=specks(p/5.,.55)+specks(p/3.1+40.,.4)*.8;
+  c+=mix(glow,vec3(1.),.45)*s*grain*(smoothstep(.015,.55,g)*1.25*bright+.035);
+  c+=(hash(gl_FragCoord.xy+time)-.5)*.014;
+  gl_FragColor=vec4(c,1.);
+}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> nightSwim(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, cell = 6, nx = 0, ny = 0, f = null, fish = [], clock = 0;
+  <i class="k">const</i> view = shader(el, SEA, (w, h) =&gt; { W = w; H = h; build(); view_(); run?.refresh(); });
+  <i class="k">const</i> view_ = () =&gt; { <i class="k">for</i> (<i class="k">const</i> k <i class="k">of</i> [<i class="s">'water'</i>, <i class="s">'glow'</i>, <i class="s">'bright'</i>, <i class="s">'grain'</i>]) view.set(k, o[k]); view.set(<i class="s">'px'</i>, view.gl ? view.gl.canvas.width / W : 1); };
+  <i class="c">// The water is a grid of squares that carry light, and push on each other so it curls instead of smearing.</i>
+  <i class="k">function</i> build() {
+    cell = Math.max(5, Math.sqrt(W * H / 24000)); nx = Math.ceil(W / cell) + 2; ny = Math.ceil(H / cell) + 2;
+    <i class="k">const</i> n = nx * ny, a = () =&gt; <i class="k">new</i> Float32Array(n);
+    f = { u: a(), v: a(), g: a(), w: a(), p: a(), d: a(), t: a(), px: <i class="k">new</i> Uint8Array(n * 4) };
+    fish = []; school();
+  }
+  <i class="k">const</i> school = () =&gt; { <i class="k">while</i> (fish.length &lt; Math.round(o.fish)) { <i class="k">const</i> i = fish.length; fish.push({ x: nx * (0.18 + 0.64 * (i * 0.618 % 1)), y: ny * (0.2 + 0.6 * (i * 0.382 % 1)), a: i * 2.4, turn: 0, pace: 5, next: 0.4 + i * 0.7, big: 0.75 + (i * 0.618 % 1) * 0.6, seed: i * 3.1 }); } fish.length = Math.round(o.fish); };
+  <i class="c">// Stirs the water at x, y (in squares): adds light and a push.</i>
+  <i class="k">function</i> stir(x, y, r, light, vx, vy) {
+    <i class="k">const</i> R = Math.ceil(r * 2.2);
+    <i class="k">for</i> (<i class="k">let</i> j = Math.max(1, (y | 0) - R); j &lt;= Math.min(ny - 2, (y | 0) + R); j++) <i class="k">for</i> (<i class="k">let</i> i = Math.max(1, (x | 0) - R); i &lt;= Math.min(nx - 2, (x | 0) + R); i++) {
+      <i class="k">const</i> k = Math.exp(-((i - x) ** 2 + (j - y) ** 2) / (r * r)), q = j * nx + i; <i class="k">if</i> (k &lt; 0.02) continue;
+      f.g[q] = Math.min(1.25, f.g[q] + light * k); f.w[q] = Math.min(1, f.w[q] + light * k * 0.8);
+      f.u[q] += (vx - f.u[q]) * k * 0.6; f.v[q] += (vy - f.v[q]) * k * 0.6;
+    }
+  }
+  <i class="c">// Every square asks: where did my water come from? Then takes what was there.</i>
+  <i class="k">function</i> carry(name, dt, keep) {
+    <i class="k">const</i> <i class="k">from</i> = f[name], to = f.t, { u, v } = f;
+    <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; ny - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; nx - 1; i++) {
+      <i class="k">const</i> q = j * nx + i, x = Math.max(0.5, Math.min(nx - 1.5, i - u[q] * dt)), y = Math.max(0.5, Math.min(ny - 1.5, j - v[q] * dt)), a = x | 0, b = y | 0, s = x - a, t = y - b, z = b * nx + a;
+      to[q] = ((<i class="k">from</i>[z] * (1 - s) + <i class="k">from</i>[z + 1] * s) * (1 - t) + (<i class="k">from</i>[z + nx] * (1 - s) + <i class="k">from</i>[z + nx + 1] * s) * t) * keep;
+    }
+    f[name] = to; f.t = <i class="k">from</i>;
+  }
+  <i class="c">// The grid blurs small whirls away, so this gives them back a little spin.</i>
+  <i class="k">function</i> curl(dt) {
+    <i class="k">const</i> { u, v, d } = f;
+    <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; ny - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; nx - 1; i++) { <i class="k">const</i> q = j * nx + i; d[q] = (v[q + 1] - v[q - 1] - u[q + nx] + u[q - nx]) / 2; }
+    <i class="k">for</i> (<i class="k">let</i> j = 2; j &lt; ny - 2; j++) <i class="k">for</i> (<i class="k">let</i> i = 2; i &lt; nx - 2; i++) {
+      <i class="k">const</i> q = j * nx + i, gx = Math.abs(d[q + 1]) - Math.abs(d[q - 1]), gy = Math.abs(d[q + nx]) - Math.abs(d[q - nx]), k = 9 * dt * d[q] / (Math.hypot(gx, gy) + 0.01);
+      u[q] += gy * k; v[q] -= gx * k;
+    }
+  }
+  <i class="k">function</i> settle() {
+    <i class="k">const</i> { u, v, p, d } = f;
+    <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; ny - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; nx - 1; i++) { <i class="k">const</i> q = j * nx + i; d[q] = (u[q + 1] - u[q - 1] + v[q + nx] - v[q - nx]) / 2; p[q] *= 0.8; }
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; 10; k++) <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; ny - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; nx - 1; i++) { <i class="k">const</i> q = j * nx + i; p[q] = (p[q - 1] + p[q + 1] + p[q - nx] + p[q + nx] - d[q]) / 4; }
+    <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; ny - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; nx - 1; i++) { <i class="k">const</i> q = j * nx + i; u[q] -= (p[q + 1] - p[q - 1]) / 2; v[q] -= (p[q + nx] - p[q - nx]) / 2; }
+  }
+  <i class="k">function</i> swim(dt) {
+    <i class="k">for</i> (<i class="k">const</i> z <i class="k">of</i> fish) {
+      <i class="k">if</i> (clock &gt; z.next) { z.pace = 34 + 22 * z.big; z.turn = (Math.random() - 0.5) * 5; z.next = clock + 1.6 + Math.random() * 3.6; }
+      z.pace += (6 - z.pace) * dt * 1.5; z.turn += ((Math.sin(clock * 0.7 + z.seed) * 0.9) - z.turn) * dt * 1.8;
+      <i class="k">const</i> ex = z.x &lt; nx * 0.1 ? 1 : z.x &gt; nx * 0.9 ? -1 : 0, ey = z.y &lt; ny * 0.14 ? 1 : z.y &gt; ny * 0.86 ? -1 : 0;
+      <i class="k">if</i> (ex || ey) { <i class="k">const</i> want = Math.atan2(ey || Math.sin(z.a) * 0.4, ex || Math.cos(z.a) * 0.4), off = Math.atan2(Math.sin(want - z.a), Math.cos(want - z.a)); z.turn += off * dt * 22; }
+      z.a += z.turn * dt; <i class="k">const</i> cx = Math.cos(z.a), cy = Math.sin(z.a), way = z.pace * dt, steps = Math.max(1, Math.ceil(way / 1.2));
+      <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; steps; k++) {
+        z.x += cx * way / steps; z.y += cy * way / steps;
+        <i class="k">const</i> tail = Math.sin(clock * (8 + z.pace * 0.35) + k * 0.5) * 1.1 * z.big, fast = Math.min(1, z.pace / 30);
+        stir(z.x, z.y, 0.95 * z.big, (0.07 + 0.3 * fast) / Math.sqrt(steps), cx * z.pace * 0.55, cy * z.pace * 0.55);
+        stir(z.x - cx * 3.4 * z.big - cy * tail, z.y - cy * 3.4 * z.big + cx * tail, 0.8 * z.big, (0.04 + 0.2 * fast) / Math.sqrt(steps), -cy * tail * 9, cx * tail * 9);
+      }
+    }
+  }
+  <i class="k">function</i> step(dt) {
+    swim(dt); carry(<i class="s">'u'</i>, dt, 1 - dt * 0.55); carry(<i class="s">'v'</i>, dt, 1 - dt * 0.55); curl(dt); settle();
+    carry(<i class="s">'g'</i>, dt, Math.exp(-dt * 0.42 / Math.max(0.1, o.lasts))); carry(<i class="s">'w'</i>, dt, Math.exp(-dt * 3.4));
+  }
+  <i class="k">function</i> show() {
+    <i class="k">const</i> { g, w, px } = f, { gl } = view; <i class="k">if</i> (!gl) <i class="k">return</i>;
+    <i class="k">for</i> (<i class="k">let</i> q = 0; q &lt; g.length; q++) { px[q * 4] = Math.sqrt(Math.min(1, g[q])) * 255; px[q * 4 + 1] = Math.sqrt(Math.min(1, w[q])) * 255; px[q * 4 + 3] = 255; }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, nx, ny, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    view.set(<i class="s">'time'</i>, clock); view.draw();
+  }
+  view.texture(<i class="s">'field'</i>, 0, () =&gt; {});
+
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (!f) <i class="k">return</i>;
+    clock = t;
+    <i class="k">if</i> (!dt &amp;&amp; !f.posed) { f.posed = true; <i class="k">for</i> (clock = 0; clock &lt; 3.2; clock += 1 / 40) { <i class="k">const</i> a = clock * 2.1, r = 0.12 + clock * 0.05; <i class="k">if</i> (clock &gt; 1.2) stir(nx / 2 + Math.cos(a) * r * nx, ny / 2 + Math.sin(a) * r * ny * 1.4, 2, 0.3, -Math.sin(a) * 26, Math.cos(a) * 26); step(1 / 40); } }
+    <i class="k">if</i> (dt) step(dt);
+    show();
+  });
+  <i class="k">let</i> last = null;
+  <i class="k">const</i> at = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); <i class="k">return</i> [(e.clientX - b.left) / b.width * W / cell + 0.5, (e.clientY - b.top) / b.height * H / cell + 0.5]; };
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">const</i> [x, y] = at(e), now = performance.now();
+    <i class="k">if</i> (last &amp;&amp; now - last.t &lt; 120) {
+      <i class="k">const</i> dx = x - last.x, dy = y - last.y, far = Math.hypot(dx, dy), n = Math.min(60, Math.ceil(far / 1.4)), gap = Math.max(8, now - last.t) / 1000, k = Math.min(1, 70 / (far / gap || 1)) / gap * 0.8;
+      <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt;= n; i++) stir(last.x + dx * i / n, last.y + dy * i / n, 2, Math.min(0.6, 0.18 + far * 0.04), dx * k, dy * k);
+      <i class="k">for</i> (<i class="k">const</i> z <i class="k">of</i> fish) <i class="k">if</i> (Math.hypot(z.x - x, z.y - y) &lt; 11 &amp;&amp; z.pace &lt; 20) { z.a = Math.atan2(z.y - y, z.x - x); z.pace = 48; z.turn = 0; z.next = clock + 2; }      <i class="c">// they do not like company</i>
+    }
+    last = { x, y, t: now };
+  };
+  <i class="k">const</i> splash = e =&gt; { <i class="k">const</i> [x, y] = at(e); <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; 40; i++) { <i class="k">const</i> a = i / 40 * 6.2832; stir(x + Math.cos(a) * 4, y + Math.sin(a) * 4, 1.6, 0.3, Math.cos(a) * 46, Math.sin(a) * 46); } last = null; };
+  el.addEventListener(<i class="s">'pointermove'</i>, move); el.addEventListener(<i class="s">'pointerdown'</i>, splash);
+  view.size();
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; school(); view_(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); el.removeEventListener(<i class="s">'pointerdown'</i>, splash); view.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Draws a fragment shader on a canvas. Without WebGL it quietly does nothing, and el's own background shows.</i>
+<i class="k">function</i> shader(el, source, onSize, options) {
+  <i class="k">const</i> box = fill(el, (w, h) =&gt; {
+    <i class="k">if</i> (gl) { gl.viewport(0, 0, box.canvas.width, box.canvas.height); set(<i class="s">'size'</i>, [box.canvas.width, box.canvas.height]); }
+    onSize?.(w, h);
+  }, { maxDpr: 1.5, ...options });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias: false, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">const</i> places = {};
+  <i class="k">let</i> program;
+  <i class="k">if</i> (gl) {
+    gl.getExtension(<i class="s">'OES_standard_derivatives'</i>);
+    program = gl.createProgram();
+    <i class="k">const</i> parts = [[gl.VERTEX_SHADER, <i class="s">'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'</i>], [gl.FRAGMENT_SHADER, source]];
+    <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> parts) {
+      <i class="k">const</i> s = gl.createShader(type);
+      gl.shaderSource(s, code); gl.compileShader(s);
+      <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program); gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, <i class="k">new</i> Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    <i class="k">const</i> p = gl.getAttribLocation(program, <i class="s">'p'</i>);
+    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  }
+  <i class="c">// Numbers, arrays and '#rrggbb' colors</i>
+  <i class="k">function</i> set(name, value) {
+    <i class="k">if</i> (!gl) <i class="k">return</i>;
+    <i class="k">const</i> at = places[name] ??= gl.getUniformLocation(program, name);
+    <i class="k">const</i> v = typeof value === <i class="s">'string'</i> ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+    gl[<i class="s">`uniform${v.length}f`</i>](at, ...v);
+  }
+  <i class="k">return</i> {
+    gl, set, size: box.size,
+    texture(name, unit, upload) {
+      <i class="k">if</i> (!gl) <i class="k">return</i>;
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> [[<i class="s">'WRAP_S'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'WRAP_T'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'MIN_FILTER'</i>, <i class="s">'LINEAR'</i>], [<i class="s">'MAG_FILTER'</i>, <i class="s">'LINEAR'</i>]]) gl.texParameteri(gl.TEXTURE_2D, gl[<i class="s">`TEXTURE_${k}`</i>], gl[v]);
+      upload(gl);
+      gl.uniform1i(gl.getUniformLocation(program, name), unit);
+    },
+    draw() { gl?.drawArrays(gl.TRIANGLES, 0, 3); },
+    remove() { gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

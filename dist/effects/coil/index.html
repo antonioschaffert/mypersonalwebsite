@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Coil: Spring and rainbow coil text effect | Tony Schaffert</title>
+  <meta name="description" content="Pull the word out and the rest comes after it. Spring and rainbow coil text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/coil/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coil: Spring and rainbow coil text effect">
+  <meta property="og:description" content="Pull the word out and the rest comes after it. Spring and rainbow coil text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/coil/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/coil/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Coil","description":"Behind the word is a spring made of copies of it. The last one is stuck to the wall. Let go and a wave runs down the coils and back a few times before it settles. Works with any font, and the real text is still there for search engines and screen readers.","url":"https://tonyschaffert.com/effects/coil/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="coil" data-fn="coil" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#4a1fb8;--ink:#ffffff;--k:1.2;view-transition-name:fx-coil;view-transition-class:fx-stage"><div class="fx-text" id="fx" data-fx="coil">Boing</div></div>
+      <div class="fx-panel">
+        <h1>Coil</h1>
+        <p class="fx-line">Pull the word out and the rest comes after it.</p>
+        <form class="fx-controls" aria-label="Adjust Coil" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Boing" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-coils"><span>Coils</span><output for="c-coils">26</output><input type="range" id="c-coils" name="coils" min="6" max="60" step="1" value="26"></label>
+          <label class="ctl ctl-range" for="c-stretch"><span>Stretch</span><output for="c-stretch">1</output><input type="range" id="c-stretch" name="stretch" min="0.3" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-bounce"><span>Bounce</span><output for="c-bounce">1</output><input type="range" id="c-bounce" name="bounce" min="0.2" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-from"><span>Back color</span><input type="color" id="c-from" name="from" value="#2f7bff"></label>
+          <label class="ctl ctl-color" for="c-middle"><span>Middle color</span><input type="color" id="c-middle" name="middle" value="#ff3f7f"></label>
+          <label class="ctl ctl-color" for="c-to"><span>Front color</span><input type="color" id="c-to" name="to" value="#ffd23e"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/fridge-magnets/" rel="prev" aria-label="Previous: Fridge magnets"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Fridge magnets</span></a><a href="/effects/solar-wind/" rel="next" aria-label="Next: Solar wind"><span>Solar wind</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Behind the word is a spring made of copies of it. The last one is stuck to the wall. Let go and a wave runs down the coils and back a few times before it settles. Works with any font, and the real text is still there for search engines and screen readers.</p><p class="fx-tip">Grab the word, pull it far, let go.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 11.5 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/coil/coil.js" download>Download coil.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Coil, by Tony Schaffert. https://tonyschaffert.com/effects/coil/
+// A text effect in one file. Nothing to install.
+//
+//   import coil from './coil.js'
+//   const fx = coil(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { from: '#2f7bff', middle: '#ff3f7f', to: '#ffd23e', coils: 26, stretch: 1, bounce: 1, hands: true, every: 0 };
+
+export default function coil(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, em = 16, still = false, clock = 0, next = 0, held = null, tug = null, rings = [], awake = true, lively = 1, ox = 0, oy = 0, font = '';
+  const { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor;
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: 'left:-1.7em;top:-1.7em;width:calc(100% + 3.4em);height:calc(100% + 3.4em);z-index:0' });
+  const c = box.canvas.getContext('2d'); let ink = '#fff', shades = [];
+  el.style.webkitTextFillColor = 'transparent';                              // hides the real text, but its color can still be read
+  function measure() {
+    const a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1;
+    ox = (b.left - a.left) / k; oy = (b.top - a.top) / k; em = parseFloat(style.fontSize); ink = style.color; font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`; awake = true;
+  }
+  // One ring for each coil. The first is stuck to the wall, the last is the word itself. x, y: how far each has been pulled.
+  function wind() {
+    const n = Math.max(4, Math.round(o.coils)), rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16)), mix = (a, b, k) =&gt; a.map((v, i) =&gt; v + (b[i] - v) * k), css = v =&gt; `rgb(${v.map(Math.round).join(' ')})`, stops = [o.from, o.middle, o.to].map(rgb);
+    if (rings.length !== n + 1) rings = Array.from({ length: n + 1 }, () =&gt; ({ x: 0, y: 0, vx: 0, vy: 0 }));
+    shades = rings.map((_, i) =&gt; { const t = i / n * 2, v = t &lt; 1 ? mix(stops[0], stops[1], t) : mix(stops[1], stops[2], t - 1); return [css(v), css(mix(v, [20, 0, 50], 0.42))]; }); awake = true;
+  }
+  const reach = () =&gt; { const far = Math.hypot(held.x, held.y) || 1, most = em * 2.1 * o.stretch, k = most * Math.tanh(far / most) / far; return [held.x * k, held.y * k]; };
+  function step(dt) {
+    // The more coils, the stiffer each one has to be for the whole spring to feel the same.
+    const n = rings.length - 1, C = (6.4 * n) ** 2, F = C / 900, D = (1.7 + 7 * (1 - lively)) / Math.max(0.15, o.bounce), front = rings[n], sag = em * 26 * Math.min(1, Math.hypot(front.x, front.y) / em);
+    for (let i = 1; i &lt;= n; i++) {
+      const a = rings[i - 1], r = rings[i], b = rings[i + 1] || r;
+      r.ax = C * (a.x + b.x - 2 * r.x) + F * (a.vx + b.vx - 2 * r.vx) - D * r.vx; r.ay = C * (a.y + b.y - 2 * r.y) + F * (a.vy + b.vy - 2 * r.vy) - D * r.vy + (i &lt; n ? sag : 0);
+    }
+    let busy = held ? 1 : 0;
+    for (let i = 1; i &lt;= n; i++) { const r = rings[i]; r.vx += r.ax * dt; r.vy += r.ay * dt; r.x += r.vx * dt; r.y += r.vy * dt; busy = Math.max(busy, Math.abs(r.x) + Math.abs(r.y) + (Math.abs(r.vx) + Math.abs(r.vy)) * 0.05); }
+    if (held) { const [x, y] = reach(); front.vx = (x - front.x) * 60; front.vy = (y - front.y) * 60; front.x += (x - front.x) * 0.12; front.y += (y - front.y) * 0.12; }
+    lively = Math.min(1, busy / (em * 0.12));                                 // small leftovers die out quickly
+    if (busy &lt; 0.06) { awake = false; rings.forEach(r =&gt; { r.x = r.y = r.vx = r.vy = 0; }); }
+  }
+  function draw() {
+    const n = rings.length - 1, deep = em * 0.13;
+    c.clearRect(0, 0, W, H); c.font = font; c.lineJoin = 'round'; c.lineWidth = Math.max(1, em * 0.016);
+    const spots = chars.map(s =&gt; { const m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent; return [s.textContent, ox + s.offsetLeft, oy + s.offsetTop + (s.offsetHeight - up - m.fontBoundingBoxDescent) / 2 + up]; });
+    rings.forEach((r, i) =&gt; {
+      const back = (1 - i / n) * deep, x = r.x + back, y = r.y + back;
+      c.fillStyle = i === n ? ink : shades[i][0]; c.strokeStyle = shades[Math.min(i, n - 1)][1];
+      for (const [ch, sx, sy] of spots) { c.strokeText(ch, sx + x, sy + y); c.fillText(ch, sx + x, sy + y); }
+    });
+  }
+  // An unseen hand: takes the word, pulls it out, lets go.
+  function pull() {
+    if (held) return;
+    const a = -0.35 - Math.random() * 2.4, far = em * (0.75 + Math.random() * 0.5);
+    held = { x: 0, y: 0 }; tug = { at: clock, x: Math.cos(a) * far * 1.2, y: Math.sin(a) * far };
+  }
+  const run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    if (still) { rings.forEach((r, i) =&gt; { const u = i / (rings.length - 1); r.x = -em * 0.14 * u; r.y = -em * 0.12 * u * u; r.vx = r.vy = 0; }); return draw(); }
+    if (!next) next = 0.7;
+    if (t &gt; next) { pull(); next = o.every ? t + o.every : Infinity; }
+    if (tug) { const u = Math.min(1, (t - tug.at) / 0.5), e = u * u * (3 - 2 * u); if (held) { held.x = tug.x * e; held.y = tug.y * e; } if (u === 1) tug = held = null; }
+    if (held) awake = true;
+    if (!awake) return;
+    const count = Math.max(1, Math.ceil(dt * Math.max(480, 9 * rings.length)));
+    for (let k = 0; k &lt; count; k++) step(dt / count);
+    draw();
+  });
+
+  const local = (x, y) =&gt; { const b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; return [(x - b.left) / k, (y - b.top) / k]; };
+  const inside = (x, y) =&gt; { const f = rings.at(-1), pad = em * 0.06; return chars.some(s =&gt; x &gt; ox + s.offsetLeft + f.x - pad &amp;&amp; x &lt; ox + s.offsetLeft + s.offsetWidth + f.x + pad &amp;&amp; y &gt; oy + s.offsetTop + s.offsetHeight * 0.1 + f.y &amp;&amp; y &lt; oy + s.offsetTop + s.offsetHeight * 0.95 + f.y); };
+  const hands = grab(el, {
+    find(x, y, now) {
+      if (still || !o.hands) return null;
+      const p = local(x, y), hit = inside(...p);
+      if (hit &amp;&amp; now) { const f = rings.at(-1); tug = null; next = Infinity; held = { from: [p[0] - f.x, p[1] - f.y], x: f.x, y: f.y }; }
+      return hit;
+    },
+    hold(x, y) { if (!held?.from) return; const p = local(x, y); held.x = p[0] - held.from[0]; held.y = p[1] - held.from[1]; },
+    drop() { held = null; if (o.every) next = clock + o.every; },
+    pass(x, y, dx, dy) { if (still || held || !inside(...local(x, y))) return; const f = rings.at(-1), cap = v =&gt; Math.max(-40, Math.min(40, v)) * 9; f.vx += cap(dx); f.vy += cap(dy); awake = true; },
+  });
+  wind(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  return {
+    set(more) { o = { ...o, ...more }; wind(); run.refresh(); },
+    replay() { held = tug = null; pull(); },
+    destroy() { run.stop(); hands.remove(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.
+function letters(el, text = el.textContent.trim()) {
+  const kept = [...el.childNodes];
+  const plain = document.createElement('span'), show = document.createElement('span'), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true');
+  show.style.cssText = 'position:relative;display:inline-block';
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    if (i) show.append(' ');
+    const w = document.createElement('span');
+    w.style.cssText = 'display:inline-block;white-space:nowrap';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.style.display = 'inline-block'; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  return { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.
+// Scrolling only stops while something is actually held.
+function grab(el, { find, hold, drop, pass }) {
+  let id = null, last = null;
+  const down = e =&gt; {
+    if (e.button || id !== null || !find(e.clientX, e.clientY, true)) return;
+    id = e.pointerId; el.style.cursor = 'grabbing'; hold(e.clientX, e.clientY);
+  };
+  const move = e =&gt; {
+    if (e.pointerId === id) return hold(e.clientX, e.clientY);
+    if (id !== null || e.pointerType !== 'mouse') return;
+    if (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? 'grab' : '';
+  };
+  const up = e =&gt; { if (e.pointerId !== id) return; id = null; el.style.cursor = ''; drop(); };
+  const quiet = e =&gt; { const p = e.touches ? e.touches[0] : e; if (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  const select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = 'none';
+  const list = [[el, 'pointerdown', down], [window, 'pointermove', move], [window, 'pointerup', up], [window, 'pointercancel', up], [el, 'mousedown', quiet], [el, 'touchstart', quiet]];
+  for (const [on, name, fn] of list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  return { remove() { for (const [on, name, fn] of list) on.removeEventListener(name, fn); el.style.cursor = ''; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Coil"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Coil, by Tony Schaffert. https://tonyschaffert.com/effects/coil/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import coil from './coil.js'</i>
+<i class="c">//   const fx = coil(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { <i class="k">from</i>: <i class="s">'#2f7bff'</i>, middle: <i class="s">'#ff3f7f'</i>, to: <i class="s">'#ffd23e'</i>, coils: 26, stretch: 1, bounce: 1, hands: true, every: 0 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> coil(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, em = 16, still = false, clock = 0, next = 0, held = null, tug = null, rings = [], awake = true, lively = 1, ox = 0, oy = 0, font = <i class="s">''</i>;
+  <i class="k">const</i> { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: <i class="s">'left:-1.7em;top:-1.7em;width:calc(100% + 3.4em);height:calc(100% + 3.4em);z-index:0'</i> });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>); <i class="k">let</i> ink = <i class="s">'#fff'</i>, shades = [];
+  el.style.webkitTextFillColor = <i class="s">'transparent'</i>;                              <i class="c">// hides the real text, but its color can still be read</i>
+  <i class="k">function</i> measure() {
+    <i class="k">const</i> a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1;
+    ox = (b.left - a.left) / k; oy = (b.top - a.top) / k; em = parseFloat(style.fontSize); ink = style.color; font = <i class="s">`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`</i>; awake = true;
+  }
+  <i class="c">// One ring for each coil. The first is stuck to the wall, the last is the word itself. x, y: how far each has been pulled.</i>
+  <i class="k">function</i> wind() {
+    <i class="k">const</i> n = Math.max(4, Math.round(o.coils)), rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16)), mix = (a, b, k) =&gt; a.map((v, i) =&gt; v + (b[i] - v) * k), css = v =&gt; <i class="s">`rgb(${v.map(Math.round).join(' ')})`</i>, stops = [o.<i class="k">from</i>, o.middle, o.to].map(rgb);
+    <i class="k">if</i> (rings.length !== n + 1) rings = Array.<i class="k">from</i>({ length: n + 1 }, () =&gt; ({ x: 0, y: 0, vx: 0, vy: 0 }));
+    shades = rings.map((_, i) =&gt; { <i class="k">const</i> t = i / n * 2, v = t &lt; 1 ? mix(stops[0], stops[1], t) : mix(stops[1], stops[2], t - 1); <i class="k">return</i> [css(v), css(mix(v, [20, 0, 50], 0.42))]; }); awake = true;
+  }
+  <i class="k">const</i> reach = () =&gt; { <i class="k">const</i> far = Math.hypot(held.x, held.y) || 1, most = em * 2.1 * o.stretch, k = most * Math.tanh(far / most) / far; <i class="k">return</i> [held.x * k, held.y * k]; };
+  <i class="k">function</i> step(dt) {
+    <i class="c">// The more coils, the stiffer each one has to be for the whole spring to feel the same.</i>
+    <i class="k">const</i> n = rings.length - 1, C = (6.4 * n) ** 2, F = C / 900, D = (1.7 + 7 * (1 - lively)) / Math.max(0.15, o.bounce), front = rings[n], sag = em * 26 * Math.min(1, Math.hypot(front.x, front.y) / em);
+    <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt;= n; i++) {
+      <i class="k">const</i> a = rings[i - 1], r = rings[i], b = rings[i + 1] || r;
+      r.ax = C * (a.x + b.x - 2 * r.x) + F * (a.vx + b.vx - 2 * r.vx) - D * r.vx; r.ay = C * (a.y + b.y - 2 * r.y) + F * (a.vy + b.vy - 2 * r.vy) - D * r.vy + (i &lt; n ? sag : 0);
+    }
+    <i class="k">let</i> busy = held ? 1 : 0;
+    <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt;= n; i++) { <i class="k">const</i> r = rings[i]; r.vx += r.ax * dt; r.vy += r.ay * dt; r.x += r.vx * dt; r.y += r.vy * dt; busy = Math.max(busy, Math.abs(r.x) + Math.abs(r.y) + (Math.abs(r.vx) + Math.abs(r.vy)) * 0.05); }
+    <i class="k">if</i> (held) { <i class="k">const</i> [x, y] = reach(); front.vx = (x - front.x) * 60; front.vy = (y - front.y) * 60; front.x += (x - front.x) * 0.12; front.y += (y - front.y) * 0.12; }
+    lively = Math.min(1, busy / (em * 0.12));                                 <i class="c">// small leftovers die out quickly</i>
+    <i class="k">if</i> (busy &lt; 0.06) { awake = false; rings.forEach(r =&gt; { r.x = r.y = r.vx = r.vy = 0; }); }
+  }
+  <i class="k">function</i> draw() {
+    <i class="k">const</i> n = rings.length - 1, deep = em * 0.13;
+    c.clearRect(0, 0, W, H); c.font = font; c.lineJoin = <i class="s">'round'</i>; c.lineWidth = Math.max(1, em * 0.016);
+    <i class="k">const</i> spots = chars.map(s =&gt; { <i class="k">const</i> m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent; <i class="k">return</i> [s.textContent, ox + s.offsetLeft, oy + s.offsetTop + (s.offsetHeight - up - m.fontBoundingBoxDescent) / 2 + up]; });
+    rings.forEach((r, i) =&gt; {
+      <i class="k">const</i> back = (1 - i / n) * deep, x = r.x + back, y = r.y + back;
+      c.fillStyle = i === n ? ink : shades[i][0]; c.strokeStyle = shades[Math.min(i, n - 1)][1];
+      <i class="k">for</i> (<i class="k">const</i> [ch, sx, sy] <i class="k">of</i> spots) { c.strokeText(ch, sx + x, sy + y); c.fillText(ch, sx + x, sy + y); }
+    });
+  }
+  <i class="c">// An unseen hand: takes the word, pulls it out, lets go.</i>
+  <i class="k">function</i> pull() {
+    <i class="k">if</i> (held) <i class="k">return</i>;
+    <i class="k">const</i> a = -0.35 - Math.random() * 2.4, far = em * (0.75 + Math.random() * 0.5);
+    held = { x: 0, y: 0 }; tug = { at: clock, x: Math.cos(a) * far * 1.2, y: Math.sin(a) * far };
+  }
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    <i class="k">if</i> (still) { rings.forEach((r, i) =&gt; { <i class="k">const</i> u = i / (rings.length - 1); r.x = -em * 0.14 * u; r.y = -em * 0.12 * u * u; r.vx = r.vy = 0; }); <i class="k">return</i> draw(); }
+    <i class="k">if</i> (!next) next = 0.7;
+    <i class="k">if</i> (t &gt; next) { pull(); next = o.every ? t + o.every : Infinity; }
+    <i class="k">if</i> (tug) { <i class="k">const</i> u = Math.min(1, (t - tug.at) / 0.5), e = u * u * (3 - 2 * u); <i class="k">if</i> (held) { held.x = tug.x * e; held.y = tug.y * e; } <i class="k">if</i> (u === 1) tug = held = null; }
+    <i class="k">if</i> (held) awake = true;
+    <i class="k">if</i> (!awake) <i class="k">return</i>;
+    <i class="k">const</i> count = Math.max(1, Math.ceil(dt * Math.max(480, 9 * rings.length)));
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; count; k++) step(dt / count);
+    draw();
+  });
+
+  <i class="k">const</i> local = (x, y) =&gt; { <i class="k">const</i> b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; <i class="k">return</i> [(x - b.left) / k, (y - b.top) / k]; };
+  <i class="k">const</i> inside = (x, y) =&gt; { <i class="k">const</i> f = rings.at(-1), pad = em * 0.06; <i class="k">return</i> chars.some(s =&gt; x &gt; ox + s.offsetLeft + f.x - pad &amp;&amp; x &lt; ox + s.offsetLeft + s.offsetWidth + f.x + pad &amp;&amp; y &gt; oy + s.offsetTop + s.offsetHeight * 0.1 + f.y &amp;&amp; y &lt; oy + s.offsetTop + s.offsetHeight * 0.95 + f.y); };
+  <i class="k">const</i> hands = grab(el, {
+    find(x, y, now) {
+      <i class="k">if</i> (still || !o.hands) <i class="k">return</i> null;
+      <i class="k">const</i> p = local(x, y), hit = inside(...p);
+      <i class="k">if</i> (hit &amp;&amp; now) { <i class="k">const</i> f = rings.at(-1); tug = null; next = Infinity; held = { <i class="k">from</i>: [p[0] - f.x, p[1] - f.y], x: f.x, y: f.y }; }
+      <i class="k">return</i> hit;
+    },
+    hold(x, y) { <i class="k">if</i> (!held?.<i class="k">from</i>) <i class="k">return</i>; <i class="k">const</i> p = local(x, y); held.x = p[0] - held.<i class="k">from</i>[0]; held.y = p[1] - held.<i class="k">from</i>[1]; },
+    drop() { held = null; <i class="k">if</i> (o.every) next = clock + o.every; },
+    pass(x, y, dx, dy) { <i class="k">if</i> (still || held || !inside(...local(x, y))) <i class="k">return</i>; <i class="k">const</i> f = rings.at(-1), cap = v =&gt; Math.max(-40, Math.min(40, v)) * 9; f.vx += cap(dx); f.vy += cap(dy); awake = true; },
+  });
+  wind(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; wind(); run.refresh(); },
+    replay() { held = tug = null; pull(); },
+    destroy() { run.stop(); hands.remove(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.</i>
+<i class="k">function</i> letters(el, text = el.textContent.trim()) {
+  <i class="k">const</i> kept = [...el.childNodes];
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  show.style.cssText = <i class="s">'position:relative;display:inline-block'</i>;
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    <i class="k">if</i> (i) show.append(<i class="s">' '</i>);
+    <i class="k">const</i> w = document.createElement(<i class="s">'span'</i>);
+    w.style.cssText = <i class="s">'display:inline-block;white-space:nowrap'</i>;
+    <i class="k">for</i> (<i class="k">const</i> ch <i class="k">of</i> word) {
+      <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>);
+      s.style.display = <i class="s">'inline-block'</i>; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  <i class="k">return</i> { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+<i class="c">// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.</i>
+<i class="c">// Scrolling only stops while something is actually held.</i>
+<i class="k">function</i> grab(el, { find, hold, drop, pass }) {
+  <i class="k">let</i> id = null, last = null;
+  <i class="k">const</i> down = e =&gt; {
+    <i class="k">if</i> (e.button || id !== null || !find(e.clientX, e.clientY, true)) <i class="k">return</i>;
+    id = e.pointerId; el.style.cursor = <i class="s">'grabbing'</i>; hold(e.clientX, e.clientY);
+  };
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">if</i> (e.pointerId === id) <i class="k">return</i> hold(e.clientX, e.clientY);
+    <i class="k">if</i> (id !== null || e.pointerType !== <i class="s">'mouse'</i>) <i class="k">return</i>;
+    <i class="k">if</i> (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? <i class="s">'grab'</i> : <i class="s">''</i>;
+  };
+  <i class="k">const</i> up = e =&gt; { <i class="k">if</i> (e.pointerId !== id) <i class="k">return</i>; id = null; el.style.cursor = <i class="s">''</i>; drop(); };
+  <i class="k">const</i> quiet = e =&gt; { <i class="k">const</i> p = e.touches ? e.touches[0] : e; <i class="k">if</i> (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  <i class="k">const</i> select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = <i class="s">'none'</i>;
+  <i class="k">const</i> list = [[el, <i class="s">'pointerdown'</i>, down], [window, <i class="s">'pointermove'</i>, move], [window, <i class="s">'pointerup'</i>, up], [window, <i class="s">'pointercancel'</i>, up], [el, <i class="s">'mousedown'</i>, quiet], [el, <i class="s">'touchstart'</i>, quiet]];
+  <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  <i class="k">return</i> { remove() { <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.removeEventListener(name, fn); el.style.cursor = <i class="s">''</i>; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

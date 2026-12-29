@@ -54,7 +54,7 @@
         </form>
       </div>
     </div>
-    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/taffy/" rel="prev" aria-label="Previous: Taffy"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Taffy</span></a><a href="/effects/solar-wind/" rel="next" aria-label="Next: Solar wind"><span>Solar wind</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/taffy/" rel="prev" aria-label="Previous: Taffy"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Taffy</span></a><a href="/effects/ribbon/" rel="next" aria-label="Next: Ribbon"><span>Ribbon</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
     <section class="fx-about section-wrap"><p>Every letter is drawn as real tubes would be bent, with its own small alphabet, so there is no font to load. Pull a tube and it gets thin, then snaps back and shakes its neighbors. This is what Blue pulls on in the 2027 sign.</p><p class="fx-tip">Type your name, then pull on it.</p></section>
     <section class="fx-code section-wrap" aria-labelledby="code-title">
       <h2 id="code-title">Take it</h2>
@@ -67,26 +67,6 @@
 //   fx.set({ ... })   fx.destroy()
 
 export const defaults = { from: '#ffb13b', to: '#b06bff', glow: 1, thickness: 1, stretch: 1, bounce: 1, hands: true, every: 0 };
-
-// One bent tube per line, on a grid where a capital is 100 tall: [width, path].
-const O = 'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0', C = 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80', P = 'M6 100V0H32C64 0 64 54 32 54H6';
-const TUBES = {
-  A: [62, 'M3 100L31 0L59 100M13 66H49'], B: [63, 'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'], C: [61, C], D: [62, 'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'],
-  E: [58, 'M56 0H6V100H57M6 48H48'], F: [57, 'M56 0H6V100M6 48H46'], G: [62, 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'], H: [62, 'M6 0V100M56 0V100M6 48H56'],
-  I: [12, 'M6 0V100'], J: [56, 'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'], K: [60, 'M6 0V100M56 0L6 58M25 36L58 100'], L: [56, 'M6 0V100H54'],
-  M: [76, 'M5 100V0L38 62L71 0V100'], N: [62, 'M6 100V0L56 100V0'], O: [62, O], P: [59, P], Q: [64, O + 'M38 74L61 106'], R: [61, P + 'M32 54L58 100'],
-  S: [61, 'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'], T: [62, 'M2 0H60M31 0V100'], U: [62, 'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'],
-  V: [62, 'M3 0L31 100L59 0'], W: [82, 'M3 0L22 100L41 22L60 100L79 0'], X: [62, 'M5 0L57 100M57 0L5 100'], Y: [62, 'M3 0L31 48L59 0M31 48V100'], Z: [62, 'M5 0H57L4 100H58'],
-  0: [62, O], 1: [36, 'M8 18L30 0V100'], 2: [62, 'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'], 3: [61, 'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'],
-  4: [62, 'M46 100V0L3 70H60'], 5: [61, 'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'], 6: [62, 'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'],
-  7: [62, 'M2 0H60C42 30 25 62 21 100'], 8: [62, 'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'], 9: [62, 'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'],
-  '.': [12, 'M6 95V100'], ',': [14, 'M9 94C10 104 7 110 3 114'], '!': [12, 'M6 0V68M6 95V100'], '?': [56, 'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'], &quot;'&quot;: [12, 'M6 0V20'], '&quot;': [28, 'M6 0V20M22 0V20'],
-  '-': [44, 'M4 50H40'], '+': [54, 'M27 27V75M3 51H51'], '=': [54, 'M3 40H51M3 62H51'], '/': [46, 'M3 104L43 -4'], ':': [12, 'M6 34V39M6 90V95'], '#': [66, 'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'], '&amp;': [68, 'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'],
-  '(': [26, 'M22 -4C0 26 0 74 22 104'], ')': [26, 'M4 -4C26 26 26 74 4 104'], '♥': [84, 'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'],
-};
-TUBES['’'] = TUBES[&quot;'&quot;]; TUBES['❤'] = TUBES['♥'];
-// Accents, drawn over the middle of the letter below them.
-const MARKS = { '\u0301': 'M-6 -14L9 -28', '\u0300': 'M6 -14L-9 -28', '\u0302': 'M-13 -14L0 -28L13 -14', '\u0303': 'M-16 -16C-9 -30 9 -8 16 -22', '\u0308': 'M-10 -20V-17M10 -20V-17', '\u0327': 'M0 100C12 106 8 120 -7 117' };
 
 export default function rubberNeon(el, options) {
   let o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, dirty = true, clock = 0, next = 0, held = null, tug = null;
@@ -360,6 +340,26 @@ function grab(el, { find, hold, drop, pass }) {
   for (const [on, name, fn] of list) on.addEventListener(name, fn, { passive: fn !== quiet });
   return { remove() { for (const [on, name, fn] of list) on.removeEventListener(name, fn); el.style.cursor = ''; el.style.webkitUserSelect = el.style.userSelect = select; } };
 }
+
+// A small alphabet of single lines, on a grid where a capital is 100 tall: [width, path].
+const O = 'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0', C = 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80', P = 'M6 100V0H32C64 0 64 54 32 54H6';
+const TUBES = {
+  A: [62, 'M3 100L31 0L59 100M13 66H49'], B: [63, 'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'], C: [61, C], D: [62, 'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'],
+  E: [58, 'M56 0H6V100H57M6 48H48'], F: [57, 'M56 0H6V100M6 48H46'], G: [62, 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'], H: [62, 'M6 0V100M56 0V100M6 48H56'],
+  I: [12, 'M6 0V100'], J: [56, 'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'], K: [60, 'M6 0V100M56 0L6 58M25 36L58 100'], L: [56, 'M6 0V100H54'],
+  M: [76, 'M5 100V0L38 62L71 0V100'], N: [62, 'M6 100V0L56 100V0'], O: [62, O], P: [59, P], Q: [64, O + 'M38 74L61 106'], R: [61, P + 'M32 54L58 100'],
+  S: [61, 'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'], T: [62, 'M2 0H60M31 0V100'], U: [62, 'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'],
+  V: [62, 'M3 0L31 100L59 0'], W: [82, 'M3 0L22 100L41 22L60 100L79 0'], X: [62, 'M5 0L57 100M57 0L5 100'], Y: [62, 'M3 0L31 48L59 0M31 48V100'], Z: [62, 'M5 0H57L4 100H58'],
+  0: [62, O], 1: [36, 'M8 18L30 0V100'], 2: [62, 'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'], 3: [61, 'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'],
+  4: [62, 'M46 100V0L3 70H60'], 5: [61, 'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'], 6: [62, 'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'],
+  7: [62, 'M2 0H60C42 30 25 62 21 100'], 8: [62, 'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'], 9: [62, 'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'],
+  '.': [12, 'M6 95V100'], ',': [14, 'M9 94C10 104 7 110 3 114'], '!': [12, 'M6 0V68M6 95V100'], '?': [56, 'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'], &quot;'&quot;: [12, 'M6 0V20'], '&quot;': [28, 'M6 0V20M22 0V20'],
+  '-': [44, 'M4 50H40'], '+': [54, 'M27 27V75M3 51H51'], '=': [54, 'M3 40H51M3 62H51'], '/': [46, 'M3 104L43 -4'], ':': [12, 'M6 34V39M6 90V95'], '#': [66, 'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'], '&amp;': [68, 'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'],
+  '(': [26, 'M22 -4C0 26 0 74 22 104'], ')': [26, 'M4 -4C26 26 26 74 4 104'], '♥': [84, 'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'],
+};
+TUBES['’'] = TUBES[&quot;'&quot;]; TUBES['❤'] = TUBES['♥'];
+// Accents, drawn over the middle of the letter below them.
+const MARKS = { '\u0301': 'M-6 -14L9 -28', '\u0300': 'M6 -14L-9 -28', '\u0302': 'M-13 -14L0 -28L13 -14', '\u0303': 'M-16 -16C-9 -30 9 -8 16 -22', '\u0308': 'M-10 -20V-17M10 -20V-17', '\u0327': 'M0 100C12 106 8 120 -7 117' };
 " aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
         <li><h3>Use it</h3><p>This already has your settings from above.</p>
           <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
@@ -374,26 +374,6 @@ function grab(el, { find, hold, drop, pass }) {
 <i class="c">//   fx.set({ ... })   fx.destroy()</i>
 
 <i class="k">export</i> <i class="k">const</i> defaults = { <i class="k">from</i>: <i class="s">'#ffb13b'</i>, to: <i class="s">'#b06bff'</i>, glow: 1, thickness: 1, stretch: 1, bounce: 1, hands: true, every: 0 };
-
-<i class="c">// One bent tube per line, on a grid where a capital is 100 tall: [width, path].</i>
-<i class="k">const</i> O = <i class="s">'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0'</i>, C = <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80'</i>, P = <i class="s">'M6 100V0H32C64 0 64 54 32 54H6'</i>;
-<i class="k">const</i> TUBES = {
-  A: [62, <i class="s">'M3 100L31 0L59 100M13 66H49'</i>], B: [63, <i class="s">'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'</i>], C: [61, C], D: [62, <i class="s">'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'</i>],
-  E: [58, <i class="s">'M56 0H6V100H57M6 48H48'</i>], F: [57, <i class="s">'M56 0H6V100M6 48H46'</i>], G: [62, <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'</i>], H: [62, <i class="s">'M6 0V100M56 0V100M6 48H56'</i>],
-  I: [12, <i class="s">'M6 0V100'</i>], J: [56, <i class="s">'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'</i>], K: [60, <i class="s">'M6 0V100M56 0L6 58M25 36L58 100'</i>], L: [56, <i class="s">'M6 0V100H54'</i>],
-  M: [76, <i class="s">'M5 100V0L38 62L71 0V100'</i>], N: [62, <i class="s">'M6 100V0L56 100V0'</i>], O: [62, O], P: [59, P], Q: [64, O + <i class="s">'M38 74L61 106'</i>], R: [61, P + <i class="s">'M32 54L58 100'</i>],
-  S: [61, <i class="s">'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'</i>], T: [62, <i class="s">'M2 0H60M31 0V100'</i>], U: [62, <i class="s">'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'</i>],
-  V: [62, <i class="s">'M3 0L31 100L59 0'</i>], W: [82, <i class="s">'M3 0L22 100L41 22L60 100L79 0'</i>], X: [62, <i class="s">'M5 0L57 100M57 0L5 100'</i>], Y: [62, <i class="s">'M3 0L31 48L59 0M31 48V100'</i>], Z: [62, <i class="s">'M5 0H57L4 100H58'</i>],
-  0: [62, O], 1: [36, <i class="s">'M8 18L30 0V100'</i>], 2: [62, <i class="s">'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'</i>], 3: [61, <i class="s">'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'</i>],
-  4: [62, <i class="s">'M46 100V0L3 70H60'</i>], 5: [61, <i class="s">'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'</i>], 6: [62, <i class="s">'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'</i>],
-  7: [62, <i class="s">'M2 0H60C42 30 25 62 21 100'</i>], 8: [62, <i class="s">'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'</i>], 9: [62, <i class="s">'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'</i>],
-  <i class="s">'.'</i>: [12, <i class="s">'M6 95V100'</i>], <i class="s">','</i>: [14, <i class="s">'M9 94C10 104 7 110 3 114'</i>], <i class="s">'!'</i>: [12, <i class="s">'M6 0V68M6 95V100'</i>], <i class="s">'?'</i>: [56, <i class="s">'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'</i>], &quot;<i class="s">'&quot;: [12, '</i>M6 0V20<i class="s">'], '</i>&quot;<i class="s">': [28, '</i>M6 0V20M22 0V20'],
-  <i class="s">'-'</i>: [44, <i class="s">'M4 50H40'</i>], <i class="s">'+'</i>: [54, <i class="s">'M27 27V75M3 51H51'</i>], <i class="s">'='</i>: [54, <i class="s">'M3 40H51M3 62H51'</i>], <i class="s">'/'</i>: [46, <i class="s">'M3 104L43 -4'</i>], <i class="s">':'</i>: [12, <i class="s">'M6 34V39M6 90V95'</i>], <i class="s">'#'</i>: [66, <i class="s">'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'</i>], <i class="s">'&amp;'</i>: [68, <i class="s">'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'</i>],
-  <i class="s">'('</i>: [26, <i class="s">'M22 -4C0 26 0 74 22 104'</i>], <i class="s">')'</i>: [26, <i class="s">'M4 -4C26 26 26 74 4 104'</i>], <i class="s">'♥'</i>: [84, <i class="s">'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'</i>],
-};
-TUBES[<i class="s">'’'</i>] = TUBES[&quot;<i class="s">'&quot;]; TUBES['</i>❤<i class="s">'] = TUBES['</i>♥'];
-<i class="c">// Accents, drawn over the middle of the letter below them.</i>
-<i class="k">const</i> MARKS = { <i class="s">'\u0301'</i>: <i class="s">'M-6 -14L9 -28'</i>, <i class="s">'\u0300'</i>: <i class="s">'M6 -14L-9 -28'</i>, <i class="s">'\u0302'</i>: <i class="s">'M-13 -14L0 -28L13 -14'</i>, <i class="s">'\u0303'</i>: <i class="s">'M-16 -16C-9 -30 9 -8 16 -22'</i>, <i class="s">'\u0308'</i>: <i class="s">'M-10 -20V-17M10 -20V-17'</i>, <i class="s">'\u0327'</i>: <i class="s">'M0 100C12 106 8 120 -7 117'</i> };
 
 <i class="k">export</i> <i class="k">default</i> <i class="k">function</i> rubberNeon(el, options) {
   <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, dirty = true, clock = 0, next = 0, held = null, tug = null;
@@ -667,6 +647,26 @@ TUBES[<i class="s">'’'</i>] = TUBES[&quot;<i class="s">'&quot;]; TUBES['</i>�
   <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.addEventListener(name, fn, { passive: fn !== quiet });
   <i class="k">return</i> { remove() { <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.removeEventListener(name, fn); el.style.cursor = <i class="s">''</i>; el.style.webkitUserSelect = el.style.userSelect = select; } };
 }
+
+<i class="c">// A small alphabet of single lines, on a grid where a capital is 100 tall: [width, path].</i>
+<i class="k">const</i> O = <i class="s">'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0'</i>, C = <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80'</i>, P = <i class="s">'M6 100V0H32C64 0 64 54 32 54H6'</i>;
+<i class="k">const</i> TUBES = {
+  A: [62, <i class="s">'M3 100L31 0L59 100M13 66H49'</i>], B: [63, <i class="s">'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'</i>], C: [61, C], D: [62, <i class="s">'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'</i>],
+  E: [58, <i class="s">'M56 0H6V100H57M6 48H48'</i>], F: [57, <i class="s">'M56 0H6V100M6 48H46'</i>], G: [62, <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'</i>], H: [62, <i class="s">'M6 0V100M56 0V100M6 48H56'</i>],
+  I: [12, <i class="s">'M6 0V100'</i>], J: [56, <i class="s">'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'</i>], K: [60, <i class="s">'M6 0V100M56 0L6 58M25 36L58 100'</i>], L: [56, <i class="s">'M6 0V100H54'</i>],
+  M: [76, <i class="s">'M5 100V0L38 62L71 0V100'</i>], N: [62, <i class="s">'M6 100V0L56 100V0'</i>], O: [62, O], P: [59, P], Q: [64, O + <i class="s">'M38 74L61 106'</i>], R: [61, P + <i class="s">'M32 54L58 100'</i>],
+  S: [61, <i class="s">'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'</i>], T: [62, <i class="s">'M2 0H60M31 0V100'</i>], U: [62, <i class="s">'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'</i>],
+  V: [62, <i class="s">'M3 0L31 100L59 0'</i>], W: [82, <i class="s">'M3 0L22 100L41 22L60 100L79 0'</i>], X: [62, <i class="s">'M5 0L57 100M57 0L5 100'</i>], Y: [62, <i class="s">'M3 0L31 48L59 0M31 48V100'</i>], Z: [62, <i class="s">'M5 0H57L4 100H58'</i>],
+  0: [62, O], 1: [36, <i class="s">'M8 18L30 0V100'</i>], 2: [62, <i class="s">'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'</i>], 3: [61, <i class="s">'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'</i>],
+  4: [62, <i class="s">'M46 100V0L3 70H60'</i>], 5: [61, <i class="s">'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'</i>], 6: [62, <i class="s">'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'</i>],
+  7: [62, <i class="s">'M2 0H60C42 30 25 62 21 100'</i>], 8: [62, <i class="s">'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'</i>], 9: [62, <i class="s">'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'</i>],
+  <i class="s">'.'</i>: [12, <i class="s">'M6 95V100'</i>], <i class="s">','</i>: [14, <i class="s">'M9 94C10 104 7 110 3 114'</i>], <i class="s">'!'</i>: [12, <i class="s">'M6 0V68M6 95V100'</i>], <i class="s">'?'</i>: [56, <i class="s">'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'</i>], &quot;<i class="s">'&quot;: [12, '</i>M6 0V20<i class="s">'], '</i>&quot;<i class="s">': [28, '</i>M6 0V20M22 0V20'],
+  <i class="s">'-'</i>: [44, <i class="s">'M4 50H40'</i>], <i class="s">'+'</i>: [54, <i class="s">'M27 27V75M3 51H51'</i>], <i class="s">'='</i>: [54, <i class="s">'M3 40H51M3 62H51'</i>], <i class="s">'/'</i>: [46, <i class="s">'M3 104L43 -4'</i>], <i class="s">':'</i>: [12, <i class="s">'M6 34V39M6 90V95'</i>], <i class="s">'#'</i>: [66, <i class="s">'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'</i>], <i class="s">'&amp;'</i>: [68, <i class="s">'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'</i>],
+  <i class="s">'('</i>: [26, <i class="s">'M22 -4C0 26 0 74 22 104'</i>], <i class="s">')'</i>: [26, <i class="s">'M4 -4C26 26 26 74 4 104'</i>], <i class="s">'♥'</i>: [84, <i class="s">'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'</i>],
+};
+TUBES[<i class="s">'’'</i>] = TUBES[&quot;<i class="s">'&quot;]; TUBES['</i>❤<i class="s">'] = TUBES['</i>♥'];
+<i class="c">// Accents, drawn over the middle of the letter below them.</i>
+<i class="k">const</i> MARKS = { <i class="s">'\u0301'</i>: <i class="s">'M-6 -14L9 -28'</i>, <i class="s">'\u0300'</i>: <i class="s">'M6 -14L-9 -28'</i>, <i class="s">'\u0302'</i>: <i class="s">'M-13 -14L0 -28L13 -14'</i>, <i class="s">'\u0303'</i>: <i class="s">'M-16 -16C-9 -30 9 -8 16 -22'</i>, <i class="s">'\u0308'</i>: <i class="s">'M-10 -20V-17M10 -20V-17'</i>, <i class="s">'\u0327'</i>: <i class="s">'M0 100C12 106 8 120 -7 117'</i> };
 </code></pre></details>
     </section>
   </main>

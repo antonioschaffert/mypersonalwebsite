@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Sprinkler: Lawn sprinkler background | Tony Schaffert</title>
+  <meta name="description" content="Waters the lawn until it turns green. Lawn sprinkler background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/sprinkler/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sprinkler: Lawn sprinkler background">
+  <meta property="og:description" content="Waters the lawn until it turns green. Lawn sprinkler background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/sprinkler/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/sprinkler/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sprinkler","description":"It ticks across the yard, then rattles back to the start. Every drop lands somewhere, and the grass there bends and gets greener. Leave it dry and it fades back to straw. There is a small rainbow if you stand in the right place.","url":"https://tonyschaffert.com/effects/sprinkler/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="sprinkler" data-fn="sprinkler" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#dcc67e;--ink:#16101a;--k:1;view-transition-name:fx-sprinkler;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="sprinkler"></div></div>
+      <div class="fx-panel">
+        <h1>Sprinkler</h1>
+        <p class="fx-line">Waters the lawn until it turns green.</p>
+        <form class="fx-controls" aria-label="Adjust Sprinkler" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-sprinklers"><span>Sprinklers</span><output for="c-sprinklers">1</output><input type="range" id="c-sprinklers" name="sprinklers" min="0" max="4" step="1" value="1"></label>
+          <label class="ctl ctl-range" for="c-reach"><span>Reach</span><output for="c-reach">1</output><input type="range" id="c-reach" name="reach" min="0.4" max="1.6" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-speed"><span>Speed</span><output for="c-speed">1</output><input type="range" id="c-speed" name="speed" min="0.3" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-drying"><span>Drying</span><output for="c-drying">1</output><input type="range" id="c-drying" name="drying" min="0" max="6" step="0.2" value="1"></label>
+          <label class="ctl ctl-color" for="c-dry"><span>Dry grass</span><input type="color" id="c-dry" name="dry" value="#dcc67e"></label>
+          <label class="ctl ctl-color" for="c-wet"><span>Wet grass</span><input type="color" id="c-wet" name="wet" value="#3c9a3f"></label>
+          <label class="ctl ctl-color" for="c-hose"><span>Hose</span><input type="color" id="c-hose" name="hose" value="#ff5f3a"></label>
+          <label class="ctl ctl-color" for="c-water"><span>Water</span><input type="color" id="c-water" name="water" value="#ffffff"></label>
+          <label class="ctl ctl-switch" for="c-rainbow"><span>Rainbow</span><input type="checkbox" id="c-rainbow" name="rainbow" checked></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/night-swim/" rel="prev" aria-label="Previous: Night swim"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Night swim</span></a><a href="/effects/merge-day/" rel="next" aria-label="Next: Merge day"><span>Merge day</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>It ticks across the yard, then rattles back to the start. Every drop lands somewhere, and the grass there bends and gets greener. Leave it dry and it fades back to straw. There is a small rainbow if you stand in the right place.</p><p class="fx-tip">Click the lawn to put down another sprinkler.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 12.3 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/sprinkler/sprinkler.js" download>Download sprinkler.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Sprinkler, by Tony Schaffert. https://tonyschaffert.com/effects/sprinkler/
+// A background in one file. Nothing to install.
+//
+//   import sprinkler from './sprinkler.js'
+//   const fx = sprinkler(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { dry: '#dcc67e', wet: '#3c9a3f', hose: '#ff5f3a', water: '#ffffff', sprinklers: 1, reach: 1, speed: 1, drying: 1, rainbow: true };
+
+export default function sprinkler(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, gap = 14, nx = 0, ny = 0, tufts = [], heads = [], drops = [], marks = [], tones = [], clock = 0, posed = false;
+  const box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); grow(); run?.refresh(); });
+  const c = box.canvas.getContext('2d'), soil = document.createElement('canvas'), s = soil.getContext('2d'), LEVELS = 9;
+  const rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16)), mix = (a, b, k) =&gt; a.map((v, i) =&gt; v + (b[i] - v) * k), css = v =&gt; `rgb(${v.map(Math.round).join(' ')})`;
+  function dye() { const a = rgb(o.dry), b = rgb(o.wet); tones = Array.from({ length: LEVELS }, (_, i) =&gt; mix(a, b, i / (LEVELS - 1))); }
+
+  function grow() {
+    gap = Math.max(11, Math.sqrt(W * H / 4600)); nx = Math.ceil(W / gap) + 1; ny = Math.ceil(H / gap) + 1; soil.width = nx; soil.height = ny; posed = false;
+    const rnd = (i, k) =&gt; { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+    // Mowed in stripes: up one row, down the next.
+    const wide = Math.max(5, Math.round(W / gap / 9)), stripe = i =&gt; Math.floor((i % nx) / wide) % 2;
+    tufts = Array.from({ length: nx * ny }, (_, i) =&gt; ({ x: (i % nx + rnd(i, 1) * 0.9 - 0.45) * gap, y: ((i / nx | 0) + rnd(i, 2) * 0.9 - 0.45) * gap, a: (stripe(i) ? 1.57 : -1.57) + (rnd(i, 3) - 0.5) * 1.5, l: gap * (0.75 + rnd(i, 4) * 0.55), tone: (rnd(i, 5) - 0.5) * 0.3, cut: stripe(i) ? 1 : 0, wet: 0, bx: 0, by: 0, vx: 0, vy: 0 }));
+    heads = []; plant();
+  }
+  // Where each one stands, and the arc it covers: always the way that has the most lawn.
+  function stand(x, y, own) {
+    const to = Math.atan2(H * 0.5 - y, W * 0.5 - x), far = Math.hypot(W * 0.5 - x, H * 0.5 - y) / Math.hypot(W, H), half = 2.9 - far * 3.2;
+    return { x, y, own, mid: to, half, a: to - half * 0.8, way: 1, tick: 0, kick: 0, left: x &lt; W / 2 };
+  }
+  const spots = [[0.26, 0.74], [0.78, 0.3], [0.6, 0.86], [0.12, 0.2]];
+  function plant() { heads = heads.filter(h =&gt; h.own); for (let i = 0; i &lt; Math.round(o.sprinklers); i++) heads.push(stand(spots[i][0] * W, spots[i][1] * H)); }
+  const range = () =&gt; Math.min(Math.hypot(W, H) * 0.42, 560) * o.reach;
+
+  function spray(h, n) {
+    const R = range();
+    for (let k = 0; k &lt; n; k++) {
+      const far = R * Math.sqrt(0.012 + 0.988 * Math.random()) * (0.94 + Math.random() * 0.1), a = h.a + (Math.random() - 0.5) * 0.11, life = 0.42 + far / R * 0.42;
+      drops.push({ x: h.x + Math.cos(a) * 20, y: h.y + Math.sin(a) * 20, vx: Math.cos(a) * far / life, vy: Math.sin(a) * far / life, age: -Math.random() * 0.06, life, high: 0.4 + far / R * 0.6 });
+    }
+  }
+  function land(x, y) {
+    const i0 = Math.round(x / gap), j0 = Math.round(y / gap);
+    for (let j = Math.max(0, j0 - 2); j &lt;= Math.min(ny - 1, j0 + 2); j++) for (let i = Math.max(0, i0 - 2); i &lt;= Math.min(nx - 1, i0 + 2); i++) {
+      const t = tufts[j * nx + i], dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - d / (gap * 2.4));
+      t.wet = Math.min(1, t.wet + k * 0.3); t.vx += dx / d * k * gap * 7; t.vy += dy / d * k * gap * 7;
+    }
+    if (x &gt; 0 &amp;&amp; y &gt; 0 &amp;&amp; x &lt; W &amp;&amp; y &lt; H) marks.push({ x, y, age: 0 });
+  }
+  function step(dt) {
+    for (const h of heads) {
+      // Tick, tick, tick across the lawn, then one long rattle back.
+      h.tick -= dt * o.speed; h.kick *= Math.exp(-dt * 22);
+      if (h.way &gt; 0) { while (h.tick &lt;= 0) { h.tick += 0.088; h.a += 0.052; h.kick = 1; spray(h, 18); } if (h.a &gt; h.mid + h.half) h.way = -1; }
+      else { h.a -= dt * 3.6 * o.speed; h.kick = Math.random(); while (h.tick &lt;= 0) { h.tick += 0.05; spray(h, 5); } if (h.a &lt; h.mid - h.half) h.way = 1; }
+    }
+    drops = drops.filter(d =&gt; { d.age += dt; if (d.age &gt; 0) { d.x += d.vx * dt; d.y += d.vy * dt; } if (d.age &lt; d.life) return true; land(d.x, d.y); return false; });
+    marks = marks.filter(m =&gt; (m.age += dt) &lt; 0.3);
+    const less = dt * 0.018 * o.drying;
+    for (const t of tufts) {
+      if (t.wet) t.wet = Math.max(0, t.wet - less);
+      if (t.bx || t.by || t.vx || t.vy) { t.vx += (-190 * t.bx - 9 * t.vx) * dt; t.vy += (-190 * t.by - 9 * t.vy) * dt; t.bx += t.vx * dt; t.by += t.vy * dt; if (Math.abs(t.bx) + Math.abs(t.by) + (Math.abs(t.vx) + Math.abs(t.vy)) * 0.05 &lt; 0.02) t.bx = t.by = t.vx = t.vy = 0; }
+    }
+  }
+
+  function draw() {
+    const px = s.createImageData(nx, ny), last = LEVELS - 1;
+    tufts.forEach((t, i) =&gt; { const v = mix(tones[0], tones[last], t.wet), k = 0.92 - t.cut * 0.08; px.data.set([v[0] * k, v[1] * k, v[2] * k, 255], i * 4); });
+    s.putImageData(px, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(soil, -gap / 2, -gap / 2, nx * gap, ny * gap);
+    // Grass, one path for each shade of green
+    const blades = Array.from({ length: LEVELS + 4 }, () =&gt; new Path2D());
+    for (const t of tufts) {
+      const gust = Math.sin(t.x * 0.012 + clock * 1.1) * Math.sin(t.y * 0.009 - clock * 0.7) * gap * 0.2, up = 0.75 + t.wet * 0.35;
+      for (let k = 0; k &lt; 2; k++) {
+        const a = t.a + (k ? 0.55 : -0.35), x = t.x + (k - 0.5) * gap * 0.6, y = t.y - Math.sin(a) * t.l * 0.4, p = blades[Math.max(0, Math.min(LEVELS + 3, Math.round((t.wet + (k ? t.tone : -t.tone) + t.cut * 0.16 - 0.08) * last) + 2))];
+        p.moveTo(x, y); p.lineTo(x + Math.cos(a) * t.l * up + gust + t.bx, y + Math.sin(a) * t.l * up - gap * 0.18 + t.by);
+      }
+    }
+    c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, gap * 0.19);
+    blades.forEach((p, i) =&gt; { const k = i - 2, v = k &lt; 0 ? mix(tones[0], [255, 255, 255], -k * 0.13) : k &gt; last ? mix(tones[last], [0, 40, 20], (k - last) * 0.13) : tones[k]; c.strokeStyle = css(v); c.stroke(p); });
+
+    for (const h of heads) {
+      const side = h.left ? -30 : W + 30, line = new Path2D(), bend = (side - h.x) / 3, drop = Math.min(H - h.y, 90);
+      line.moveTo(h.x, h.y); line.bezierCurveTo(h.x + bend, h.y + drop * 1.3, h.x + bend * 1.6, h.y - drop * 0.9, side, h.y + drop * 0.5);
+      c.save(); c.translate(4, 6); c.strokeStyle = 'rgba(20,40,10,.24)'; c.lineWidth = 9; c.stroke(line); c.restore();
+      c.strokeStyle = o.hose; c.lineWidth = 9; c.stroke(line); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.save(); c.translate(-1.5, -2); c.stroke(line); c.restore();
+    }
+    // Drops: the higher they are, the bigger they look and the further off their shadow falls.
+    const shade = new Path2D(), fine = new Path2D(), near = new Path2D();
+    for (const d of drops) {
+      if (d.age &lt;= 0) continue;
+      const u = d.age / d.life, z = 4 * u * (1 - u) * d.high, tx = d.vx * 0.022, ty = d.vy * 0.022, p = z &gt; 0.55 ? near : fine;
+      shade.moveTo(d.x + z * 16, d.y + z * 22); shade.lineTo(d.x - tx + z * 16, d.y - ty + z * 22); p.moveTo(d.x, d.y); p.lineTo(d.x - tx, d.y - ty);
+    }
+    c.lineWidth = 2.4; c.strokeStyle = 'rgba(20,50,10,.2)'; c.stroke(shade); c.strokeStyle = o.water; c.globalAlpha = 0.85; c.lineWidth = 1.9; c.stroke(fine); c.globalAlpha = 1; c.lineWidth = 3.1; c.stroke(near);
+    c.lineWidth = 1.4;
+    for (const m of marks) { c.globalAlpha = 0.75 * (1 - m.age / 0.3); c.beginPath(); c.arc(m.x, m.y, 2 + m.age * 26, 0, 6.2832); c.stroke(); }
+    c.globalAlpha = 1;
+    if (o.rainbow) for (const h of heads) {
+      if (h.way &lt; 0) continue;
+      const R = range(), wide = Math.max(3, R * 0.02);
+      ['#ff4d4d', '#ff9f2e', '#ffe14a', '#5fe07a', '#4ab8ff', '#a06bff'].forEach((hue, i) =&gt; {
+        const r = R * 0.72 - i * wide;
+        for (const [open, alpha] of [[0.34, 0.12], [0.24, 0.13], [0.13, 0.15]]) { c.strokeStyle = hue; c.globalAlpha = alpha; c.lineWidth = wide * 1.12; c.lineCap = 'butt'; c.beginPath(); c.arc(h.x, h.y, r, h.a - open - 0.05, h.a + open - 0.05); c.stroke(); }
+      });
+      c.globalAlpha = 1; c.lineCap = 'round';
+    }
+    for (const h of heads) {
+      c.save(); c.translate(h.x, h.y); c.fillStyle = 'rgba(20,40,10,.28)'; c.beginPath(); c.arc(5, 7, 14, 0, 6.2832); c.fill();
+      c.fillStyle = '#8a5f16'; c.beginPath(); c.arc(0, 0, 14, 0, 6.2832); c.fill(); c.fillStyle = '#d9a63f'; c.beginPath(); c.arc(-1, -1.5, 11, 0, 6.2832); c.fill();
+      c.rotate(h.a); c.strokeStyle = '#8a5f16'; c.lineWidth = 9; c.beginPath(); c.moveTo(-9, 0); c.lineTo(22 - h.kick * 4, 0); c.stroke(); c.strokeStyle = '#f3cd72'; c.lineWidth = 5; c.stroke();
+      c.rotate(0.5 + h.kick * 0.5); c.strokeStyle = '#8a5f16'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 0); c.lineTo(17, 0); c.stroke(); c.restore();
+    }
+  }
+
+  const run = loop(el, (t, dt) =&gt; {
+    clock = t;
+    if (!dt &amp;&amp; !posed) { posed = true; for (let k = 0; k &lt; 420; k++) step(1 / 60); }           // no motion wanted: one frame, half the lawn done
+    if (dt) for (let k = 0; k &lt; 2; k++) step(dt / 2);
+    draw();
+  });
+  let last = null;
+  const where = e =&gt; { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  const brush = e =&gt; {
+    const [x, y] = where(e), now = performance.now();
+    if (last &amp;&amp; now - last.t &lt; 120) { const cap = v =&gt; Math.max(-40, Math.min(40, v)) * 9, dx = cap(x - last.x), dy = cap(y - last.y), r = gap * 4; for (const t of tufts) { const d = Math.hypot(t.x - x, t.y - y); if (d &lt; r) { const k = 1 - d / r; t.vx += dx * k; t.vy += dy * k; } } }
+    last = { x, y, t: now };
+  };
+  const put = e =&gt; { const [x, y] = where(e); heads.push(stand(x, y, true)); const own = heads.filter(h =&gt; h.own); if (own.length &gt; 3) heads.splice(heads.indexOf(own[0]), 1); };
+  el.addEventListener('pointermove', brush); el.addEventListener('pointerdown', put);
+  dye(); box.size();
+  return {
+    set(more) { const n = o.sprinklers; o = { ...o, ...more }; dye(); if (o.sprinklers !== n) plant(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener('pointermove', brush); el.removeEventListener('pointerdown', put); box.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Sprinkler"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Sprinkler, by Tony Schaffert. https://tonyschaffert.com/effects/sprinkler/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import sprinkler from './sprinkler.js'</i>
+<i class="c">//   const fx = sprinkler(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { dry: <i class="s">'#dcc67e'</i>, wet: <i class="s">'#3c9a3f'</i>, hose: <i class="s">'#ff5f3a'</i>, water: <i class="s">'#ffffff'</i>, sprinklers: 1, reach: 1, speed: 1, drying: 1, rainbow: true };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> sprinkler(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, gap = 14, nx = 0, ny = 0, tufts = [], heads = [], drops = [], marks = [], tones = [], clock = 0, posed = false;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; { W = w; H = h; c.setTransform(dpr, 0, 0, dpr, 0, 0); grow(); run?.refresh(); });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>), soil = document.createElement(<i class="s">'canvas'</i>), s = soil.getContext(<i class="s">'2d'</i>), LEVELS = 9;
+  <i class="k">const</i> rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16)), mix = (a, b, k) =&gt; a.map((v, i) =&gt; v + (b[i] - v) * k), css = v =&gt; <i class="s">`rgb(${v.map(Math.round).join(' ')})`</i>;
+  <i class="k">function</i> dye() { <i class="k">const</i> a = rgb(o.dry), b = rgb(o.wet); tones = Array.<i class="k">from</i>({ length: LEVELS }, (_, i) =&gt; mix(a, b, i / (LEVELS - 1))); }
+
+  <i class="k">function</i> grow() {
+    gap = Math.max(11, Math.sqrt(W * H / 4600)); nx = Math.ceil(W / gap) + 1; ny = Math.ceil(H / gap) + 1; soil.width = nx; soil.height = ny; posed = false;
+    <i class="k">const</i> rnd = (i, k) =&gt; { <i class="k">const</i> v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; <i class="k">return</i> v - Math.floor(v); };
+    <i class="c">// Mowed in stripes: up one row, down the next.</i>
+    <i class="k">const</i> wide = Math.max(5, Math.round(W / gap / 9)), stripe = i =&gt; Math.floor((i % nx) / wide) % 2;
+    tufts = Array.<i class="k">from</i>({ length: nx * ny }, (_, i) =&gt; ({ x: (i % nx + rnd(i, 1) * 0.9 - 0.45) * gap, y: ((i / nx | 0) + rnd(i, 2) * 0.9 - 0.45) * gap, a: (stripe(i) ? 1.57 : -1.57) + (rnd(i, 3) - 0.5) * 1.5, l: gap * (0.75 + rnd(i, 4) * 0.55), tone: (rnd(i, 5) - 0.5) * 0.3, cut: stripe(i) ? 1 : 0, wet: 0, bx: 0, by: 0, vx: 0, vy: 0 }));
+    heads = []; plant();
+  }
+  <i class="c">// Where each one stands, and the arc it covers: always the way that has the most lawn.</i>
+  <i class="k">function</i> stand(x, y, own) {
+    <i class="k">const</i> to = Math.atan2(H * 0.5 - y, W * 0.5 - x), far = Math.hypot(W * 0.5 - x, H * 0.5 - y) / Math.hypot(W, H), half = 2.9 - far * 3.2;
+    <i class="k">return</i> { x, y, own, mid: to, half, a: to - half * 0.8, way: 1, tick: 0, kick: 0, left: x &lt; W / 2 };
+  }
+  <i class="k">const</i> spots = [[0.26, 0.74], [0.78, 0.3], [0.6, 0.86], [0.12, 0.2]];
+  <i class="k">function</i> plant() { heads = heads.filter(h =&gt; h.own); <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; Math.round(o.sprinklers); i++) heads.push(stand(spots[i][0] * W, spots[i][1] * H)); }
+  <i class="k">const</i> range = () =&gt; Math.min(Math.hypot(W, H) * 0.42, 560) * o.reach;
+
+  <i class="k">function</i> spray(h, n) {
+    <i class="k">const</i> R = range();
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; n; k++) {
+      <i class="k">const</i> far = R * Math.sqrt(0.012 + 0.988 * Math.random()) * (0.94 + Math.random() * 0.1), a = h.a + (Math.random() - 0.5) * 0.11, life = 0.42 + far / R * 0.42;
+      drops.push({ x: h.x + Math.cos(a) * 20, y: h.y + Math.sin(a) * 20, vx: Math.cos(a) * far / life, vy: Math.sin(a) * far / life, age: -Math.random() * 0.06, life, high: 0.4 + far / R * 0.6 });
+    }
+  }
+  <i class="k">function</i> land(x, y) {
+    <i class="k">const</i> i0 = Math.round(x / gap), j0 = Math.round(y / gap);
+    <i class="k">for</i> (<i class="k">let</i> j = Math.max(0, j0 - 2); j &lt;= Math.min(ny - 1, j0 + 2); j++) <i class="k">for</i> (<i class="k">let</i> i = Math.max(0, i0 - 2); i &lt;= Math.min(nx - 1, i0 + 2); i++) {
+      <i class="k">const</i> t = tufts[j * nx + i], dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - d / (gap * 2.4));
+      t.wet = Math.min(1, t.wet + k * 0.3); t.vx += dx / d * k * gap * 7; t.vy += dy / d * k * gap * 7;
+    }
+    <i class="k">if</i> (x &gt; 0 &amp;&amp; y &gt; 0 &amp;&amp; x &lt; W &amp;&amp; y &lt; H) marks.push({ x, y, age: 0 });
+  }
+  <i class="k">function</i> step(dt) {
+    <i class="k">for</i> (<i class="k">const</i> h <i class="k">of</i> heads) {
+      <i class="c">// Tick, tick, tick across the lawn, then one long rattle back.</i>
+      h.tick -= dt * o.speed; h.kick *= Math.exp(-dt * 22);
+      <i class="k">if</i> (h.way &gt; 0) { <i class="k">while</i> (h.tick &lt;= 0) { h.tick += 0.088; h.a += 0.052; h.kick = 1; spray(h, 18); } <i class="k">if</i> (h.a &gt; h.mid + h.half) h.way = -1; }
+      <i class="k">else</i> { h.a -= dt * 3.6 * o.speed; h.kick = Math.random(); <i class="k">while</i> (h.tick &lt;= 0) { h.tick += 0.05; spray(h, 5); } <i class="k">if</i> (h.a &lt; h.mid - h.half) h.way = 1; }
+    }
+    drops = drops.filter(d =&gt; { d.age += dt; <i class="k">if</i> (d.age &gt; 0) { d.x += d.vx * dt; d.y += d.vy * dt; } <i class="k">if</i> (d.age &lt; d.life) <i class="k">return</i> true; land(d.x, d.y); <i class="k">return</i> false; });
+    marks = marks.filter(m =&gt; (m.age += dt) &lt; 0.3);
+    <i class="k">const</i> less = dt * 0.018 * o.drying;
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> tufts) {
+      <i class="k">if</i> (t.wet) t.wet = Math.max(0, t.wet - less);
+      <i class="k">if</i> (t.bx || t.by || t.vx || t.vy) { t.vx += (-190 * t.bx - 9 * t.vx) * dt; t.vy += (-190 * t.by - 9 * t.vy) * dt; t.bx += t.vx * dt; t.by += t.vy * dt; <i class="k">if</i> (Math.abs(t.bx) + Math.abs(t.by) + (Math.abs(t.vx) + Math.abs(t.vy)) * 0.05 &lt; 0.02) t.bx = t.by = t.vx = t.vy = 0; }
+    }
+  }
+
+  <i class="k">function</i> draw() {
+    <i class="k">const</i> px = s.createImageData(nx, ny), last = LEVELS - 1;
+    tufts.forEach((t, i) =&gt; { <i class="k">const</i> v = mix(tones[0], tones[last], t.wet), k = 0.92 - t.cut * 0.08; px.data.set([v[0] * k, v[1] * k, v[2] * k, 255], i * 4); });
+    s.putImageData(px, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(soil, -gap / 2, -gap / 2, nx * gap, ny * gap);
+    <i class="c">// Grass, one path for each shade of green</i>
+    <i class="k">const</i> blades = Array.<i class="k">from</i>({ length: LEVELS + 4 }, () =&gt; <i class="k">new</i> Path2D());
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> tufts) {
+      <i class="k">const</i> gust = Math.sin(t.x * 0.012 + clock * 1.1) * Math.sin(t.y * 0.009 - clock * 0.7) * gap * 0.2, up = 0.75 + t.wet * 0.35;
+      <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; 2; k++) {
+        <i class="k">const</i> a = t.a + (k ? 0.55 : -0.35), x = t.x + (k - 0.5) * gap * 0.6, y = t.y - Math.sin(a) * t.l * 0.4, p = blades[Math.max(0, Math.min(LEVELS + 3, Math.round((t.wet + (k ? t.tone : -t.tone) + t.cut * 0.16 - 0.08) * last) + 2))];
+        p.moveTo(x, y); p.lineTo(x + Math.cos(a) * t.l * up + gust + t.bx, y + Math.sin(a) * t.l * up - gap * 0.18 + t.by);
+      }
+    }
+    c.lineCap = c.lineJoin = <i class="s">'round'</i>; c.lineWidth = Math.max(2, gap * 0.19);
+    blades.forEach((p, i) =&gt; { <i class="k">const</i> k = i - 2, v = k &lt; 0 ? mix(tones[0], [255, 255, 255], -k * 0.13) : k &gt; last ? mix(tones[last], [0, 40, 20], (k - last) * 0.13) : tones[k]; c.strokeStyle = css(v); c.stroke(p); });
+
+    <i class="k">for</i> (<i class="k">const</i> h <i class="k">of</i> heads) {
+      <i class="k">const</i> side = h.left ? -30 : W + 30, line = <i class="k">new</i> Path2D(), bend = (side - h.x) / 3, drop = Math.min(H - h.y, 90);
+      line.moveTo(h.x, h.y); line.bezierCurveTo(h.x + bend, h.y + drop * 1.3, h.x + bend * 1.6, h.y - drop * 0.9, side, h.y + drop * 0.5);
+      c.save(); c.translate(4, 6); c.strokeStyle = <i class="s">'rgba(20,40,10,.24)'</i>; c.lineWidth = 9; c.stroke(line); c.restore();
+      c.strokeStyle = o.hose; c.lineWidth = 9; c.stroke(line); c.strokeStyle = <i class="s">'rgba(255,255,255,.4)'</i>; c.lineWidth = 2; c.save(); c.translate(-1.5, -2); c.stroke(line); c.restore();
+    }
+    <i class="c">// Drops: the higher they are, the bigger they look and the further off their shadow falls.</i>
+    <i class="k">const</i> shade = <i class="k">new</i> Path2D(), fine = <i class="k">new</i> Path2D(), near = <i class="k">new</i> Path2D();
+    <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> drops) {
+      <i class="k">if</i> (d.age &lt;= 0) continue;
+      <i class="k">const</i> u = d.age / d.life, z = 4 * u * (1 - u) * d.high, tx = d.vx * 0.022, ty = d.vy * 0.022, p = z &gt; 0.55 ? near : fine;
+      shade.moveTo(d.x + z * 16, d.y + z * 22); shade.lineTo(d.x - tx + z * 16, d.y - ty + z * 22); p.moveTo(d.x, d.y); p.lineTo(d.x - tx, d.y - ty);
+    }
+    c.lineWidth = 2.4; c.strokeStyle = <i class="s">'rgba(20,50,10,.2)'</i>; c.stroke(shade); c.strokeStyle = o.water; c.globalAlpha = 0.85; c.lineWidth = 1.9; c.stroke(fine); c.globalAlpha = 1; c.lineWidth = 3.1; c.stroke(near);
+    c.lineWidth = 1.4;
+    <i class="k">for</i> (<i class="k">const</i> m <i class="k">of</i> marks) { c.globalAlpha = 0.75 * (1 - m.age / 0.3); c.beginPath(); c.arc(m.x, m.y, 2 + m.age * 26, 0, 6.2832); c.stroke(); }
+    c.globalAlpha = 1;
+    <i class="k">if</i> (o.rainbow) <i class="k">for</i> (<i class="k">const</i> h <i class="k">of</i> heads) {
+      <i class="k">if</i> (h.way &lt; 0) continue;
+      <i class="k">const</i> R = range(), wide = Math.max(3, R * 0.02);
+      [<i class="s">'#ff4d4d'</i>, <i class="s">'#ff9f2e'</i>, <i class="s">'#ffe14a'</i>, <i class="s">'#5fe07a'</i>, <i class="s">'#4ab8ff'</i>, <i class="s">'#a06bff'</i>].forEach((hue, i) =&gt; {
+        <i class="k">const</i> r = R * 0.72 - i * wide;
+        <i class="k">for</i> (<i class="k">const</i> [open, alpha] <i class="k">of</i> [[0.34, 0.12], [0.24, 0.13], [0.13, 0.15]]) { c.strokeStyle = hue; c.globalAlpha = alpha; c.lineWidth = wide * 1.12; c.lineCap = <i class="s">'butt'</i>; c.beginPath(); c.arc(h.x, h.y, r, h.a - open - 0.05, h.a + open - 0.05); c.stroke(); }
+      });
+      c.globalAlpha = 1; c.lineCap = <i class="s">'round'</i>;
+    }
+    <i class="k">for</i> (<i class="k">const</i> h <i class="k">of</i> heads) {
+      c.save(); c.translate(h.x, h.y); c.fillStyle = <i class="s">'rgba(20,40,10,.28)'</i>; c.beginPath(); c.arc(5, 7, 14, 0, 6.2832); c.fill();
+      c.fillStyle = <i class="s">'#8a5f16'</i>; c.beginPath(); c.arc(0, 0, 14, 0, 6.2832); c.fill(); c.fillStyle = <i class="s">'#d9a63f'</i>; c.beginPath(); c.arc(-1, -1.5, 11, 0, 6.2832); c.fill();
+      c.rotate(h.a); c.strokeStyle = <i class="s">'#8a5f16'</i>; c.lineWidth = 9; c.beginPath(); c.moveTo(-9, 0); c.lineTo(22 - h.kick * 4, 0); c.stroke(); c.strokeStyle = <i class="s">'#f3cd72'</i>; c.lineWidth = 5; c.stroke();
+      c.rotate(0.5 + h.kick * 0.5); c.strokeStyle = <i class="s">'#8a5f16'</i>; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 0); c.lineTo(17, 0); c.stroke(); c.restore();
+    }
+  }
+
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    clock = t;
+    <i class="k">if</i> (!dt &amp;&amp; !posed) { posed = true; <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; 420; k++) step(1 / 60); }           <i class="c">// no motion wanted: one frame, half the lawn done</i>
+    <i class="k">if</i> (dt) <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; 2; k++) step(dt / 2);
+    draw();
+  });
+  <i class="k">let</i> last = null;
+  <i class="k">const</i> where = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); <i class="k">return</i> [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
+  <i class="k">const</i> brush = e =&gt; {
+    <i class="k">const</i> [x, y] = where(e), now = performance.now();
+    <i class="k">if</i> (last &amp;&amp; now - last.t &lt; 120) { <i class="k">const</i> cap = v =&gt; Math.max(-40, Math.min(40, v)) * 9, dx = cap(x - last.x), dy = cap(y - last.y), r = gap * 4; <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> tufts) { <i class="k">const</i> d = Math.hypot(t.x - x, t.y - y); <i class="k">if</i> (d &lt; r) { <i class="k">const</i> k = 1 - d / r; t.vx += dx * k; t.vy += dy * k; } } }
+    last = { x, y, t: now };
+  };
+  <i class="k">const</i> put = e =&gt; { <i class="k">const</i> [x, y] = where(e); heads.push(stand(x, y, true)); <i class="k">const</i> own = heads.filter(h =&gt; h.own); <i class="k">if</i> (own.length &gt; 3) heads.splice(heads.indexOf(own[0]), 1); };
+  el.addEventListener(<i class="s">'pointermove'</i>, brush); el.addEventListener(<i class="s">'pointerdown'</i>, put);
+  dye(); box.size();
+  <i class="k">return</i> {
+    set(more) { <i class="k">const</i> n = o.sprinklers; o = { ...o, ...more }; dye(); <i class="k">if</i> (o.sprinklers !== n) plant(); run.refresh(); },
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, brush); el.removeEventListener(<i class="s">'pointerdown'</i>, put); box.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

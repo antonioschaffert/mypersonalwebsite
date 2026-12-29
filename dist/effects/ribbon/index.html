@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Ribbon: Folded ribbon text effect | Tony Schaffert</title>
+  <meta name="description" content="Your words as one folded ribbon, one color on each side. Folded ribbon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/ribbon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ribbon: Folded ribbon text effect">
+  <meta property="og:description" content="Your words as one folded ribbon, one color on each side. Folded ribbon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/ribbon/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/ribbon/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Ribbon","description":"The ribbon from my own logo, made into an alphabet. Each letter unrolls, and wherever the line turns back on itself the ribbon folds and shows its other side. A twist starts at one end and travels to the other. The real text is still there for search engines and screen readers.","url":"https://tonyschaffert.com/effects/ribbon/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="ribbon" data-fn="ribbon" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#0b1238;--ink:#ffffff;--k:1.5;view-transition-name:fx-ribbon;view-transition-class:fx-stage"><div class="fx-text" id="fx" data-fx="ribbon">Hello</div></div>
+      <div class="fx-panel">
+        <h1>Ribbon</h1>
+        <p class="fx-line">Your words as one folded ribbon, one color on each side.</p>
+        <form class="fx-controls" aria-label="Adjust Ribbon" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Hello" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-width"><span>Ribbon width</span><output for="c-width">0.31</output><input type="range" id="c-width" name="width" min="0.12" max="0.46" step="0.01" value="0.31"></label>
+          <label class="ctl ctl-range" for="c-angle"><span>Lean</span><output for="c-angle">38</output><input type="range" id="c-angle" name="angle" min="10" max="70" step="1" value="38"></label>
+          <label class="ctl ctl-range" for="c-twist"><span>Twist</span><output for="c-twist">1</output><input type="range" id="c-twist" name="twist" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-shine"><span>Shine</span><output for="c-shine">1</output><input type="range" id="c-shine" name="shine" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-front"><span>Front</span><input type="color" id="c-front" name="front" value="#37dcf5"></label>
+          <label class="ctl ctl-color" for="c-back"><span>Back</span><input type="color" id="c-back" name="back" value="#ffab2e"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/rubber-neon/" rel="prev" aria-label="Previous: Rubber neon"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Rubber neon</span></a><a href="/effects/pool-float/" rel="next" aria-label="Next: Pool float"><span>Pool float</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>The ribbon from my own logo, made into an alphabet. Each letter unrolls, and wherever the line turns back on itself the ribbon folds and shows its other side. A twist starts at one end and travels to the other. The real text is still there for search engines and screen readers.</p><p class="fx-tip">Swipe across the letters to twist them.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 17.3 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/ribbon/ribbon.js" download>Download ribbon.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Ribbon, by Tony Schaffert. https://tonyschaffert.com/effects/ribbon/
+// A text effect in one file. Nothing to install.
+//
+//   import ribbon from './ribbon.js'
+//   const fx = ribbon(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { front: '#37dcf5', back: '#ffab2e', width: 0.31, angle: 38, twist: 1, shine: 1, every: 0 };
+
+export default function ribbon(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, clock = 0, spare = 0, next = 0, tone = {};
+  const CAP = 0.72, GAP = 13, STEP = 1 / 120, KEEP = 128, { show, chars, restore } = letters(el), before = el.style.webkitTextFillColor;
+  el.style.webkitTextFillColor = 'transparent';
+
+  // Turns one line of a letter into points, keeping its sharp corners: [x, y, how far along].
+  function walk(d, shift = 0) {
+    const out = []; let x = 0, y = 0;
+    const add = (nx, ny) =&gt; { const last = out.at(-1), far = last ? last[2] + Math.hypot(nx / 100 - last[0], ny / 100 - last[1]) : 0; if (!last || far &gt; last[2]) out.push([nx / 100, ny / 100, far]); x = nx; y = ny; };
+    for (const [, c, list] of d.matchAll(/([MLHVC])([^MLHVC]*)/g)) {
+      const n = list.match(/-?[\d.]+/g).map(Number), x0 = x, y0 = y;
+      if (c === 'M') { add(n[0] + shift, n[1]); continue; }
+      const p = c === 'C' ? n.map((v, i) =&gt; i % 2 ? v : v + shift) : c === 'H' ? [n[0] + shift, y0] : c === 'V' ? [x0, n[0]] : [n[0] + shift, n[1]];
+      const parts = c === 'C' ? 16 : Math.max(1, Math.round(Math.hypot(p[0] - x0, p[1] - y0) / 7));
+      for (let k = 1; k &lt;= parts; k++) { const t = k / parts, u = 1 - t; c === 'C' ? add(u * u * u * x0 + 3 * u * u * t * p[0] + 3 * u * t * t * p[2] + t * t * t * p[4], u * u * u * y0 + 3 * u * u * t * p[1] + 3 * u * t * t * p[3] + t * t * t * p[5]) : add(x0 + (p[0] - x0) * t, y0 + (p[1] - y0) * t); }
+    }
+    return out;
+  }
+  const signs = chars.map((s, i) =&gt; {
+    const [base, ...marks] = s.textContent.toUpperCase().normalize('NFD'), [w, path] = TUBES[base] || [40, ''];
+    const lines = path.split(/(?=M)/).filter(Boolean).map(d =&gt; walk(d));
+    for (const m of marks) if (MARKS[m]) for (const d of MARKS[m].split(/(?=M)/)) lines.push(walk(d, w / 2));
+    return { w, lines, x: 0, y: 0, a: 0, v: 0, past: new Float32Array(KEEP), head: 0, seed: i, at: 0.1 + i * Math.min(0.16, 1.3 / chars.length), open: 0, shine: 9 };
+  });
+
+  const box = fill(el, (w, hh, dpr) =&gt; { W = w; H = hh; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: 'left:-1em;top:-1em;width:calc(100% + 2em);height:calc(100% + 2em);z-index:0' });
+  const c = box.canvas.getContext('2d');
+  const across = () =&gt; [Math.cos(o.angle * Math.PI / 180) * o.width, Math.sin(o.angle * Math.PI / 180) * o.width];
+  function space() {
+    const [ax, ay] = across();
+    // The side you mostly see at rest is the front, so a twist really does show the back.
+    for (const { lines } of signs) for (const l of lines) l.flip = l.reduce((sum, b, k) =&gt; { const a = l[k - 1]; return k ? sum - (b[0] - a[0]) * ay - (b[1] - a[1]) * ax : 0; }, 0) &gt; 0;
+    signs.forEach((s, i) =&gt; { chars[i].style.width = `${((s.w + GAP) / 100 * CAP + ax * CAP).toFixed(3)}em`; });
+  }
+  function measure() {
+    show.style.fontSize = '';                                                // a word too long for its space shrinks until it fits
+    const room = Math.min(el.clientWidth, (el.parentElement?.clientWidth ?? 1e9) * 0.94);
+    if (show.offsetWidth &gt; room + 1) show.style.fontSize = `${(room / show.offsetWidth).toFixed(3)}em`;
+    const a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1;
+    h = parseFloat(getComputedStyle(show).fontSize) * CAP;
+    chars.forEach((s, i) =&gt; { signs[i].x = (b.left - a.left) / k + s.offsetLeft + (GAP / 200) * h + across()[0] * h / 2; signs[i].y = (b.top - a.top) / k + s.offsetTop + (s.offsetHeight - h) / 2; });
+  }
+
+  // From one color: a lighter one, and a deeper one that leans to blue or red the way a shadow does.
+  function shades(hex) {
+    const [r, g, b] = [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b), l = hi - d / 2;
+    const a = d ? (hi === r ? (g - b) / d + 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360 : 220, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, warm = a &lt; 75 || a &gt; 320, say = (t, k) =&gt; `hsl(${((a + t + 360) % 360).toFixed(1)} ${(s * 100).toFixed(1)}% ${(k * 100).toFixed(1)}%)`;
+    return { light: say(warm ? 7 : -6, l + (1 - l) * 0.5), plain: hex, deep: say(warm ? -10 : 18, l * 0.78), dark: say(warm ? -18 : 26, l * 0.42) };
+  }
+  const dye = () =&gt; { tone = { front: shades(o.front), back: shades(o.back) }; };
+
+  // A ribbon is a line and a width that leans. Where the line runs along the lean, the ribbon is edge on, and there it turns over.
+  function lay(sign, line, open) {
+    const long = line.at(-1)[2], tip = long * open, turn = o.angle * Math.PI / 180, points = [];
+    const place = (x, y, s) =&gt; {
+      const late = Math.min(KEEP - 1, s * 15 | 0), curl = open &lt; 1 ? 2.6 * Math.exp(-(tip - s) * 7) * Math.min(1, (1 - open) * 4) : 0;
+      const a = turn + (still ? 0 : sign.past[(sign.head - late + KEEP) % KEEP] + Math.sin(clock * 1.5 - s * 2.4 - sign.seed * 0.8) * 0.09 * o.twist) + curl;
+      return [sign.x + x * h, sign.y + y * h, Math.cos(a) * o.width * h / 2, -Math.sin(a) * o.width * h / 2, s];
+    };
+    for (let k = 0; k &lt; line.length; k++) {
+      const [x, y, s] = line[k];
+      if (s &lt;= tip) { points.push(place(x, y, s)); continue; }
+      const p = line[k - 1], u = (tip - p[2]) / (s - p[2]); points.push(place(p[0] + (x - p[0]) * u, p[1] + (y - p[1]) * u, tip)); break;
+    }
+    const pieces = []; let run = null;
+    for (let k = 1; k &lt; points.length; k++) {
+      const a = points[k - 1], b = points[k], side = (b[0] - a[0]) * (a[3] + b[3]) - (b[1] - a[1]) * (a[2] + b[2]), up = side &lt; 0;
+      if (!run || run.up !== up) pieces.push(run = { up, from: k - 1, to: k }); else run.to = k;
+    }
+    return { points, pieces, flip: line.flip };
+  }
+  const strip = (points, from, to, low, high) =&gt; {
+    const p = new Path2D();
+    for (let k = from; k &lt;= to; k++) { const q = points[k]; k === from ? p.moveTo(q[0] + q[2] * low, q[1] + q[3] * low) : p.lineTo(q[0] + q[2] * low, q[1] + q[3] * low); }
+    for (let k = to; k &gt;= from; k--) { const q = points[k]; p.lineTo(q[0] + q[2] * high, q[1] + q[3] * high); }
+    p.closePath(); return p;
+  };
+  function paint({ points, pieces, flip }, under, light) {
+    const sorted = pieces.map((p, i) =&gt; ({ ...p, i, front: p.up !== flip })).sort((a, b) =&gt; a.front - b.front);
+    for (const { from, to, front, i } of sorted) {
+      const a = points[from], b = points[to], mid = points[(from + to) &gt;&gt; 1], t = front ? tone.front : tone.back;
+      const far = Math.hypot(b[0] - a[0], b[1] - a[1]) &gt; h * 0.2, end = far ? b : mid, g = c.createLinearGradient(a[0], a[1], end[0] + 0.01, end[1]);
+      // Right after a fold the ribbon is in its own shadow.
+      const stops = under ? [t.dark, t.deep, t.plain, t.light] : front ? (i ? [t.plain, t.plain, t.deep] : [t.light, t.plain, t.deep]) : i ? (i === pieces.length - 1 ? [t.plain, t.plain, t.light] : [t.dark, t.deep, t.plain]) : [t.light, t.plain, t.deep];
+      stops.forEach((s, k) =&gt; g.addColorStop(k / (stops.length - 1), s));
+      c.fillStyle = g; c.fill(strip(points, from, to, -1, 1));
+      c.fillStyle = t.dark; c.globalAlpha = 0.2; c.fill(strip(points, from, to, -1, -0.32));
+      c.fillStyle = '#fff'; c.globalAlpha = 0.2; c.fill(strip(points, from, to, 0.4, 1));
+      c.globalAlpha = 0.55; c.fill(strip(points, from, to, 0.94, 1)); c.globalAlpha = 1;
+    }
+    if (light === null) return;
+    c.fillStyle = '#fff';                                                    // a glint, lying the way the ribbon leans
+    for (const wide of [0.26, 0.19, 0.12, 0.06]) {
+      const inside = points.map((p, k) =&gt; [p, k]).filter(([p]) =&gt; Math.abs(p[4] - light) &lt; wide);
+      if (inside.length &lt; 2) continue;
+      const lo = inside[0][1], hi = inside.at(-1)[1], cut = (k, n, s) =&gt; { const a = points[k], b = points[n]; if (!b || a[4] === b[4]) return a; const u = Math.max(0, Math.min(1, (s - a[4]) / (b[4] - a[4]))); return a.map((v, j) =&gt; v + (b[j] - v) * u); };
+      const band = [cut(lo, lo - 1, light - wide), ...points.slice(lo, hi + 1), cut(hi, hi + 1, light + wide)];
+      c.globalAlpha = 0.17 * o.shine; c.fill(strip(band, 0, band.length - 1, -1, 1));
+    }
+    c.globalAlpha = 1;
+  }
+
+  function draw() {
+    c.clearRect(0, 0, W, H);
+    for (const s of signs) {
+      if (s.open &lt;= 0 || !s.lines.length) continue;
+      const total = s.lines.reduce((n, l) =&gt; n + l.at(-1)[2], 0); let done = 0;
+      const laid = s.lines.map(line =&gt; { const long = line.at(-1)[2], open = Math.min(1, (s.open * total - done) / long), from = done; done += long; return open &gt; 0.01 ? [lay(s, line, open), from] : null; });
+      for (let k = laid.length - 1; k &gt;= 0; k--) if (laid[k]) paint(laid[k][0], k &gt; 0, !still &amp;&amp; s.shine &lt; 1.4 ? s.shine / 1.1 * (total + 0.6) - 0.3 - laid[k][1] : null);
+    }
+  }
+
+  const wave = () =&gt; { signs.forEach((s, i) =&gt; { s.shine = -0.09 * i; s.v += 5 * o.twist; }); };
+  const run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    if (still) { signs.forEach(s =&gt; { s.open = 1; s.a = s.v = 0; s.past.fill(0); }); return draw(); }
+    if (!next) next = 2.6 + (o.every ? 0 : 0.6);
+    if (t &gt; next) { wave(); next = t + (o.every || 6); }
+    spare += dt;
+    for (; spare &gt; STEP; spare -= STEP) for (const s of signs) {
+      s.v += (-44 * s.a - 3.4 * s.v) * STEP; s.a += s.v * STEP; s.head = (s.head + 1) % KEEP; s.past[s.head] = s.a;
+    }
+    for (const s of signs) { const u = Math.max(0, Math.min(1, (t - s.at) / 0.95)); s.open = u * u * (3 - 2 * u); s.shine += dt; }
+    draw();
+  });
+
+  // Swipe across the ribbon and it twists. The twist starts at one end and travels to the other.
+  let last = null;
+  const move = e =&gt; {
+    const now = performance.now(), b = box.canvas.getBoundingClientRect(), k = b.width / W || 1, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k;
+    if (last &amp;&amp; now - last.t &lt; 120 &amp;&amp; !still) for (const s of signs) {
+      const wide = s.w / 100 * h, d = Math.hypot(Math.max(0, Math.abs(x - s.x - wide / 2) - wide / 2), Math.max(0, Math.abs(y - s.y - h / 2) - h / 2));
+      if (d &lt; h * 0.2) s.v = Math.max(-17, Math.min(17, s.v + Math.max(-60, Math.min(60, (x - last.x) - (y - last.y) * 0.5)) * 0.11 * o.twist));
+    }
+    last = { x, y, t: now };
+  };
+  addEventListener('pointermove', move, { passive: true });
+  dye(); space(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  return {
+    set(more) { o = { ...o, ...more }; dye(); if ('width' in more || 'angle' in more) { space(); measure(); } run.refresh(); },
+    replay() { next = 0; signs.forEach(s =&gt; { s.open = s.a = s.v = 0; s.past.fill(0); s.shine = 9; }); run.restart(); },
+    destroy() { run.stop(); removeEventListener('pointermove', move); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.
+function letters(el, text = el.textContent.trim()) {
+  const kept = [...el.childNodes];
+  const plain = document.createElement('span'), show = document.createElement('span'), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true');
+  show.style.cssText = 'position:relative;display:inline-block';
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    if (i) show.append(' ');
+    const w = document.createElement('span');
+    w.style.cssText = 'display:inline-block;white-space:nowrap';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.style.display = 'inline-block'; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  return { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+// A small alphabet of single lines, on a grid where a capital is 100 tall: [width, path].
+const O = 'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0', C = 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80', P = 'M6 100V0H32C64 0 64 54 32 54H6';
+const TUBES = {
+  A: [62, 'M3 100L31 0L59 100M13 66H49'], B: [63, 'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'], C: [61, C], D: [62, 'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'],
+  E: [58, 'M56 0H6V100H57M6 48H48'], F: [57, 'M56 0H6V100M6 48H46'], G: [62, 'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'], H: [62, 'M6 0V100M56 0V100M6 48H56'],
+  I: [12, 'M6 0V100'], J: [56, 'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'], K: [60, 'M6 0V100M56 0L6 58M25 36L58 100'], L: [56, 'M6 0V100H54'],
+  M: [76, 'M5 100V0L38 62L71 0V100'], N: [62, 'M6 100V0L56 100V0'], O: [62, O], P: [59, P], Q: [64, O + 'M38 74L61 106'], R: [61, P + 'M32 54L58 100'],
+  S: [61, 'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'], T: [62, 'M2 0H60M31 0V100'], U: [62, 'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'],
+  V: [62, 'M3 0L31 100L59 0'], W: [82, 'M3 0L22 100L41 22L60 100L79 0'], X: [62, 'M5 0L57 100M57 0L5 100'], Y: [62, 'M3 0L31 48L59 0M31 48V100'], Z: [62, 'M5 0H57L4 100H58'],
+  0: [62, O], 1: [36, 'M8 18L30 0V100'], 2: [62, 'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'], 3: [61, 'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'],
+  4: [62, 'M46 100V0L3 70H60'], 5: [61, 'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'], 6: [62, 'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'],
+  7: [62, 'M2 0H60C42 30 25 62 21 100'], 8: [62, 'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'], 9: [62, 'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'],
+  '.': [12, 'M6 95V100'], ',': [14, 'M9 94C10 104 7 110 3 114'], '!': [12, 'M6 0V68M6 95V100'], '?': [56, 'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'], &quot;'&quot;: [12, 'M6 0V20'], '&quot;': [28, 'M6 0V20M22 0V20'],
+  '-': [44, 'M4 50H40'], '+': [54, 'M27 27V75M3 51H51'], '=': [54, 'M3 40H51M3 62H51'], '/': [46, 'M3 104L43 -4'], ':': [12, 'M6 34V39M6 90V95'], '#': [66, 'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'], '&amp;': [68, 'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'],
+  '(': [26, 'M22 -4C0 26 0 74 22 104'], ')': [26, 'M4 -4C26 26 26 74 4 104'], '♥': [84, 'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'],
+};
+TUBES['’'] = TUBES[&quot;'&quot;]; TUBES['❤'] = TUBES['♥'];
+// Accents, drawn over the middle of the letter below them.
+const MARKS = { '\u0301': 'M-6 -14L9 -28', '\u0300': 'M6 -14L-9 -28', '\u0302': 'M-13 -14L0 -28L13 -14', '\u0303': 'M-16 -16C-9 -30 9 -8 16 -22', '\u0308': 'M-10 -20V-17M10 -20V-17', '\u0327': 'M0 100C12 106 8 120 -7 117' };
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Ribbon"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Ribbon, by Tony Schaffert. https://tonyschaffert.com/effects/ribbon/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import ribbon from './ribbon.js'</i>
+<i class="c">//   const fx = ribbon(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { front: <i class="s">'#37dcf5'</i>, back: <i class="s">'#ffab2e'</i>, width: 0.31, angle: 38, twist: 1, shine: 1, every: 0 };
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> ribbon(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, h = 1, still = false, clock = 0, spare = 0, next = 0, tone = {};
+  <i class="k">const</i> CAP = 0.72, GAP = 13, STEP = 1 / 120, KEEP = 128, { show, chars, restore } = letters(el), before = el.style.webkitTextFillColor;
+  el.style.webkitTextFillColor = <i class="s">'transparent'</i>;
+
+  <i class="c">// Turns one line of a letter into points, keeping its sharp corners: [x, y, how far along].</i>
+  <i class="k">function</i> walk(d, shift = 0) {
+    <i class="k">const</i> out = []; <i class="k">let</i> x = 0, y = 0;
+    <i class="k">const</i> add = (nx, ny) =&gt; { <i class="k">const</i> last = out.at(-1), far = last ? last[2] + Math.hypot(nx / 100 - last[0], ny / 100 - last[1]) : 0; <i class="k">if</i> (!last || far &gt; last[2]) out.push([nx / 100, ny / 100, far]); x = nx; y = ny; };
+    <i class="k">for</i> (<i class="k">const</i> [, c, list] <i class="k">of</i> d.matchAll(/([MLHVC])([^MLHVC]*)/g)) {
+      <i class="k">const</i> n = list.match(/-?[\d.]+/g).map(Number), x0 = x, y0 = y;
+      <i class="k">if</i> (c === <i class="s">'M'</i>) { add(n[0] + shift, n[1]); continue; }
+      <i class="k">const</i> p = c === <i class="s">'C'</i> ? n.map((v, i) =&gt; i % 2 ? v : v + shift) : c === <i class="s">'H'</i> ? [n[0] + shift, y0] : c === <i class="s">'V'</i> ? [x0, n[0]] : [n[0] + shift, n[1]];
+      <i class="k">const</i> parts = c === <i class="s">'C'</i> ? 16 : Math.max(1, Math.round(Math.hypot(p[0] - x0, p[1] - y0) / 7));
+      <i class="k">for</i> (<i class="k">let</i> k = 1; k &lt;= parts; k++) { <i class="k">const</i> t = k / parts, u = 1 - t; c === <i class="s">'C'</i> ? add(u * u * u * x0 + 3 * u * u * t * p[0] + 3 * u * t * t * p[2] + t * t * t * p[4], u * u * u * y0 + 3 * u * u * t * p[1] + 3 * u * t * t * p[3] + t * t * t * p[5]) : add(x0 + (p[0] - x0) * t, y0 + (p[1] - y0) * t); }
+    }
+    <i class="k">return</i> out;
+  }
+  <i class="k">const</i> signs = chars.map((s, i) =&gt; {
+    <i class="k">const</i> [base, ...marks] = s.textContent.toUpperCase().normalize(<i class="s">'NFD'</i>), [w, path] = TUBES[base] || [40, <i class="s">''</i>];
+    <i class="k">const</i> lines = path.split(/(?=M)/).filter(Boolean).map(d =&gt; walk(d));
+    <i class="k">for</i> (<i class="k">const</i> m <i class="k">of</i> marks) <i class="k">if</i> (MARKS[m]) <i class="k">for</i> (<i class="k">const</i> d <i class="k">of</i> MARKS[m].split(/(?=M)/)) lines.push(walk(d, w / 2));
+    <i class="k">return</i> { w, lines, x: 0, y: 0, a: 0, v: 0, past: <i class="k">new</i> Float32Array(KEEP), head: 0, seed: i, at: 0.1 + i * Math.min(0.16, 1.3 / chars.length), open: 0, shine: 9 };
+  });
+
+  <i class="k">const</i> box = fill(el, (w, hh, dpr) =&gt; { W = w; H = hh; c.setTransform(dpr, 0, 0, dpr, 0, 0); measure(); run?.refresh(); }, { css: <i class="s">'left:-1em;top:-1em;width:calc(100% + 2em);height:calc(100% + 2em);z-index:0'</i> });
+  <i class="k">const</i> c = box.canvas.getContext(<i class="s">'2d'</i>);
+  <i class="k">const</i> across = () =&gt; [Math.cos(o.angle * Math.PI / 180) * o.width, Math.sin(o.angle * Math.PI / 180) * o.width];
+  <i class="k">function</i> space() {
+    <i class="k">const</i> [ax, ay] = across();
+    <i class="c">// The side you mostly see at rest is the front, so a twist really does show the back.</i>
+    <i class="k">for</i> (<i class="k">const</i> { lines } <i class="k">of</i> signs) <i class="k">for</i> (<i class="k">const</i> l <i class="k">of</i> lines) l.flip = l.reduce((sum, b, k) =&gt; { <i class="k">const</i> a = l[k - 1]; <i class="k">return</i> k ? sum - (b[0] - a[0]) * ay - (b[1] - a[1]) * ax : 0; }, 0) &gt; 0;
+    signs.forEach((s, i) =&gt; { chars[i].style.width = <i class="s">`${((s.w + GAP) / 100 * CAP + ax * CAP).toFixed(3)}em`</i>; });
+  }
+  <i class="k">function</i> measure() {
+    show.style.fontSize = <i class="s">''</i>;                                                <i class="c">// a word too long for its space shrinks until it fits</i>
+    <i class="k">const</i> room = Math.min(el.clientWidth, (el.parentElement?.clientWidth ?? 1e9) * 0.94);
+    <i class="k">if</i> (show.offsetWidth &gt; room + 1) show.style.fontSize = <i class="s">`${(room / show.offsetWidth).toFixed(3)}em`</i>;
+    <i class="k">const</i> a = box.canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), k = a.width / W || 1;
+    h = parseFloat(getComputedStyle(show).fontSize) * CAP;
+    chars.forEach((s, i) =&gt; { signs[i].x = (b.left - a.left) / k + s.offsetLeft + (GAP / 200) * h + across()[0] * h / 2; signs[i].y = (b.top - a.top) / k + s.offsetTop + (s.offsetHeight - h) / 2; });
+  }
+
+  <i class="c">// From one color: a lighter one, and a deeper one that leans to blue or red the way a shadow does.</i>
+  <i class="k">function</i> shades(hex) {
+    <i class="k">const</i> [r, g, b] = [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b), l = hi - d / 2;
+    <i class="k">const</i> a = d ? (hi === r ? (g - b) / d + 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360 : 220, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, warm = a &lt; 75 || a &gt; 320, say = (t, k) =&gt; <i class="s">`hsl(${((a + t + 360) % 360).toFixed(1)} ${(s * 100).toFixed(1)}% ${(k * 100).toFixed(1)}%)`</i>;
+    <i class="k">return</i> { light: say(warm ? 7 : -6, l + (1 - l) * 0.5), plain: hex, deep: say(warm ? -10 : 18, l * 0.78), dark: say(warm ? -18 : 26, l * 0.42) };
+  }
+  <i class="k">const</i> dye = () =&gt; { tone = { front: shades(o.front), back: shades(o.back) }; };
+
+  <i class="c">// A ribbon is a line and a width that leans. Where the line runs along the lean, the ribbon is edge on, and there it turns over.</i>
+  <i class="k">function</i> lay(sign, line, open) {
+    <i class="k">const</i> long = line.at(-1)[2], tip = long * open, turn = o.angle * Math.PI / 180, points = [];
+    <i class="k">const</i> place = (x, y, s) =&gt; {
+      <i class="k">const</i> late = Math.min(KEEP - 1, s * 15 | 0), curl = open &lt; 1 ? 2.6 * Math.exp(-(tip - s) * 7) * Math.min(1, (1 - open) * 4) : 0;
+      <i class="k">const</i> a = turn + (still ? 0 : sign.past[(sign.head - late + KEEP) % KEEP] + Math.sin(clock * 1.5 - s * 2.4 - sign.seed * 0.8) * 0.09 * o.twist) + curl;
+      <i class="k">return</i> [sign.x + x * h, sign.y + y * h, Math.cos(a) * o.width * h / 2, -Math.sin(a) * o.width * h / 2, s];
+    };
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; line.length; k++) {
+      <i class="k">const</i> [x, y, s] = line[k];
+      <i class="k">if</i> (s &lt;= tip) { points.push(place(x, y, s)); continue; }
+      <i class="k">const</i> p = line[k - 1], u = (tip - p[2]) / (s - p[2]); points.push(place(p[0] + (x - p[0]) * u, p[1] + (y - p[1]) * u, tip)); break;
+    }
+    <i class="k">const</i> pieces = []; <i class="k">let</i> run = null;
+    <i class="k">for</i> (<i class="k">let</i> k = 1; k &lt; points.length; k++) {
+      <i class="k">const</i> a = points[k - 1], b = points[k], side = (b[0] - a[0]) * (a[3] + b[3]) - (b[1] - a[1]) * (a[2] + b[2]), up = side &lt; 0;
+      <i class="k">if</i> (!run || run.up !== up) pieces.push(run = { up, <i class="k">from</i>: k - 1, to: k }); <i class="k">else</i> run.to = k;
+    }
+    <i class="k">return</i> { points, pieces, flip: line.flip };
+  }
+  <i class="k">const</i> strip = (points, <i class="k">from</i>, to, low, high) =&gt; {
+    <i class="k">const</i> p = <i class="k">new</i> Path2D();
+    <i class="k">for</i> (<i class="k">let</i> k = <i class="k">from</i>; k &lt;= to; k++) { <i class="k">const</i> q = points[k]; k === <i class="k">from</i> ? p.moveTo(q[0] + q[2] * low, q[1] + q[3] * low) : p.lineTo(q[0] + q[2] * low, q[1] + q[3] * low); }
+    <i class="k">for</i> (<i class="k">let</i> k = to; k &gt;= <i class="k">from</i>; k--) { <i class="k">const</i> q = points[k]; p.lineTo(q[0] + q[2] * high, q[1] + q[3] * high); }
+    p.closePath(); <i class="k">return</i> p;
+  };
+  <i class="k">function</i> paint({ points, pieces, flip }, under, light) {
+    <i class="k">const</i> sorted = pieces.map((p, i) =&gt; ({ ...p, i, front: p.up !== flip })).sort((a, b) =&gt; a.front - b.front);
+    <i class="k">for</i> (<i class="k">const</i> { <i class="k">from</i>, to, front, i } <i class="k">of</i> sorted) {
+      <i class="k">const</i> a = points[<i class="k">from</i>], b = points[to], mid = points[(<i class="k">from</i> + to) &gt;&gt; 1], t = front ? tone.front : tone.back;
+      <i class="k">const</i> far = Math.hypot(b[0] - a[0], b[1] - a[1]) &gt; h * 0.2, end = far ? b : mid, g = c.createLinearGradient(a[0], a[1], end[0] + 0.01, end[1]);
+      <i class="c">// Right after a fold the ribbon is in its own shadow.</i>
+      <i class="k">const</i> stops = under ? [t.dark, t.deep, t.plain, t.light] : front ? (i ? [t.plain, t.plain, t.deep] : [t.light, t.plain, t.deep]) : i ? (i === pieces.length - 1 ? [t.plain, t.plain, t.light] : [t.dark, t.deep, t.plain]) : [t.light, t.plain, t.deep];
+      stops.forEach((s, k) =&gt; g.addColorStop(k / (stops.length - 1), s));
+      c.fillStyle = g; c.fill(strip(points, <i class="k">from</i>, to, -1, 1));
+      c.fillStyle = t.dark; c.globalAlpha = 0.2; c.fill(strip(points, <i class="k">from</i>, to, -1, -0.32));
+      c.fillStyle = <i class="s">'#fff'</i>; c.globalAlpha = 0.2; c.fill(strip(points, <i class="k">from</i>, to, 0.4, 1));
+      c.globalAlpha = 0.55; c.fill(strip(points, <i class="k">from</i>, to, 0.94, 1)); c.globalAlpha = 1;
+    }
+    <i class="k">if</i> (light === null) <i class="k">return</i>;
+    c.fillStyle = <i class="s">'#fff'</i>;                                                    <i class="c">// a glint, lying the way the ribbon leans</i>
+    <i class="k">for</i> (<i class="k">const</i> wide <i class="k">of</i> [0.26, 0.19, 0.12, 0.06]) {
+      <i class="k">const</i> inside = points.map((p, k) =&gt; [p, k]).filter(([p]) =&gt; Math.abs(p[4] - light) &lt; wide);
+      <i class="k">if</i> (inside.length &lt; 2) continue;
+      <i class="k">const</i> lo = inside[0][1], hi = inside.at(-1)[1], cut = (k, n, s) =&gt; { <i class="k">const</i> a = points[k], b = points[n]; <i class="k">if</i> (!b || a[4] === b[4]) <i class="k">return</i> a; <i class="k">const</i> u = Math.max(0, Math.min(1, (s - a[4]) / (b[4] - a[4]))); <i class="k">return</i> a.map((v, j) =&gt; v + (b[j] - v) * u); };
+      <i class="k">const</i> band = [cut(lo, lo - 1, light - wide), ...points.slice(lo, hi + 1), cut(hi, hi + 1, light + wide)];
+      c.globalAlpha = 0.17 * o.shine; c.fill(strip(band, 0, band.length - 1, -1, 1));
+    }
+    c.globalAlpha = 1;
+  }
+
+  <i class="k">function</i> draw() {
+    c.clearRect(0, 0, W, H);
+    <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> signs) {
+      <i class="k">if</i> (s.open &lt;= 0 || !s.lines.length) continue;
+      <i class="k">const</i> total = s.lines.reduce((n, l) =&gt; n + l.at(-1)[2], 0); <i class="k">let</i> done = 0;
+      <i class="k">const</i> laid = s.lines.map(line =&gt; { <i class="k">const</i> long = line.at(-1)[2], open = Math.min(1, (s.open * total - done) / long), <i class="k">from</i> = done; done += long; <i class="k">return</i> open &gt; 0.01 ? [lay(s, line, open), <i class="k">from</i>] : null; });
+      <i class="k">for</i> (<i class="k">let</i> k = laid.length - 1; k &gt;= 0; k--) <i class="k">if</i> (laid[k]) paint(laid[k][0], k &gt; 0, !still &amp;&amp; s.shine &lt; 1.4 ? s.shine / 1.1 * (total + 0.6) - 0.3 - laid[k][1] : null);
+    }
+  }
+
+  <i class="k">const</i> wave = () =&gt; { signs.forEach((s, i) =&gt; { s.shine = -0.09 * i; s.v += 5 * o.twist; }); };
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    <i class="k">if</i> (still) { signs.forEach(s =&gt; { s.open = 1; s.a = s.v = 0; s.past.fill(0); }); <i class="k">return</i> draw(); }
+    <i class="k">if</i> (!next) next = 2.6 + (o.every ? 0 : 0.6);
+    <i class="k">if</i> (t &gt; next) { wave(); next = t + (o.every || 6); }
+    spare += dt;
+    <i class="k">for</i> (; spare &gt; STEP; spare -= STEP) <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> signs) {
+      s.v += (-44 * s.a - 3.4 * s.v) * STEP; s.a += s.v * STEP; s.head = (s.head + 1) % KEEP; s.past[s.head] = s.a;
+    }
+    <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> signs) { <i class="k">const</i> u = Math.max(0, Math.min(1, (t - s.at) / 0.95)); s.open = u * u * (3 - 2 * u); s.shine += dt; }
+    draw();
+  });
+
+  <i class="c">// Swipe across the ribbon and it twists. The twist starts at one end and travels to the other.</i>
+  <i class="k">let</i> last = null;
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">const</i> now = performance.now(), b = box.canvas.getBoundingClientRect(), k = b.width / W || 1, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k;
+    <i class="k">if</i> (last &amp;&amp; now - last.t &lt; 120 &amp;&amp; !still) <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> signs) {
+      <i class="k">const</i> wide = s.w / 100 * h, d = Math.hypot(Math.max(0, Math.abs(x - s.x - wide / 2) - wide / 2), Math.max(0, Math.abs(y - s.y - h / 2) - h / 2));
+      <i class="k">if</i> (d &lt; h * 0.2) s.v = Math.max(-17, Math.min(17, s.v + Math.max(-60, Math.min(60, (x - last.x) - (y - last.y) * 0.5)) * 0.11 * o.twist));
+    }
+    last = { x, y, t: now };
+  };
+  addEventListener(<i class="s">'pointermove'</i>, move, { passive: true });
+  dye(); space(); box.size();
+  document.fonts?.ready.then(() =&gt; { measure(); run.refresh(); });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; dye(); <i class="k">if</i> (<i class="s">'width'</i> in more || <i class="s">'angle'</i> in more) { space(); measure(); } run.refresh(); },
+    replay() { next = 0; signs.forEach(s =&gt; { s.open = s.a = s.v = 0; s.past.fill(0); s.shine = 9; }); run.restart(); },
+    destroy() { run.stop(); removeEventListener(<i class="s">'pointermove'</i>, move); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.</i>
+<i class="k">function</i> letters(el, text = el.textContent.trim()) {
+  <i class="k">const</i> kept = [...el.childNodes];
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  show.style.cssText = <i class="s">'position:relative;display:inline-block'</i>;
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    <i class="k">if</i> (i) show.append(<i class="s">' '</i>);
+    <i class="k">const</i> w = document.createElement(<i class="s">'span'</i>);
+    w.style.cssText = <i class="s">'display:inline-block;white-space:nowrap'</i>;
+    <i class="k">for</i> (<i class="k">const</i> ch <i class="k">of</i> word) {
+      <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>);
+      s.style.display = <i class="s">'inline-block'</i>; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  <i class="k">return</i> { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+<i class="c">// A small alphabet of single lines, on a grid where a capital is 100 tall: [width, path].</i>
+<i class="k">const</i> O = <i class="s">'M31 0C52 0 59 22 59 50C59 78 52 100 31 100C10 100 3 78 3 50C3 22 10 0 31 0'</i>, C = <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C41 100 50 95 58 80'</i>, P = <i class="s">'M6 100V0H32C64 0 64 54 32 54H6'</i>;
+<i class="k">const</i> TUBES = {
+  A: [62, <i class="s">'M3 100L31 0L59 100M13 66H49'</i>], B: [63, <i class="s">'M6 47H32C60 47 60 0 32 0H6V100H34C70 100 70 47 34 47'</i>], C: [61, C], D: [62, <i class="s">'M6 0V100H26C50 100 59 78 59 50C59 22 50 0 26 0H6'</i>],
+  E: [58, <i class="s">'M56 0H6V100H57M6 48H48'</i>], F: [57, <i class="s">'M56 0H6V100M6 48H46'</i>], G: [62, <i class="s">'M58 20C50 5 41 0 31 0C10 0 3 22 3 50C3 78 10 100 31 100C50 100 59 86 59 56H36'</i>], H: [62, <i class="s">'M6 0V100M56 0V100M6 48H56'</i>],
+  I: [12, <i class="s">'M6 0V100'</i>], J: [56, <i class="s">'M50 0V70C50 90 42 100 26 100C12 100 4 90 3 74'</i>], K: [60, <i class="s">'M6 0V100M56 0L6 58M25 36L58 100'</i>], L: [56, <i class="s">'M6 0V100H54'</i>],
+  M: [76, <i class="s">'M5 100V0L38 62L71 0V100'</i>], N: [62, <i class="s">'M6 100V0L56 100V0'</i>], O: [62, O], P: [59, P], Q: [64, O + <i class="s">'M38 74L61 106'</i>], R: [61, P + <i class="s">'M32 54L58 100'</i>],
+  S: [61, <i class="s">'M56 18C50 5 42 0 31 0C14 0 5 10 5 24C5 40 16 45 31 49C46 53 58 59 58 75C58 90 47 100 31 100C17 100 8 94 3 80'</i>], T: [62, <i class="s">'M2 0H60M31 0V100'</i>], U: [62, <i class="s">'M6 0V66C6 90 15 100 31 100C47 100 56 90 56 66V0'</i>],
+  V: [62, <i class="s">'M3 0L31 100L59 0'</i>], W: [82, <i class="s">'M3 0L22 100L41 22L60 100L79 0'</i>], X: [62, <i class="s">'M5 0L57 100M57 0L5 100'</i>], Y: [62, <i class="s">'M3 0L31 48L59 0M31 48V100'</i>], Z: [62, <i class="s">'M5 0H57L4 100H58'</i>],
+  0: [62, O], 1: [36, <i class="s">'M8 18L30 0V100'</i>], 2: [62, <i class="s">'M3 27C4 10 15 0 31 0C47 0 58 11 58 28C58 52 20 70 3 100H60'</i>], 3: [61, <i class="s">'M6 14C13 3 22 0 30 0C46 0 54 10 54 24C54 40 42 47 24 47C46 47 58 56 58 74C58 90 46 100 30 100C16 100 8 94 3 82'</i>],
+  4: [62, <i class="s">'M46 100V0L3 70H60'</i>], 5: [61, <i class="s">'M54 0H12L8 44C16 38 22 36 31 36C48 36 58 48 58 67C58 88 46 100 29 100C16 100 8 94 3 83'</i>], 6: [62, <i class="s">'M50 0C26 10 3 36 3 69C3 88 14 100 31 100C48 100 59 88 59 69C59 50 48 40 31 40C17 40 7 48 4 61'</i>],
+  7: [62, <i class="s">'M2 0H60C42 30 25 62 21 100'</i>], 8: [62, <i class="s">'M31 47C14 47 7 36 7 24C7 9 16 0 31 0C46 0 55 9 55 24C55 36 48 47 31 47C12 47 3 58 3 73C3 90 14 100 31 100C48 100 59 90 59 73C59 58 50 47 31 47'</i>], 9: [62, <i class="s">'M12 100C36 90 59 64 59 31C59 12 48 0 31 0C14 0 3 12 3 31C3 50 14 60 31 60C45 60 55 52 58 39'</i>],
+  <i class="s">'.'</i>: [12, <i class="s">'M6 95V100'</i>], <i class="s">','</i>: [14, <i class="s">'M9 94C10 104 7 110 3 114'</i>], <i class="s">'!'</i>: [12, <i class="s">'M6 0V68M6 95V100'</i>], <i class="s">'?'</i>: [56, <i class="s">'M4 20C8 6 17 0 28 0C44 0 53 10 53 24C53 44 28 46 28 70M28 95V100'</i>], &quot;<i class="s">'&quot;: [12, '</i>M6 0V20<i class="s">'], '</i>&quot;<i class="s">': [28, '</i>M6 0V20M22 0V20'],
+  <i class="s">'-'</i>: [44, <i class="s">'M4 50H40'</i>], <i class="s">'+'</i>: [54, <i class="s">'M27 27V75M3 51H51'</i>], <i class="s">'='</i>: [54, <i class="s">'M3 40H51M3 62H51'</i>], <i class="s">'/'</i>: [46, <i class="s">'M3 104L43 -4'</i>], <i class="s">':'</i>: [12, <i class="s">'M6 34V39M6 90V95'</i>], <i class="s">'#'</i>: [66, <i class="s">'M22 4L14 96M50 4L42 96M4 34H62M2 66H60'</i>], <i class="s">'&amp;'</i>: [68, <i class="s">'M64 100L16 30C6 14 14 0 28 0C44 0 50 18 36 32C22 45 3 52 3 74C3 90 14 100 28 100C48 100 58 80 60 56'</i>],
+  <i class="s">'('</i>: [26, <i class="s">'M22 -4C0 26 0 74 22 104'</i>], <i class="s">')'</i>: [26, <i class="s">'M4 -4C26 26 26 74 4 104'</i>], <i class="s">'♥'</i>: [84, <i class="s">'M42 98C16 74 3 54 3 30C3 12 13 2 24 2C33 2 39 8 42 20C45 8 51 2 60 2C71 2 81 12 81 30C81 54 68 74 42 98'</i>],
+};
+TUBES[<i class="s">'’'</i>] = TUBES[&quot;<i class="s">'&quot;]; TUBES['</i>❤<i class="s">'] = TUBES['</i>♥'];
+<i class="c">// Accents, drawn over the middle of the letter below them.</i>
+<i class="k">const</i> MARKS = { <i class="s">'\u0301'</i>: <i class="s">'M-6 -14L9 -28'</i>, <i class="s">'\u0300'</i>: <i class="s">'M6 -14L-9 -28'</i>, <i class="s">'\u0302'</i>: <i class="s">'M-13 -14L0 -28L13 -14'</i>, <i class="s">'\u0303'</i>: <i class="s">'M-16 -16C-9 -30 9 -8 16 -22'</i>, <i class="s">'\u0308'</i>: <i class="s">'M-10 -20V-17M10 -20V-17'</i>, <i class="s">'\u0327'</i>: <i class="s">'M0 100C12 106 8 120 -7 117'</i> };
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Pool float: Inflated balloon text effect | Tony Schaffert</title>
+  <meta name="description" content="Letters you blow up and push around the pool. Inflated balloon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/pool-float/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pool float: Inflated balloon text effect">
+  <meta property="og:description" content="Letters you blow up and push around the pool. Inflated balloon text effect: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/pool-float/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/pool-float/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Pool float","description":"Works with any font. Every letter is filled with air for real, so thick parts puff up more than thin ones. They drift, bump into each other and float back into place. The real text is still there for search engines and screen readers.","url":"https://tonyschaffert.com/effects/pool-float/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="pool-float" data-fn="poolFloat" data-kind="text" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#18bfd4;--ink:#ffffff;--k:1.35;view-transition-name:fx-pool-float;view-transition-class:fx-stage"><div class="fx-text" id="fx" data-fx="pool-float">Swim</div></div>
+      <div class="fx-panel">
+        <h1>Pool float</h1>
+        <p class="fx-line">Letters you blow up and push around the pool.</p>
+        <form class="fx-controls" aria-label="Adjust Pool float" autocomplete="off">
+          <label class="ctl ctl-text" for="c-words"><span>Your text</span><input type="text" id="c-words" value="Swim" maxlength="140" spellcheck="false"></label>
+          <label class="ctl ctl-range" for="c-puff"><span>Air</span><output for="c-puff">1</output><input type="range" id="c-puff" name="puff" min="0.2" max="1.6" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-shine"><span>Shine</span><output for="c-shine">1</output><input type="range" id="c-shine" name="shine" min="0" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-drift"><span>Waves</span><output for="c-drift">1</output><input type="range" id="c-drift" name="drift" min="0" max="3" step="0.1" value="1"></label>
+          <label class="ctl ctl-color" for="c-color"><span>Color</span><input type="color" id="c-color" name="color" value="#ff3f86"></label>
+          <label class="ctl ctl-color" for="c-stripe"><span>Stripe</span><input type="color" id="c-stripe" name="stripe" value="#ffffff"></label>
+          <label class="ctl ctl-color" for="c-water"><span>Water</span><input type="color" id="c-water" name="water" value="#0a7f9c"></label>
+          <label class="ctl ctl-switch" for="c-stripes"><span>Stripes</span><input type="checkbox" id="c-stripes" name="stripes" checked></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#text">All effects</a><span class="fx-step"><a href="/effects/ribbon/" rel="prev" aria-label="Previous: Ribbon"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Ribbon</span></a><a href="/effects/fridge-magnets/" rel="next" aria-label="Next: Fridge magnets"><span>Fridge magnets</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Works with any font. Every letter is filled with air for real, so thick parts puff up more than thin ones. They drift, bump into each other and float back into place. The real text is still there for search engines and screen readers.</p><p class="fx-tip">Push a letter, or pick one up and let it go.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 18.7 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/pool-float/pool-float.js" download>Download pool-float.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Pool float, by Tony Schaffert. https://tonyschaffert.com/effects/pool-float/
+// A text effect in one file. Nothing to install.
+//
+//   import poolFloat from './pool-float.js'
+//   const fx = poolFloat(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { color: '#ff3f86', stripe: '#ffffff', water: '#0a7f9c', puff: 1, shine: 1, drift: 1, stripes: true, hands: true, every: 0 };
+
+const PLACE = 'attribute vec2 p;uniform vec2 size,at,half_;uniform float turn,grow;varying vec2 uv;void main(){uv=p*.5+.5;vec2 q=p*half_*grow;float c=cos(turn),s=sin(turn);q=at+vec2(q.x*c-q.y*s,q.x*s+q.y*c);gl_Position=vec4(q.x/size.x*2.-1.,1.-q.y/size.y*2.,0.,1.);}';
+const VINYL = `precision highp float;
+uniform sampler2D map,skin;uniform vec3 color,stripe,water;uniform vec2 half_;uniform float turn,puff,shine,time,shade,em,seed,bands;varying vec2 uv;
+vec3 warm(vec3 c){return c*c*(3.-2.*c);}
+void main(){
+  vec4 m=texture2D(map,uv);
+  if(shade&gt;.5){                                                              // the shadow on the bottom of the pool, bent by the water
+    vec2 w=uv+vec2(sin(uv.y*9.+time*1.7+seed),cos(uv.x*8.+time*1.3+seed))*.014;
+    float s=smoothstep(.03,.5,texture2D(map,w).b);gl_FragColor=vec4(water*.45,1.)*s*.42;return;
+  }
+  vec4 k=texture2D(skin,uv);if(k.a&lt;.004)discard;
+  vec2 n=m.xy*2.-1.,p=(uv*2.-1.)*half_/em;n=n/sqrt(max(.03,1.-dot(n,n)));
+  // Not enough air yet: it creases.
+  float slack=clamp(1.-puff,0.,1.);n=n*puff+slack*vec2(sin(p.y*31.+sin(p.x*17.+seed)*2.),sin(p.x*27.+sin(p.y*23.)*2.))*.34;
+  float c=cos(turn),s=sin(turn);n=vec2(n.x*c-n.y*s,n.x*s+n.y*c);
+  vec3 N=normalize(vec3(n,1.)),R=vec3(2.*N.z*N.xy,2.*N.z*N.z-1.);
+  float edge=1.-N.z,line=fract((p.x*.86+p.y*.5)*2.3+m.b*.12);
+  float band=bands*smoothstep(.0,.03,line)*(1.-smoothstep(.46,.49,line));
+  vec3 base=mix(color,stripe,band);
+  float light=dot(N,normalize(vec3(-.42,-.72,.62)));
+  vec3 q=base*(.5+.62*clamp(light*.6+.4,0.,1.))+base*base*edge*.5;           // vinyl lets some light through at its edges
+  q=mix(q,q*mix(vec3(1.),color,.45),band*edge);
+  float up=clamp(-R.y,0.,1.),low=clamp(R.y,0.,1.);
+  float net=pow(abs(sin(p.x*7.+R.x*3.+sin(time*1.1+p.y*5.)*1.2)*sin(p.y*6.-time*.8+R.y*4.)),3.);
+  q+=water*low*(.34+.9*net)*(.25+edge);                                      // light off the water, from below
+  q=mix(q,vec3(.88,.97,1.),pow(edge,2.2)*up*.55*shine);
+  float window=smoothstep(.13,.1,abs(R.x+.44))*smoothstep(.17,.13,abs(R.y+.6));
+  float strip=smoothstep(.1,.02,abs(R.y+.36+R.x*.1))*smoothstep(.62,.2,abs(R.x-.18));
+  q+=(window*.95+strip*.34+pow(max(0.,dot(R,normalize(vec3(-.42,-.62,.66)))),60.)*.3)*shine*(1.-slack*.7);
+  q=mix(base*.62+water*.08,q,smoothstep(.1,.9,k.r));                         // the flat welded seam around the outside
+  gl_FragColor=vec4(clamp(q,0.,1.),1.)*k.a;
+}`;
+
+export default function poolFloat(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, em = 16, still = false, clock = 0, next = 0, held = null;
+  const { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor, at = {};
+  const toys = chars.map((s, i) =&gt; ({ s, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, air: 0, va2: 0, dent: 0, vd: 0, seed: i * 1.7, starts: 0.15 + i * Math.min(0.14, 1.2 / chars.length) }));
+  const box = fill(el, (w, h) =&gt; { W = w; H = h; bake(); run?.refresh(); }, { css: 'left:-1em;top:-1em;width:calc(100% + 2em);height:calc(100% + 2em);z-index:0' });
+  const gl = box.canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  if (gl) {
+    const program = gl.createProgram();
+    for (const [type, code] of [[gl.VERTEX_SHADER, PLACE], [gl.FRAGMENT_SHADER, VINYL]]) { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); gl.attachShader(program, s); }
+    gl.linkProgram(program); gl.useProgram(program);
+    for (const name of ['size', 'at', 'half_', 'turn', 'grow', 'map', 'skin', 'color', 'stripe', 'water', 'puff', 'shine', 'time', 'shade', 'em', 'seed', 'bands']) at[name] = gl.getUniformLocation(program, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(at.map, 0); gl.uniform1i(at.skin, 1);
+    el.style.webkitTextFillColor = 'transparent';                            // hides the real text, but it stays on the page
+  }
+  function picture(old, image, w, h) {
+    const t = old || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const [k, v] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+    if (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, image); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    return t;
+  }
+
+  // Blows up one letter: the skin is held down along the outline and pushed up everywhere else, like a real one.
+  function inflate(mask, w, h) {
+    const inside = new Float32Array(w * h), u = new Float32Array(w * h), out = new Uint8Array(w * h * 4);
+    for (let q = 0; q &lt; w * h; q++) inside[q] = mask[q * 4 + 3] / 255;
+    for (let turn = 0; turn &lt; 150; turn++) for (let color = 0; color &lt; 2; color++) for (let j = 1; j &lt; h - 1; j++) for (let i = 1 + ((j + color) &amp; 1); i &lt; w - 1; i += 2) {
+      const q = j * w + i, a = inside[q]; if (a &lt; 0.02) continue;
+      u[q] += 1.72 * ((u[q - 1] + u[q + 1] + u[q - w] + u[q + w] + a) / (4 + (1 - a) * 30) - u[q]);
+    }
+    const z = u.map(v =&gt; Math.sqrt(Math.max(0, v) * 2)), tall = w &amp;&amp; h * 0.16;
+    for (let j = 1; j &lt; h - 1; j++) for (let i = 1; i &lt; w - 1; i++) {
+      const q = j * w + i, dx = (z[q + 1] - z[q - 1]) / 2, dy = (z[q + w] - z[q - w]) / 2, k = 1 / Math.hypot(dx, dy, 1);
+      out[q * 4] = 127.5 - dx * k * 127.5; out[q * 4 + 1] = 127.5 - dy * k * 127.5; out[q * 4 + 2] = Math.min(255, z[q] / tall * 255); out[q * 4 + 3] = 255;
+    }
+    for (let q = 0; q &lt; w * h; q++) if (!out[q * 4 + 3]) { out[q * 4] = out[q * 4 + 1] = 127; out[q * 4 + 3] = 255; }
+    return out;
+  }
+  let baked = '';
+  function bake() {
+    if (!gl) return;
+    const { canvas } = box, k = canvas.width / W, a = canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), zoom = a.width / W || 1, ox = (b.left - a.left) / zoom, oy = (b.top - a.top) / zoom;
+    em = parseFloat(style.fontSize); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(at.size, W, H);
+    const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, key = font + k, again = key !== baked; baked = key;
+    for (const t of toys) {
+      const { s } = t, pad = em * 0.14, w = s.offsetWidth + pad * 2, h = s.offsetHeight + pad * 2;
+      t.hx = ox + s.offsetLeft + s.offsetWidth / 2; t.hy = oy + s.offsetTop + s.offsetHeight / 2; t.w = w; t.h = h; t.r = s.offsetWidth / 2;
+      if (!again) continue;
+      const draw = (fine, fat, page = document.createElement('canvas')) =&gt; {
+        page.width = Math.max(8, Math.round(w * fine)); page.height = Math.max(8, Math.round(h * fine));
+        const c = page.getContext('2d', { willReadFrequently: true }); c.scale(page.width / w, page.height / h); c.font = font; c.lineJoin = c.lineCap = 'round';
+        const m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, y = pad + (s.offsetHeight - up - m.fontBoundingBoxDescent) / 2 + up;
+        for (const [extra, ink] of fat) { c.strokeStyle = c.fillStyle = ink; c.lineWidth = em * extra; c.strokeText(s.textContent, pad, y); c.fillText(s.textContent, pad, y); }
+        return [page, c];
+      };
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); t.skin = picture(t.skin, draw(Math.min(k, 900 / Math.max(w, h)), [[0.1, '#000'], [0.065, '#f00']])[0]);
+      const [page, c] = draw(Math.min(k, 86 / em), [[0.065, '#fff']]), data = c.getImageData(0, 0, page.width, page.height).data;
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); t.map = picture(t.map, inflate(data, page.width, page.height), page.width, page.height);
+    }
+  }
+
+  function step(dt) {
+    for (const t of toys) {
+      const mine = held?.t === t, sway = o.drift * em * 0.5;
+      // The water: always moving a little, and slow to give anything back.
+      t.vx += (-5 * t.x - 1.5 * t.vx + Math.sin(clock * 0.8 + t.seed * 0.6) * sway) * dt; t.vy += (-7 * t.y - 1.5 * t.vy + Math.sin(clock * 1.25 + t.seed) * sway * 1.5) * dt;
+      t.va += (-7 * t.a - 1.3 * t.va + Math.cos(clock * 0.9 + t.seed * 1.3) * 0.5 * o.drift) * dt;
+      if (mine) { t.vx += ((held.x - t.x) * 90 - t.vx * 14) * dt; t.vy += ((held.y - t.y) * 90 - t.vy * 14) * dt; t.va += (-t.vx * held.grip[1] + t.vy * held.grip[0]) / (em * em) * 3 * dt; }
+      t.vd += (-260 * (t.dent - (mine ? 0.16 : 0)) - 9 * t.vd) * dt; t.dent += t.vd * dt;
+      // Air goes in one breath at a time.
+      const breath = Math.max(0, (clock - t.starts) / 0.34), full = breath &lt;= 0 ? 0 : breath &gt;= 3 ? 1 : (Math.floor(breath) + Math.min(1, (breath % 1) * 2.4)) / 3;
+      t.va2 += (230 * (full - t.air) - 15 * t.va2) * dt; t.air += t.va2 * dt;
+    }
+    for (let i = 0; i &lt; toys.length; i++) for (let j = i + 1; j &lt; toys.length; j++) {        // they bump
+      const a = toys[i], b = toys[j], dx = b.hx + b.x - a.hx - a.x, dy = b.hy + b.y - a.hy - a.y, far = Math.hypot(dx, dy) || 1, flat = Math.abs(dx) / far;
+      const room = Math.min(((a.r + b.r) * flat + em * 0.8 * (1 - flat)) * 0.96, Math.hypot(b.hx - a.hx, b.hy - a.hy) * 0.97), over = room - far;
+      if (over &lt;= 0) continue;
+      const f = over * 120 * dt, nx = dx / far, ny = dy / far; a.vx -= nx * f; a.vy -= ny * f; b.vx += nx * f; b.vy += ny * f;
+      a.va -= ny * f / em * 0.6; b.va -= ny * f / em * 0.6; if (over &gt; em * 0.03) { a.vd += over / em * 4 * dt * 60 * 0.2; b.vd += over / em * 4 * dt * 60 * 0.2; }
+    }
+    for (const t of toys) { t.x += t.vx * dt; t.y += t.vy * dt; t.a += Math.max(-4, Math.min(4, t.va)) * dt; }
+  }
+  const rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  function draw() {
+    if (!gl || !toys[0]?.map) return;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform3f(at.color, ...rgb(o.color)); gl.uniform3f(at.stripe, ...rgb(o.stripe)); gl.uniform3f(at.water, ...rgb(o.water)); gl.uniform1f(at.shine, o.shine); gl.uniform1f(at.time, clock); gl.uniform1f(at.em, em); gl.uniform1f(at.bands, o.stripes ? 1 : 0);
+    const order = [...toys].sort((a, b) =&gt; (held?.t === a) - (held?.t === b));
+    for (const shade of [1, 0]) for (const t of order) {
+      const air = Math.max(0, t.air), lift = shade * em * (0.05 + 0.13 * air);
+      if (t.air &lt; 0.01) continue;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.map); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.skin);
+      gl.uniform1f(at.shade, shade); gl.uniform2f(at.at, t.hx + t.x + lift * 0.7, t.hy + t.y + lift * 1.3); gl.uniform2f(at.half_, t.w / 2 * (1 + t.dent * 0.3), t.h / 2 * (1 - t.dent * 0.5));
+      gl.uniform1f(at.turn, t.a); gl.uniform1f(at.grow, 0.62 + 0.38 * air); gl.uniform1f(at.puff, Math.max(0.02, air * (1 - t.dent)) * o.puff); gl.uniform1f(at.seed, t.seed);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+  }
+
+  // Someone jumps in: a wave runs through the letters.
+  const splash = (from = Math.random() * toys.length | 0) =&gt; toys.forEach((t, i) =&gt; { const d = i - from, k = Math.exp(-Math.abs(d) * 0.35); t.vx += (Math.sign(d) || Math.random() - 0.5) * em * 1.3 * k; t.vy += (d ? -0.8 : 2.2) * em * k; t.va += (Math.random() - 0.5) * 3 * k; t.vd += 2.2 * k; });
+  const run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    if (still) { toys.forEach((q, i) =&gt; { q.x = 0; q.y = Math.sin(i * 1.9) * em * 0.03; q.a = Math.sin(i * 2.3) * 0.05; q.air = 1; q.dent = 0; }); return draw(); }
+    if (!next) next = o.every ? 2.2 + o.every * 0.3 : Infinity;
+    if (t &gt; next) { splash(); next = t + o.every; }
+    const count = Math.max(1, Math.round(dt * 240));
+    for (let k = 0; k &lt; count; k++) step(dt / count);
+    draw();
+  }, 6);
+
+  const local = (x, y) =&gt; { const b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; return [(x - b.left) / k, (y - b.top) / k]; };
+  const under = (x, y) =&gt; toys.find(t =&gt; Math.abs(x - t.hx - t.x) &lt; t.r + em * 0.04 &amp;&amp; Math.abs(y - t.hy - t.y) &lt; em * 0.48);
+  const hands = grab(el, {
+    find(x, y, now) {
+      if (still || !gl || !o.hands) return null;
+      const p = local(x, y), t = under(...p);
+      if (t &amp;&amp; now) { held = { t, from: p, x: t.x, y: t.y, start: [t.x, t.y], grip: [p[0] - t.hx - t.x, p[1] - t.hy - t.y] }; t.vd += 2; }
+      return t;
+    },
+    hold(x, y) { if (!held) return; const p = local(x, y); held.x = held.start[0] + p[0] - held.from[0]; held.y = held.start[1] + p[1] - held.from[1]; },
+    drop() { held = null; },
+    pass(x, y, dx, dy) {                                                     // your hand moves the water, and the water moves them
+      if (still) return;
+      const [px, py] = local(x, y), cap = v =&gt; Math.max(-50, Math.min(50, v));
+      for (const t of toys) { const d = Math.hypot(t.hx + t.x - px, t.hy + t.y - py) / em; if (d &lt; 0.75) { const f = (1 - d / 0.75) * 3.2; t.vx += cap(dx) * f; t.vy += cap(dy) * f; t.va += (cap(dx) * (t.hy + t.y - py) - cap(dy) * (t.hx + t.x - px)) / (em * em) * -f * 1.4; } }
+    },
+  });
+  box.size();
+  document.fonts?.ready.then(() =&gt; { baked = ''; bake(); run.refresh(); });
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay() { held = null; next = 0; toys.forEach(t =&gt; { t.air = t.va2 = 0; }); run.restart(); },
+    destroy() { run.stop(); hands.remove(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.
+function letters(el, text = el.textContent.trim()) {
+  const kept = [...el.childNodes];
+  const plain = document.createElement('span'), show = document.createElement('span'), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  show.setAttribute('aria-hidden', 'true');
+  show.style.cssText = 'position:relative;display:inline-block';
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    if (i) show.append(' ');
+    const w = document.createElement('span');
+    w.style.cssText = 'display:inline-block;white-space:nowrap';
+    for (const ch of word) {
+      const s = document.createElement('span');
+      s.style.display = 'inline-block'; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  return { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.
+// Scrolling only stops while something is actually held.
+function grab(el, { find, hold, drop, pass }) {
+  let id = null, last = null;
+  const down = e =&gt; {
+    if (e.button || id !== null || !find(e.clientX, e.clientY, true)) return;
+    id = e.pointerId; el.style.cursor = 'grabbing'; hold(e.clientX, e.clientY);
+  };
+  const move = e =&gt; {
+    if (e.pointerId === id) return hold(e.clientX, e.clientY);
+    if (id !== null || e.pointerType !== 'mouse') return;
+    if (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? 'grab' : '';
+  };
+  const up = e =&gt; { if (e.pointerId !== id) return; id = null; el.style.cursor = ''; drop(); };
+  const quiet = e =&gt; { const p = e.touches ? e.touches[0] : e; if (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  const select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = 'none';
+  const list = [[el, 'pointerdown', down], [window, 'pointermove', move], [window, 'pointerup', up], [window, 'pointercancel', up], [el, 'mousedown', quiet], [el, 'touchstart', quiet]];
+  for (const [on, name, fn] of list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  return { remove() { for (const [on, name, fn] of list) on.removeEventListener(name, fn); el.style.cursor = ''; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Pool float"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Pool float, by Tony Schaffert. https://tonyschaffert.com/effects/pool-float/</i>
+<i class="c">// A text effect in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import poolFloat from './pool-float.js'</i>
+<i class="c">//   const fx = poolFloat(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { color: <i class="s">'#ff3f86'</i>, stripe: <i class="s">'#ffffff'</i>, water: <i class="s">'#0a7f9c'</i>, puff: 1, shine: 1, drift: 1, stripes: true, hands: true, every: 0 };
+
+<i class="k">const</i> PLACE = <i class="s">'attribute vec2 p;uniform vec2 size,at,half_;uniform float turn,grow;varying vec2 uv;void main(){uv=p*.5+.5;vec2 q=p*half_*grow;float c=cos(turn),s=sin(turn);q=at+vec2(q.x*c-q.y*s,q.x*s+q.y*c);gl_Position=vec4(q.x/size.x*2.-1.,1.-q.y/size.y*2.,0.,1.);}'</i>;
+<i class="k">const</i> VINYL = <i class="s">`precision highp float;
+uniform sampler2D map,skin;uniform vec3 color,stripe,water;uniform vec2 half_;uniform float turn,puff,shine,time,shade,em,seed,bands;varying vec2 uv;
+vec3 warm(vec3 c){return c*c*(3.-2.*c);}
+void main(){
+  vec4 m=texture2D(map,uv);
+  if(shade&gt;.5){                                                              // the shadow on the bottom of the pool, bent by the water
+    vec2 w=uv+vec2(sin(uv.y*9.+time*1.7+seed),cos(uv.x*8.+time*1.3+seed))*.014;
+    float s=smoothstep(.03,.5,texture2D(map,w).b);gl_FragColor=vec4(water*.45,1.)*s*.42;return;
+  }
+  vec4 k=texture2D(skin,uv);if(k.a&lt;.004)discard;
+  vec2 n=m.xy*2.-1.,p=(uv*2.-1.)*half_/em;n=n/sqrt(max(.03,1.-dot(n,n)));
+  // Not enough air yet: it creases.
+  float slack=clamp(1.-puff,0.,1.);n=n*puff+slack*vec2(sin(p.y*31.+sin(p.x*17.+seed)*2.),sin(p.x*27.+sin(p.y*23.)*2.))*.34;
+  float c=cos(turn),s=sin(turn);n=vec2(n.x*c-n.y*s,n.x*s+n.y*c);
+  vec3 N=normalize(vec3(n,1.)),R=vec3(2.*N.z*N.xy,2.*N.z*N.z-1.);
+  float edge=1.-N.z,line=fract((p.x*.86+p.y*.5)*2.3+m.b*.12);
+  float band=bands*smoothstep(.0,.03,line)*(1.-smoothstep(.46,.49,line));
+  vec3 base=mix(color,stripe,band);
+  float light=dot(N,normalize(vec3(-.42,-.72,.62)));
+  vec3 q=base*(.5+.62*clamp(light*.6+.4,0.,1.))+base*base*edge*.5;           // vinyl lets some light through at its edges
+  q=mix(q,q*mix(vec3(1.),color,.45),band*edge);
+  float up=clamp(-R.y,0.,1.),low=clamp(R.y,0.,1.);
+  float net=pow(abs(sin(p.x*7.+R.x*3.+sin(time*1.1+p.y*5.)*1.2)*sin(p.y*6.-time*.8+R.y*4.)),3.);
+  q+=water*low*(.34+.9*net)*(.25+edge);                                      // light off the water, from below
+  q=mix(q,vec3(.88,.97,1.),pow(edge,2.2)*up*.55*shine);
+  float window=smoothstep(.13,.1,abs(R.x+.44))*smoothstep(.17,.13,abs(R.y+.6));
+  float strip=smoothstep(.1,.02,abs(R.y+.36+R.x*.1))*smoothstep(.62,.2,abs(R.x-.18));
+  q+=(window*.95+strip*.34+pow(max(0.,dot(R,normalize(vec3(-.42,-.62,.66)))),60.)*.3)*shine*(1.-slack*.7);
+  q=mix(base*.62+water*.08,q,smoothstep(.1,.9,k.r));                         // the flat welded seam around the outside
+  gl_FragColor=vec4(clamp(q,0.,1.),1.)*k.a;
+}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> poolFloat(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, em = 16, still = false, clock = 0, next = 0, held = null;
+  <i class="k">const</i> { show, chars, restore } = letters(el), style = getComputedStyle(el), before = el.style.webkitTextFillColor, at = {};
+  <i class="k">const</i> toys = chars.map((s, i) =&gt; ({ s, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, air: 0, va2: 0, dent: 0, vd: 0, seed: i * 1.7, starts: 0.15 + i * Math.min(0.14, 1.2 / chars.length) }));
+  <i class="k">const</i> box = fill(el, (w, h) =&gt; { W = w; H = h; bake(); run?.refresh(); }, { css: <i class="s">'left:-1em;top:-1em;width:calc(100% + 2em);height:calc(100% + 2em);z-index:0'</i> });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias: false, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">if</i> (gl) {
+    <i class="k">const</i> program = gl.createProgram();
+    <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> [[gl.VERTEX_SHADER, PLACE], [gl.FRAGMENT_SHADER, VINYL]]) { <i class="k">const</i> s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); gl.attachShader(program, s); }
+    gl.linkProgram(program); gl.useProgram(program);
+    <i class="k">for</i> (<i class="k">const</i> name <i class="k">of</i> [<i class="s">'size'</i>, <i class="s">'at'</i>, <i class="s">'half_'</i>, <i class="s">'turn'</i>, <i class="s">'grow'</i>, <i class="s">'map'</i>, <i class="s">'skin'</i>, <i class="s">'color'</i>, <i class="s">'stripe'</i>, <i class="s">'water'</i>, <i class="s">'puff'</i>, <i class="s">'shine'</i>, <i class="s">'time'</i>, <i class="s">'shade'</i>, <i class="s">'em'</i>, <i class="s">'seed'</i>, <i class="s">'bands'</i>]) at[name] = gl.getUniformLocation(program, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, <i class="k">new</i> Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    <i class="k">const</i> p = gl.getAttribLocation(program, <i class="s">'p'</i>); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(at.map, 0); gl.uniform1i(at.skin, 1);
+    el.style.webkitTextFillColor = <i class="s">'transparent'</i>;                            <i class="c">// hides the real text, but it stays on the page</i>
+  }
+  <i class="k">function</i> picture(old, image, w, h) {
+    <i class="k">const</i> t = old || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> [[<i class="s">'WRAP_S'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'WRAP_T'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'MIN_FILTER'</i>, <i class="s">'LINEAR'</i>], [<i class="s">'MAG_FILTER'</i>, <i class="s">'LINEAR'</i>]]) gl.texParameteri(gl.TEXTURE_2D, gl[<i class="s">`TEXTURE_${k}`</i>], gl[v]);
+    <i class="k">if</i> (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, image); <i class="k">else</i> gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    <i class="k">return</i> t;
+  }
+
+  <i class="c">// Blows up one letter: the skin is held down along the outline and pushed up everywhere else, like a real one.</i>
+  <i class="k">function</i> inflate(mask, w, h) {
+    <i class="k">const</i> inside = <i class="k">new</i> Float32Array(w * h), u = <i class="k">new</i> Float32Array(w * h), out = <i class="k">new</i> Uint8Array(w * h * 4);
+    <i class="k">for</i> (<i class="k">let</i> q = 0; q &lt; w * h; q++) inside[q] = mask[q * 4 + 3] / 255;
+    <i class="k">for</i> (<i class="k">let</i> turn = 0; turn &lt; 150; turn++) <i class="k">for</i> (<i class="k">let</i> color = 0; color &lt; 2; color++) <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; h - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1 + ((j + color) &amp; 1); i &lt; w - 1; i += 2) {
+      <i class="k">const</i> q = j * w + i, a = inside[q]; <i class="k">if</i> (a &lt; 0.02) continue;
+      u[q] += 1.72 * ((u[q - 1] + u[q + 1] + u[q - w] + u[q + w] + a) / (4 + (1 - a) * 30) - u[q]);
+    }
+    <i class="k">const</i> z = u.map(v =&gt; Math.sqrt(Math.max(0, v) * 2)), tall = w &amp;&amp; h * 0.16;
+    <i class="k">for</i> (<i class="k">let</i> j = 1; j &lt; h - 1; j++) <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt; w - 1; i++) {
+      <i class="k">const</i> q = j * w + i, dx = (z[q + 1] - z[q - 1]) / 2, dy = (z[q + w] - z[q - w]) / 2, k = 1 / Math.hypot(dx, dy, 1);
+      out[q * 4] = 127.5 - dx * k * 127.5; out[q * 4 + 1] = 127.5 - dy * k * 127.5; out[q * 4 + 2] = Math.min(255, z[q] / tall * 255); out[q * 4 + 3] = 255;
+    }
+    <i class="k">for</i> (<i class="k">let</i> q = 0; q &lt; w * h; q++) <i class="k">if</i> (!out[q * 4 + 3]) { out[q * 4] = out[q * 4 + 1] = 127; out[q * 4 + 3] = 255; }
+    <i class="k">return</i> out;
+  }
+  <i class="k">let</i> baked = <i class="s">''</i>;
+  <i class="k">function</i> bake() {
+    <i class="k">if</i> (!gl) <i class="k">return</i>;
+    <i class="k">const</i> { canvas } = box, k = canvas.width / W, a = canvas.getBoundingClientRect(), b = show.getBoundingClientRect(), zoom = a.width / W || 1, ox = (b.left - a.left) / zoom, oy = (b.top - a.top) / zoom;
+    em = parseFloat(style.fontSize); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(at.size, W, H);
+    <i class="k">const</i> font = <i class="s">`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`</i>, key = font + k, again = key !== baked; baked = key;
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> toys) {
+      <i class="k">const</i> { s } = t, pad = em * 0.14, w = s.offsetWidth + pad * 2, h = s.offsetHeight + pad * 2;
+      t.hx = ox + s.offsetLeft + s.offsetWidth / 2; t.hy = oy + s.offsetTop + s.offsetHeight / 2; t.w = w; t.h = h; t.r = s.offsetWidth / 2;
+      <i class="k">if</i> (!again) continue;
+      <i class="k">const</i> draw = (fine, fat, page = document.createElement(<i class="s">'canvas'</i>)) =&gt; {
+        page.width = Math.max(8, Math.round(w * fine)); page.height = Math.max(8, Math.round(h * fine));
+        <i class="k">const</i> c = page.getContext(<i class="s">'2d'</i>, { willReadFrequently: true }); c.scale(page.width / w, page.height / h); c.font = font; c.lineJoin = c.lineCap = <i class="s">'round'</i>;
+        <i class="k">const</i> m = c.measureText(s.textContent), up = m.fontBoundingBoxAscent, y = pad + (s.offsetHeight - up - m.fontBoundingBoxDescent) / 2 + up;
+        <i class="k">for</i> (<i class="k">const</i> [extra, ink] <i class="k">of</i> fat) { c.strokeStyle = c.fillStyle = ink; c.lineWidth = em * extra; c.strokeText(s.textContent, pad, y); c.fillText(s.textContent, pad, y); }
+        <i class="k">return</i> [page, c];
+      };
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); t.skin = picture(t.skin, draw(Math.min(k, 900 / Math.max(w, h)), [[0.1, <i class="s">'#000'</i>], [0.065, <i class="s">'#f00'</i>]])[0]);
+      <i class="k">const</i> [page, c] = draw(Math.min(k, 86 / em), [[0.065, <i class="s">'#fff'</i>]]), data = c.getImageData(0, 0, page.width, page.height).data;
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); t.map = picture(t.map, inflate(data, page.width, page.height), page.width, page.height);
+    }
+  }
+
+  <i class="k">function</i> step(dt) {
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> toys) {
+      <i class="k">const</i> mine = held?.t === t, sway = o.drift * em * 0.5;
+      <i class="c">// The water: always moving a little, and slow to give anything back.</i>
+      t.vx += (-5 * t.x - 1.5 * t.vx + Math.sin(clock * 0.8 + t.seed * 0.6) * sway) * dt; t.vy += (-7 * t.y - 1.5 * t.vy + Math.sin(clock * 1.25 + t.seed) * sway * 1.5) * dt;
+      t.va += (-7 * t.a - 1.3 * t.va + Math.cos(clock * 0.9 + t.seed * 1.3) * 0.5 * o.drift) * dt;
+      <i class="k">if</i> (mine) { t.vx += ((held.x - t.x) * 90 - t.vx * 14) * dt; t.vy += ((held.y - t.y) * 90 - t.vy * 14) * dt; t.va += (-t.vx * held.grip[1] + t.vy * held.grip[0]) / (em * em) * 3 * dt; }
+      t.vd += (-260 * (t.dent - (mine ? 0.16 : 0)) - 9 * t.vd) * dt; t.dent += t.vd * dt;
+      <i class="c">// Air goes in one breath at a time.</i>
+      <i class="k">const</i> breath = Math.max(0, (clock - t.starts) / 0.34), full = breath &lt;= 0 ? 0 : breath &gt;= 3 ? 1 : (Math.floor(breath) + Math.min(1, (breath % 1) * 2.4)) / 3;
+      t.va2 += (230 * (full - t.air) - 15 * t.va2) * dt; t.air += t.va2 * dt;
+    }
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; toys.length; i++) <i class="k">for</i> (<i class="k">let</i> j = i + 1; j &lt; toys.length; j++) {        <i class="c">// they bump</i>
+      <i class="k">const</i> a = toys[i], b = toys[j], dx = b.hx + b.x - a.hx - a.x, dy = b.hy + b.y - a.hy - a.y, far = Math.hypot(dx, dy) || 1, flat = Math.abs(dx) / far;
+      <i class="k">const</i> room = Math.min(((a.r + b.r) * flat + em * 0.8 * (1 - flat)) * 0.96, Math.hypot(b.hx - a.hx, b.hy - a.hy) * 0.97), over = room - far;
+      <i class="k">if</i> (over &lt;= 0) continue;
+      <i class="k">const</i> f = over * 120 * dt, nx = dx / far, ny = dy / far; a.vx -= nx * f; a.vy -= ny * f; b.vx += nx * f; b.vy += ny * f;
+      a.va -= ny * f / em * 0.6; b.va -= ny * f / em * 0.6; <i class="k">if</i> (over &gt; em * 0.03) { a.vd += over / em * 4 * dt * 60 * 0.2; b.vd += over / em * 4 * dt * 60 * 0.2; }
+    }
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> toys) { t.x += t.vx * dt; t.y += t.vy * dt; t.a += Math.max(-4, Math.min(4, t.va)) * dt; }
+  }
+  <i class="k">const</i> rgb = hex =&gt; [1, 3, 5].map(i =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  <i class="k">function</i> draw() {
+    <i class="k">if</i> (!gl || !toys[0]?.map) <i class="k">return</i>;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform3f(at.color, ...rgb(o.color)); gl.uniform3f(at.stripe, ...rgb(o.stripe)); gl.uniform3f(at.water, ...rgb(o.water)); gl.uniform1f(at.shine, o.shine); gl.uniform1f(at.time, clock); gl.uniform1f(at.em, em); gl.uniform1f(at.bands, o.stripes ? 1 : 0);
+    <i class="k">const</i> order = [...toys].sort((a, b) =&gt; (held?.t === a) - (held?.t === b));
+    <i class="k">for</i> (<i class="k">const</i> shade <i class="k">of</i> [1, 0]) <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> order) {
+      <i class="k">const</i> air = Math.max(0, t.air), lift = shade * em * (0.05 + 0.13 * air);
+      <i class="k">if</i> (t.air &lt; 0.01) continue;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.map); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.skin);
+      gl.uniform1f(at.shade, shade); gl.uniform2f(at.at, t.hx + t.x + lift * 0.7, t.hy + t.y + lift * 1.3); gl.uniform2f(at.half_, t.w / 2 * (1 + t.dent * 0.3), t.h / 2 * (1 - t.dent * 0.5));
+      gl.uniform1f(at.turn, t.a); gl.uniform1f(at.grow, 0.62 + 0.38 * air); gl.uniform1f(at.puff, Math.max(0.02, air * (1 - t.dent)) * o.puff); gl.uniform1f(at.seed, t.seed);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+  }
+
+  <i class="c">// Someone jumps in: a wave runs through the letters.</i>
+  <i class="k">const</i> splash = (<i class="k">from</i> = Math.random() * toys.length | 0) =&gt; toys.forEach((t, i) =&gt; { <i class="k">const</i> d = i - <i class="k">from</i>, k = Math.exp(-Math.abs(d) * 0.35); t.vx += (Math.sign(d) || Math.random() - 0.5) * em * 1.3 * k; t.vy += (d ? -0.8 : 2.2) * em * k; t.va += (Math.random() - 0.5) * 3 * k; t.vd += 2.2 * k; });
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    clock = t; still = !dt;
+    <i class="k">if</i> (still) { toys.forEach((q, i) =&gt; { q.x = 0; q.y = Math.sin(i * 1.9) * em * 0.03; q.a = Math.sin(i * 2.3) * 0.05; q.air = 1; q.dent = 0; }); <i class="k">return</i> draw(); }
+    <i class="k">if</i> (!next) next = o.every ? 2.2 + o.every * 0.3 : Infinity;
+    <i class="k">if</i> (t &gt; next) { splash(); next = t + o.every; }
+    <i class="k">const</i> count = Math.max(1, Math.round(dt * 240));
+    <i class="k">for</i> (<i class="k">let</i> k = 0; k &lt; count; k++) step(dt / count);
+    draw();
+  }, 6);
+
+  <i class="k">const</i> local = (x, y) =&gt; { <i class="k">const</i> b = box.canvas.getBoundingClientRect(), k = b.width / W || 1; <i class="k">return</i> [(x - b.left) / k, (y - b.top) / k]; };
+  <i class="k">const</i> under = (x, y) =&gt; toys.find(t =&gt; Math.abs(x - t.hx - t.x) &lt; t.r + em * 0.04 &amp;&amp; Math.abs(y - t.hy - t.y) &lt; em * 0.48);
+  <i class="k">const</i> hands = grab(el, {
+    find(x, y, now) {
+      <i class="k">if</i> (still || !gl || !o.hands) <i class="k">return</i> null;
+      <i class="k">const</i> p = local(x, y), t = under(...p);
+      <i class="k">if</i> (t &amp;&amp; now) { held = { t, <i class="k">from</i>: p, x: t.x, y: t.y, start: [t.x, t.y], grip: [p[0] - t.hx - t.x, p[1] - t.hy - t.y] }; t.vd += 2; }
+      <i class="k">return</i> t;
+    },
+    hold(x, y) { <i class="k">if</i> (!held) <i class="k">return</i>; <i class="k">const</i> p = local(x, y); held.x = held.start[0] + p[0] - held.<i class="k">from</i>[0]; held.y = held.start[1] + p[1] - held.<i class="k">from</i>[1]; },
+    drop() { held = null; },
+    pass(x, y, dx, dy) {                                                     <i class="c">// your hand moves the water, and the water moves them</i>
+      <i class="k">if</i> (still) <i class="k">return</i>;
+      <i class="k">const</i> [px, py] = local(x, y), cap = v =&gt; Math.max(-50, Math.min(50, v));
+      <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> toys) { <i class="k">const</i> d = Math.hypot(t.hx + t.x - px, t.hy + t.y - py) / em; <i class="k">if</i> (d &lt; 0.75) { <i class="k">const</i> f = (1 - d / 0.75) * 3.2; t.vx += cap(dx) * f; t.vy += cap(dy) * f; t.va += (cap(dx) * (t.hy + t.y - py) - cap(dy) * (t.hx + t.x - px)) / (em * em) * -f * 1.4; } }
+    },
+  });
+  box.size();
+  document.fonts?.ready.then(() =&gt; { baked = <i class="s">''</i>; bake(); run.refresh(); });
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    replay() { held = null; next = 0; toys.forEach(t =&gt; { t.air = t.va2 = 0; }); run.restart(); },
+    destroy() { run.stop(); hands.remove(); gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); restore(); el.style.webkitTextFillColor = before; },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// Wraps every letter in its own span and keeps words whole. Screen readers still get the plain text.</i>
+<i class="k">function</i> letters(el, text = el.textContent.trim()) {
+  <i class="k">const</i> kept = [...el.childNodes];
+  <i class="k">const</i> plain = document.createElement(<i class="s">'span'</i>), show = document.createElement(<i class="s">'span'</i>), chars = [];
+  plain.textContent = text;
+  plain.style.cssText = <i class="s">'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'</i>;
+  show.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  show.style.cssText = <i class="s">'position:relative;display:inline-block'</i>;
+  text.split(/\s+/).forEach((word, i) =&gt; {
+    <i class="k">if</i> (i) show.append(<i class="s">' '</i>);
+    <i class="k">const</i> w = document.createElement(<i class="s">'span'</i>);
+    w.style.cssText = <i class="s">'display:inline-block;white-space:nowrap'</i>;
+    <i class="k">for</i> (<i class="k">const</i> ch <i class="k">of</i> word) {
+      <i class="k">const</i> s = document.createElement(<i class="s">'span'</i>);
+      s.style.display = <i class="s">'inline-block'</i>; s.textContent = ch; s.word = i;
+      w.append(s); chars.push(s);
+    }
+    show.append(w);
+  });
+  el.replaceChildren(plain, show);
+  <i class="k">return</i> { show, chars, restore() { el.replaceChildren(...kept); } };
+}
+
+<i class="c">// Lets people take hold of something inside el. find(x, y) returns what is under the pointer, or nothing.</i>
+<i class="c">// Scrolling only stops while something is actually held.</i>
+<i class="k">function</i> grab(el, { find, hold, drop, pass }) {
+  <i class="k">let</i> id = null, last = null;
+  <i class="k">const</i> down = e =&gt; {
+    <i class="k">if</i> (e.button || id !== null || !find(e.clientX, e.clientY, true)) <i class="k">return</i>;
+    id = e.pointerId; el.style.cursor = <i class="s">'grabbing'</i>; hold(e.clientX, e.clientY);
+  };
+  <i class="k">const</i> move = e =&gt; {
+    <i class="k">if</i> (e.pointerId === id) <i class="k">return</i> hold(e.clientX, e.clientY);
+    <i class="k">if</i> (id !== null || e.pointerType !== <i class="s">'mouse'</i>) <i class="k">return</i>;
+    <i class="k">if</i> (last &amp;&amp; performance.now() - last.t &lt; 120) pass?.(e.clientX, e.clientY, e.clientX - last.x, e.clientY - last.y);
+    last = { x: e.clientX, y: e.clientY, t: performance.now() };
+    el.style.cursor = find(e.clientX, e.clientY) ? <i class="s">'grab'</i> : <i class="s">''</i>;
+  };
+  <i class="k">const</i> up = e =&gt; { <i class="k">if</i> (e.pointerId !== id) <i class="k">return</i>; id = null; el.style.cursor = <i class="s">''</i>; drop(); };
+  <i class="k">const</i> quiet = e =&gt; { <i class="k">const</i> p = e.touches ? e.touches[0] : e; <i class="k">if</i> (id !== null || find(p.clientX, p.clientY)) e.preventDefault(); };
+  <i class="k">const</i> select = el.style.webkitUserSelect;
+  el.style.webkitUserSelect = el.style.userSelect = <i class="s">'none'</i>;
+  <i class="k">const</i> list = [[el, <i class="s">'pointerdown'</i>, down], [window, <i class="s">'pointermove'</i>, move], [window, <i class="s">'pointerup'</i>, up], [window, <i class="s">'pointercancel'</i>, up], [el, <i class="s">'mousedown'</i>, quiet], [el, <i class="s">'touchstart'</i>, quiet]];
+  <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.addEventListener(name, fn, { passive: fn !== quiet });
+  <i class="k">return</i> { remove() { <i class="k">for</i> (<i class="k">const</i> [on, name, fn] <i class="k">of</i> list) on.removeEventListener(name, fn); el.style.cursor = <i class="s">''</i>; el.style.webkitUserSelect = el.style.userSelect = select; } };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

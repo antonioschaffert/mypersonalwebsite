@@ -58,7 +58,7 @@ The first prototype, with on/off switches, is on the `motion-sample` branch.
 
 `/effects/` is a browsable wall of background and text effects that anyone can copy. Each one has its own page with live controls, a download, and HTML and React code that carries the chosen settings. All of them are original.
 
-- `effects/src/<slug>.js`: one effect. It exports `defaults` and a function that takes an element and options, and returns `set`, `destroy` and sometimes `replay`. The first line names the shared pieces it needs from `effects/parts/`. Taffy and Rubber neon can be grabbed; pass `hands: false` where a drag should do nothing, as the gallery tiles do.
+- `effects/src/<slug>.js`: one effect. It exports `defaults` and a function that takes an element and options, and returns `set`, `destroy` and sometimes `replay`. The first line names the shared pieces it needs from `effects/parts/`. Taffy, Rubber neon, Pool float, Fridge magnets and Coil can be grabbed; pass `hands: false` where a drag should do nothing, as the gallery tiles do. Ribbon and Rubber neon draw from one shared alphabet, `effects/parts/alphabet.js`.
 - `effects/catalog.mjs`: names, copy, colors, controls and search keywords. An effect appears on the site once it is listed here.
 - `dist/effects/effects.css` and `dist/effects/lab.js`: the gallery itself, edited by hand.
 - `dist/effects/<slug>/card.jpg`: the 1200 x 630 picture shown when someone shares the link. It is a screenshot, so retake it if the effect changes. Without one, the page simply has no preview picture.
