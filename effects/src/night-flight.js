@@ -82,11 +82,11 @@ const BACK = `precision highp float;uniform vec2 size;uniform float time,q,line,
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 void main(){
-  vec2 s=u*vec2(size.x/size.y,1.);float y=(s.y-line)/tan_;
+  vec2 s=u*vec2(size.x/size.y,1.);float y=(s.y-line+.035*s.x*s.x)/tan_,west=exp(-pow(s.x*.62-.45,2.));
   vec3 ground=mix(vec3(.012,.018,.042),vec3(.05,.055,.11),exp(min(0.,y)*3.2))+lamps*.085*exp(-dot(s*vec2(.75,1.5),s*vec2(.75,1.5))*1.6);
-  vec3 sky=mix(vec3(.93,.42,.2)*.62,vec3(.09,.12,.3),smoothstep(0.,.17,y));sky=mix(sky,vec3(.018,.028,.085),smoothstep(.1,.6,y));
+  vec3 sky=mix(mix(vec3(.13,.09,.19),vec3(.62,.27,.17),west*.8),vec3(.07,.085,.21),smoothstep(0.,.085,y));sky=mix(sky,vec3(.018,.028,.085),smoothstep(.06,.42,y));
   vec2 g=s*70.,i=floor(g);float h=hash(i);sky+=step(.93,h)*smoothstep(.16,.0,length(fract(g)-.5+vec2(hash(i+3.),hash(i+5.))*.5-.25))*smoothstep(.1,.5,y)*h;
-  vec3 night=mix(ground,sky,smoothstep(-.012,.012,y))+vec3(1.,.5,.25)*.2*exp(-abs(y)*24.);
+  vec3 night=mix(ground,sky,smoothstep(-.03,.016,y))+vec3(1.,.46,.3)*(.03+.11*west)*exp(-abs(y)*13.);
   float ray=noise(vec2(s.x*2.6/(1.7-s.y)+time*.05,time*.07))*noise(vec2(s.x*6.2/(1.7-s.y)-time*.04,3.));
   vec3 sea=mix(vec3(.006,.012,.04),mix(vec3(.01,.07,.16),glow*.32,.45),smoothstep(-1.1,1.25,s.y+.12*noise(s*1.5+time*.06)))+glow*.5*ray*smoothstep(-.4,1.2,s.y);
   gl_FragColor=vec4(mix(night,sea,q)+(hash(gl_FragCoord.xy+fract(time))-.5)*.012,1.);}`;
