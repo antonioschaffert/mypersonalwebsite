@@ -100,6 +100,7 @@ function gallery() {
 const control = (fx, [key, label, min, max, step], defaults) => {
   const value = { ...defaults, ...fx.start }[key], id = `c-${key}`;
   if (min === true) return `<label class="ctl ctl-switch" for="${id}"><span>${label}</span><input type="checkbox" id="${id}" name="${key}"${value ? ' checked' : ''}></label>`;
+  if (min === 'word') return `<label class="ctl ctl-text" for="${id}"><span>${label}</span><input type="text" id="${id}" name="${key}" value="${esc(value)}" maxlength="9" spellcheck="false"></label>`;
   if (min === undefined) return `<label class="ctl ctl-color" for="${id}"><span>${label}</span><input type="color" id="${id}" name="${key}" value="${value}"></label>`;
   return `<label class="ctl ctl-range" for="${id}"><span>${label}</span><output for="${id}">${value}</output><input type="range" id="${id}" name="${key}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
 };

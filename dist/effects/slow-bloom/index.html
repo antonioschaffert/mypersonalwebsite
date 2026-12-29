@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Slow bloom: Galaxy flower background | Tony Schaffert</title>
+  <meta name="description" content="A galaxy that opens like a flower. Galaxy flower background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/slow-bloom/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Slow bloom: Galaxy flower background">
+  <meta property="og:description" content="A galaxy that opens like a flower. Galaxy flower background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/slow-bloom/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/slow-bloom/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Slow bloom","description":"The arms of a spinning galaxy lift, curl inward and become petals made of light. It opens over still water, very slowly, lets go of some pollen, and folds back into stars.","url":"https://tonyschaffert.com/effects/slow-bloom/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="slow-bloom" data-fn="slowBloom" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#080512;--ink:#ffffff;--k:1;view-transition-name:fx-slow-bloom;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="slow-bloom"></div></div>
+      <div class="fx-panel">
+        <h1>Slow bloom</h1>
+        <p class="fx-line">A galaxy that opens like a flower.</p>
+        <form class="fx-controls" aria-label="Adjust Slow bloom" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-dust"><span>Dust</span><output for="c-dust">1</output><input type="range" id="c-dust" name="dust" min="0.2" max="1" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-pace"><span>Pace</span><output for="c-pace">1</output><input type="range" id="c-pace" name="pace" min="0.3" max="2" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-every"><span>Seconds between</span><output for="c-every">8</output><input type="range" id="c-every" name="every" min="2" max="30" step="1" value="8"></label>
+          <label class="ctl ctl-color" for="c-heart"><span>Heart</span><input type="color" id="c-heart" name="heart" value="#ffd49a"></label>
+          <label class="ctl ctl-color" for="c-petal"><span>Petals</span><input type="color" id="c-petal" name="petal" value="#ff6db3"></label>
+          <label class="ctl ctl-color" for="c-edge"><span>Edges</span><input type="color" id="c-edge" name="edge" value="#5f7dff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/milky-whale/" rel="prev" aria-label="Previous: Milky whale"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Milky whale</span></a><a href="/effects/night-flight/" rel="next" aria-label="Next: Night flight"><span>Night flight</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>The arms of a spinning galaxy lift, curl inward and become petals made of light. It opens over still water, very slowly, lets go of some pollen, and folds back into stars.</p><p class="fx-tip">Click to open or close it. Move your cursor to look around.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 18.8 KB, no packages. To tie the change to scrolling, set at to a number from 0 to 1.</p><div class="post-actions"><a class="button button-white" href="/effects/slow-bloom/slow-bloom.js" download>Download slow-bloom.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Slow bloom, by Tony Schaffert. https://tonyschaffert.com/effects/slow-bloom/
+// A background in one file. Nothing to install.
+//
+//   import slowBloom from './slow-bloom.js'
+//   const fx = slowBloom(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { every: 8, pace: 1, dust: 1, heart: '#ffd49a', petal: '#ff6db3', edge: '#5f7dff', at: null };
+
+// Every petal is also a piece of a spiral arm. Wound flat it is a galaxy. Unwound and lifted it is a flower.
+// wind: 0 galaxy, 1 bud. bloom: 0 bud, 1 open.
+const PETAL = `precision highp float;
+uniform mat4 cam;uniform float time,wind,bloom,px,flip;uniform vec3 heart,petal,edge;
+const float PI=3.14159265;const float N=40.;
+float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+float rnd(float n){return fract(sin(n*12.9898)*43758.5453);}
+// n: which petal, 0 is the innermost. s: from its base to its tip. w: across it, -1 to 1.
+vec3 place(float n,float s,float w){
+  float i=n/N,q=ease(wind*1.5-.5*(1.-i)),b=ease(bloom*1.7-.7*(1.-i)),breath=sin(time*.35+n*.7);
+  float len=mix(mix(.5,2.35,pow(i,.7))*(.88+.24*rnd(n)),mix(.4,1.3,pow(i,.75)),q),broad=mix(.16,mix(.17,.42,pow(i,.7)),q);
+  float shape=pow(max(0.,sin(PI*pow(s,.72))),.75)*(1.-.25*s);
+  float lift=q*mix(mix(1.02,1.2,1.-i),mix(1.15,.02,pow(i,.8))+.025*breath,b),curl=q*mix(mix(.95,.6,1.-i),mix(.5,.62,i)+.03*breath,b)+.002;
+  float a=lift+curl*s,x=mix(.05,.03+.05*i,q)+len*(sin(a)-sin(lift))/curl,y=len*(cos(lift)-cos(a))/curl,z=w*shape*broad;
+  float cup=mix(0.,mix(.75,.42,b),q)*w*w*shape*broad;x-=sin(a)*cup;y+=cos(a)*cup;
+  y+=q*.018*sin(s*9.+w*4.+n)*w*w*s;
+  float arm=mod(n,2.)*PI+(rnd(n+3.)-.5)*(1.+.5*mod(n,3.)),home=n*2.39996,turn=mix(arm,home-floor((home-arm)/(2.*PI)+.5)*2.*PI,q);
+  float r=length(vec2(x,z)),th=atan(z,x)+turn-(1.-q)*2.35*log(r/.09+.35)+time*.02*(1.-q);
+  return vec3(cos(th)*r,y,sin(th)*r);
+}
+`;
+const LEAF = PETAL + `attribute vec2 a;uniform float n;varying vec2 at;varying vec3 nor,eye;varying float on,deep;
+void main(){vec3 o=place(n,a.x,a.y),u=place(n,min(a.x+.02,1.),a.y)-place(n,min(a.x+.02,1.)-.02,a.y),v=place(n,a.x,a.y+.04)-place(n,a.x,a.y-.04);
+  nor=cross(u,v)+vec3(0.,1e-6,0.);o.y*=flip;nor.y*=flip;gl_Position=cam*vec4(o,1.);eye=vec3(cam[0][3],cam[1][3],cam[2][3]);at=a;on=ease(wind*1.5-.5*(1.-n/N));deep=o.y;}`;
+const GLOW = `precision highp float;uniform vec3 heart,petal,edge;uniform float n,bloom,time,fade;varying vec2 at;varying vec3 nor,eye;varying float on,deep;
+void main(){
+  vec3 N_=normalize(nor);float f=1.-abs(dot(N_,normalize(eye))),i=n/40.,s=at.x,w=abs(at.y);
+  float vein=pow(.5+.5*cos(at.y*(20.-8.*s)+sin(s*5.)*.6),5.)*(1.-w*.6),side=smoothstep(.8,1.,w),tip=smoothstep(.55,1.,s);
+  vec3 c=mix(heart,petal,smoothstep(.02,.5,s+.12*i));c=mix(c,edge,smoothstep(.35,1.05,s*.72+w*w*.32+.12*i));
+  float inside=exp(-s*3.2)*(1.05-.35*i),lum=.1+.72*inside+.17*vein*(1.-s*.5)+.62*pow(f,2.4)+.42*side*(1.-inside)+.16*tip;
+  float cover=(.5+.35*f)*on;
+  vec3 dust=mix(edge,petal,.35)*(.055*(1.-w*w)*pow(1.-s,.6));
+  gl_FragColor=vec4(mix(dust,c*lum+vec3(1.)*.16*pow(f,6.),on)*fade,cover*fade);
+}`;
+const STAR = PETAL + `attribute vec4 a,b;varying vec4 col;
+// a = petal, along, across, kind. b = where it strays in the galaxy, and its own number.
+void main(){
+  float n=a.x,s=a.y,w=a.z,kind=a.w,seed=b.w,i=n/N,q=ease(wind*1.5-.5*(1.-i)),loose=1.-q;vec3 at,c;float size,lit;
+  if(kind&lt;.5){
+    at=place(n,s,w)+b.xyz*loose*(.16+.5*s*i);
+    vec3 young=mix(vec3(.62,.75,1.),edge,.35),pink=petal,old=mix(heart,vec3(1.),.35);
+    vec3 g=mix(old,mix(young,pink,step(.86,seed)),smoothstep(.12,.7,length(at.xz)));
+    vec3 f=mix(mix(heart,petal,smoothstep(0.,.5,s)),mix(edge,vec3(1.),.45),smoothstep(.45,1.,s));
+    c=mix(g,f,q);size=mix(.007+.02*pow(fract(seed*17.),9.),.0062,q);lit=mix(.75*(1.-.55*s),.24+.6*step(.88,abs(w))+.35*step(.93,s),q);
+  }else if(kind&lt;1.5){                                                            // the core, which becomes the stamens
+    float ang=seed*251.,R=.42*pow(s,1.7);vec3 core=vec3(cos(ang)*R,b.y*.32*(1.-s),sin(ang)*R);
+    float k=floor(n*1.7),A=k*2.39996,h=fract(seed*9.),bo=ease(bloom*1.4-.4),len_=.26+.12*rnd(k),lean=mix(.1,.55+.2*rnd(k+2.),bo);
+    float tip=step(.45,fract(seed*31.)),hh=tip&gt;.5?1.:h;vec3 st=vec3(cos(A)*sin(lean*hh)*len_*hh*1.1,.03+len_*hh*cos(lean*hh),sin(A)*sin(lean*hh)*len_*hh*1.1)+tip*b.xyz*.028;
+    at=mix(core,st,ease(wind));c=mix(heart,vec3(1.),.3*(1.-wind));size=mix(.013,.0075,wind);lit=mix(.42,(tip&gt;.5?.42:.2)*(.45+.55*bloom),wind);
+  }else{                                                                          // pollen, which drifts up and becomes the next stars
+    float h1=rnd(b.x*91.7+b.z*13.),h2=rnd(b.z*57.3+b.y*7.),life=fract(h1+time*(.012+.012*h2)),R=.1+(.3+1.5*rnd(b.x*33.+2.))*life,A=h2*6.2832+life*2.2+seed;
+    vec3 up=vec3(cos(A)*R,.25+life*1.9,sin(A)*R),far=vec3(cos(A),0.,sin(A))*(1.2+2.6*h1)+vec3(0.,(fract(seed*23.)-.5)*1.4,0.);
+    float k=ease(bloom*1.3-.3);at=mix(far,up,k);c=mix(vec3(.8,.87,1.),mix(heart,petal,life*.6),k);size=mix(.007,.017,k);lit=mix(.4,sin(PI*life)*1.2,k);
+  }
+  at.y*=flip;gl_Position=cam*vec4(at,1.);float z=gl_Position.w,raw=size*px/z,big=max(raw,1.6);gl_PointSize=min(big,64.);
+  col=vec4(c,lit*min(1.,raw*raw/2.56+.1)*(.82+.18*sin(time*(1.+3.*seed)+seed*80.)));
+}`;
+const DOT = `precision mediump float;uniform float fade;varying vec4 col;void main(){float k=smoothstep(1.,0.,length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(mix(col.rgb,vec3(1.),k*k*k*.5)*col.a*k*k*fade,0.);}`;
+const SPACE = `precision highp float;uniform vec2 size,mid,look;uniform float time,wind,bloom,asp;uniform vec3 heart,petal,edge;varying vec2 u;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i&lt;5;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
+float star(vec2 p,float n,float r){vec2 g=p*n,i=floor(g);float h=hash(i);vec2 o=vec2(hash(i+3.1),hash(i+7.7))*.6-.3;return step(1.-r,h)*pow(smoothstep(.2,0.,length(fract(g)-.5-o)*(1.6-.7*fract(h*91.))),1.6)*(.65+.35*sin(time*(1.+3.*fract(h*37.))+h*70.));}
+void main(){
+  vec2 p=u*vec2(size.x/size.y,1.);float t=time*.012;
+  float a=fbm(p*1.1+vec2(t,2.)),b=fbm(p*1.7+a*1.6+vec2(5.,-t)),d=length((p-mid)*vec2(.8,1.));
+  vec3 c=vec3(.012,.013,.036)+edge*.34*pow(b,2.1)+petal*.3*pow(a*b*1.75,2.2);c*=1.-.45*wind;
+  c+=(vec3(.8,.88,1.)*(star(p,13.,.1)*.8+star(p+5.,31.,.14)*.5));
+  c+=mix(heart,petal,.35)*(.34*exp(-d*d*mix(9.,5.,wind))+.13*exp(-d*1.9))*mix(.85,.6+.5*bloom,wind);
+  // where this line of sight meets the water: slow rings spread from the flower
+  vec3 ray=normalize(vec3(p/2.25,-1.));float cp=cos(look.x),sp=sin(look.x);ray=vec3(ray.x,ray.y*cp+ray.z*sp*1.,-ray.y*sp+ray.z*cp);
+  if(ray.y&lt;-.02&amp;&amp;wind&gt;.3){vec3 from=vec3(0.,look.y*sp,look.y*cp);from.y-=mid.y;float k=-from.y/ray.y,R=length((from+ray*k).xz),calm=smoothstep(.3,1.,wind);
+    float ring=pow(.5+.5*sin(R*11.-time*.7),6.)*exp(-R*.62)*(.35+.65*noise((from+ray*k).xz*2.+time*.1));c+=mix(petal,edge,smoothstep(.6,2.6,R))*ring*.13*calm*bloom;c+=mix(heart,petal,.6)*.12*exp(-R*1.5)*calm*(.3+bloom);}
+  c*=1.-.35*smoothstep(.7,2.1,length(p));
+  gl_FragColor=vec4(c+(hash(gl_FragCoord.xy+fract(time))-.5)*.014,1.);
+}`;
+
+export default function slowBloom(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, eye = [0, 0], want = [0, 0], spin = 0.4, clock = 0;
+  const kit = glkit(el, (w, h) =&gt; { W = w; H = h; run?.refresh(); }), { gl } = kit, N = 40;
+  let seed = 11; const rnd = () =&gt; ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646, bell = () =&gt; (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  function stars() {
+    const a = [], b = [], add = (n, s, w, kind) =&gt; { a.push(n, s, w, kind); b.push(bell(), bell() * 0.35, bell(), rnd()); };
+    for (let i = 0; i &lt; 46000; i++) { const n = Math.floor(N * rnd() ** 0.75), r = rnd(); add(n, r &lt; 0.12 ? 0.93 + rnd() * 0.07 : rnd() ** 0.85, rnd() &lt; 0.24 ? (rnd() &lt; 0.5 ? -1 : 1) * (0.9 + rnd() * 0.1) : rnd() * 2 - 1, 0); if (i % 8 === 0) add(rnd() * 40, rnd(), 0, 1); if (i % 24 === 0) add(0, 0, 0, 2); }
+    return { a: [4, new Float32Array(a)], b: [4, new Float32Array(b)] };
+  }
+  function leaf() {
+    const a = [], index = [], M = 30, K = 14;
+    for (let i = 0; i &lt;= M; i++) for (let j = 0; j &lt;= K; j++) a.push(i / M, j / K * 2 - 1);
+    for (let i = 0; i &lt; M; i++) for (let j = 0; j &lt; K; j++) { const q = i * (K + 1) + j; index.push(q, q + 1, q + K + 1, q + 1, q + K + 2, q + K + 1); }
+    return [{ a: [2, new Float32Array(a)] }, { index: new Uint16Array(index) }];
+  }
+  const art = gl &amp;&amp; { space: kit.program('attribute vec2 a;varying vec2 u;void main(){u=a;gl_Position=vec4(a,0.,1.);}', SPACE), leaf: kit.program(LEAF, GLOW), stars: kit.program(STAR, DOT) };
+  const made = gl &amp;&amp; { all: kit.shape({ a: [2, new Float32Array([-1, -1, 3, -1, -1, 3])] }), leaf: kit.shape(...leaf()), stars: kit.shape(stars()) };
+  const change = turning(el, () =&gt; o, { seconds: () =&gt; 17 / o.pace, changed: () =&gt; run.refresh() });
+  const run = loop(el, (t, dt) =&gt; {
+    if (!gl) return;
+    kit.keepUp(dt);
+    const p = change.step(dt), span = (a, b) =&gt; Math.min(1, Math.max(0, (p - a) / (b - a))), wind = span(0, 0.5), bloom = span(0.4, 1), e = p * p * (3 - 2 * p), mix = (a, b, k = e) =&gt; a + (b - a) * k, asp = W / H;
+    clock += dt * o.pace; spin += dt * 0.05 * o.pace; for (const i of [0, 1]) eye[i] += (want[i] - eye[i]) * Math.min(1, dt * 2);
+    const f = 2.25, small = Math.max(1, 1.2 / Math.max(asp, 0.42) ** 0.8), pitch = mix(0.62, 0.5) + eye[1] * 0.1, yaw = spin + eye[0] * 0.25, tall = Math.sin(Math.PI * Math.min(1, Math.max(0, p - 0.02) / 0.98) ** 0.72) ** 1.5, away = (mix(2.9, 2.75) + 0.95 * tall) * small, down = mix(0, -0.2) - 0.42 * tall;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw), near = 0.05, far = 40, z = (far + near) / (near - far), zz = 2 * far * near / (near - far);
+    const rows = [[cy, 0, sy, 0], [sp * sy, cp, -sp * cy, down * cp], [-cp * sy, sp, cp * cy, down * sp - away]], cam = [0, 1, 2, 3].flatMap(c =&gt; [rows[0][c] * f / asp, rows[1][c] * f, rows[2][c] * z + (c === 3 ? zz : 0), -rows[2][c]]);
+    const all = { cam, time: clock + 30, wind, bloom, px: gl.canvas.height * f / 2, heart: o.heart, petal: o.petal, edge: o.edge, flip: 1, fade: 1 };
+    gl.disable(gl.BLEND);
+    art.space.set({ ...all, size: [gl.canvas.width, gl.canvas.height], mid: [0, (down * cp + mix(0, 0.1)) * f / away], look: [pitch, away], asp }).draw(made.all);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    // Far petals first, so near ones cover them. The outer petals also lie under the inner ones.
+    const order = Array.from({ length: N }, (_, n) =&gt; { const A = n * 2.39996, reach = 0.2 + n / N * 0.8; return [n, (-cp * sy * Math.cos(A) + cp * cy * Math.sin(A)) * reach]; }).sort((a, b) =&gt; a[1] - b[1]);
+    const wet = Math.min(1, Math.max(0, wind * 2 - 1)) * 0.3;
+    if (wet) { art.leaf.set({ ...all, flip: -1, fade: wet }); for (const [n] of order) art.leaf.set({ n }).draw(made.leaf); }
+    art.leaf.set(all); for (const [n] of order) art.leaf.set({ n }).draw(made.leaf);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    art.stars.set(all).draw(made.stars, gl.POINTS, Math.min(1, o.dust));
+  });
+  const move = e =&gt; { const b = el.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; };
+  el.addEventListener('pointermove', move);
+  kit.size();
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); change.remove(); el.removeEventListener('pointermove', move); kit.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// A small kit for drawing shapes with WebGL. Without WebGL, gl is null and el's own background shows.
+function glkit(el, onSize, { maxDpr = 1.5, antialias = false } = {}) {
+  let sharp = 1, frames = 0, spent = 0;
+  const box = fill(el, (w, h, dpr) =&gt; {
+    const c = box.canvas; if (sharp &lt; 1) { c.width = Math.round(c.width * sharp); c.height = Math.round(c.height * sharp); }
+    gl?.viewport(0, 0, c.width, c.height); onSize(w, h, dpr);
+  }, { maxDpr });
+  const gl = box.canvas.getContext('webgl', { antialias, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const many = gl?.getExtension('ANGLE_instanced_arrays');
+  gl?.getExtension('OES_standard_derivatives');
+  return {
+    gl, size: box.size,
+    // Call it every frame. If the device can not keep up, the picture gets a little softer instead of slower.
+    keepUp(dt) { if (!dt || (spent += dt, ++frames &lt; 45)) return; if (spent / frames &gt; 0.021 &amp;&amp; sharp &gt; 0.5) { sharp *= 0.82; box.size(); } frames = spent = 0; },
+    // shape({ name: [numbers per point, data] }, { index, each }): `each` names the lists that move on once per copy, not once per point.
+    shape(lists, { index, each = [] } = {}) {
+      const put = (kind, data) =&gt; { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; }, at = {};
+      for (const [name, [n, data]] of Object.entries(lists)) at[name] = { n, buffer: put(gl.ARRAY_BUFFER, data), each: each.includes(name) ? 1 : 0, count: data.length / n };
+      const [per] = Object.values(at).filter(a =&gt; !a.each), [copy] = Object.values(at).filter(a =&gt; a.each);
+      return { at, index: index &amp;&amp; put(gl.ELEMENT_ARRAY_BUFFER, index), count: index ? index.length : per.count, copies: copy?.count };
+    },
+    program(vertex, fragment) {
+      const pr = gl.createProgram(), places = {};
+      for (const [type, code] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, code); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+        gl.attachShader(pr, s);
+      }
+      gl.linkProgram(pr);
+      return {
+        // Numbers, arrays, 4x4 grids and '#rrggbb' colors
+        set(values) {
+          gl.useProgram(pr);
+          for (const [name, value] of Object.entries(values)) {
+            const place = places[name] ??= gl.getUniformLocation(pr, name), v = typeof value === 'string' ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+            if (v.length === 16) gl.uniformMatrix4fv(place, false, v); else gl[`uniform${v.length}f`](place, ...v);
+          }
+          return this;
+        },
+        draw(shape, mode = gl.TRIANGLES, share = 1) {
+          gl.useProgram(pr);
+          const used = [];
+          for (const [name, a] of Object.entries(shape.at)) {
+            const place = gl.getAttribLocation(pr, name); if (place &lt; 0) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, a.buffer); gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, a.n, gl.FLOAT, false, 0, 0);
+            many?.vertexAttribDivisorANGLE(place, a.each); used.push(place);
+          }
+          if (shape.index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.index);
+          const n = shape.copies ? shape.count : Math.floor(shape.count * share), copies = Math.floor(shape.copies * share);
+          if (shape.copies) shape.index ? many?.drawElementsInstancedANGLE(mode, n, gl.UNSIGNED_SHORT, 0, copies) : many?.drawArraysInstancedANGLE(mode, 0, n, copies);
+          else if (shape.index) gl.drawElements(mode, n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(mode, 0, n);
+          for (const place of used) { many?.vertexAttribDivisorANGLE(place, 0); gl.disableVertexAttribArray(place); }
+        },
+      };
+    },
+    remove() { gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); },
+  };
+}
+
+// Carries a change from 0 to 1 and back. It happens by itself every few seconds, or when someone clicks.
+// Or you decide: set `at` to a number from 0 to 1, for example how far the page is scrolled.
+function turning(el, read, { seconds = 5, still = 1, changed } = {}) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let p = 0, goal = 0, rest = 0, first = true, shown = still;
+  const flip = () =&gt; { goal = 1 - goal; rest = 0; first = false; };
+  const click = () =&gt; {
+    if (calm.matches) shown = shown ? 0 : still; else flip();
+    changed?.();
+  };
+  el.addEventListener('click', click);
+  return {
+    step(dt) {
+      const { at, every } = read();
+      if (typeof at === 'number') return p = Math.min(1, Math.max(0, at));
+      if (!dt) return shown;                                  // visitors who prefer less motion get a picture, and a click changes it
+      if (p !== goal) { const way = dt / (typeof seconds === 'function' ? seconds() : seconds); p = goal &gt; p ? Math.min(goal, p + way) : Math.max(goal, p - way); }
+      else if (every &gt; 0 &amp;&amp; (rest += dt) &gt; (first ? Math.min(2.5, every) : every)) flip();
+      return p;
+    },
+    remove() { el.removeEventListener('click', click); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Slow bloom"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Slow bloom, by Tony Schaffert. https://tonyschaffert.com/effects/slow-bloom/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import slowBloom from './slow-bloom.js'</i>
+<i class="c">//   const fx = slowBloom(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { every: 8, pace: 1, dust: 1, heart: <i class="s">'#ffd49a'</i>, petal: <i class="s">'#ff6db3'</i>, edge: <i class="s">'#5f7dff'</i>, at: null };
+
+<i class="c">// Every petal is also a piece of a spiral arm. Wound flat it is a galaxy. Unwound and lifted it is a flower.</i>
+<i class="c">// wind: 0 galaxy, 1 bud. bloom: 0 bud, 1 open.</i>
+<i class="k">const</i> PETAL = <i class="s">`precision highp float;
+uniform mat4 cam;uniform float time,wind,bloom,px,flip;uniform vec3 heart,petal,edge;
+const float PI=3.14159265;const float N=40.;
+float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+float rnd(float n){return fract(sin(n*12.9898)*43758.5453);}
+// n: which petal, 0 is the innermost. s: from its base to its tip. w: across it, -1 to 1.
+vec3 place(float n,float s,float w){
+  float i=n/N,q=ease(wind*1.5-.5*(1.-i)),b=ease(bloom*1.7-.7*(1.-i)),breath=sin(time*.35+n*.7);
+  float len=mix(mix(.5,2.35,pow(i,.7))*(.88+.24*rnd(n)),mix(.4,1.3,pow(i,.75)),q),broad=mix(.16,mix(.17,.42,pow(i,.7)),q);
+  float shape=pow(max(0.,sin(PI*pow(s,.72))),.75)*(1.-.25*s);
+  float lift=q*mix(mix(1.02,1.2,1.-i),mix(1.15,.02,pow(i,.8))+.025*breath,b),curl=q*mix(mix(.95,.6,1.-i),mix(.5,.62,i)+.03*breath,b)+.002;
+  float a=lift+curl*s,x=mix(.05,.03+.05*i,q)+len*(sin(a)-sin(lift))/curl,y=len*(cos(lift)-cos(a))/curl,z=w*shape*broad;
+  float cup=mix(0.,mix(.75,.42,b),q)*w*w*shape*broad;x-=sin(a)*cup;y+=cos(a)*cup;
+  y+=q*.018*sin(s*9.+w*4.+n)*w*w*s;
+  float arm=mod(n,2.)*PI+(rnd(n+3.)-.5)*(1.+.5*mod(n,3.)),home=n*2.39996,turn=mix(arm,home-floor((home-arm)/(2.*PI)+.5)*2.*PI,q);
+  float r=length(vec2(x,z)),th=atan(z,x)+turn-(1.-q)*2.35*log(r/.09+.35)+time*.02*(1.-q);
+  return vec3(cos(th)*r,y,sin(th)*r);
+}
+`</i>;
+<i class="k">const</i> LEAF = PETAL + <i class="s">`attribute vec2 a;uniform float n;varying vec2 at;varying vec3 nor,eye;varying float on,deep;
+void main(){vec3 o=place(n,a.x,a.y),u=place(n,min(a.x+.02,1.),a.y)-place(n,min(a.x+.02,1.)-.02,a.y),v=place(n,a.x,a.y+.04)-place(n,a.x,a.y-.04);
+  nor=cross(u,v)+vec3(0.,1e-6,0.);o.y*=flip;nor.y*=flip;gl_Position=cam*vec4(o,1.);eye=vec3(cam[0][3],cam[1][3],cam[2][3]);at=a;on=ease(wind*1.5-.5*(1.-n/N));deep=o.y;}`</i>;
+<i class="k">const</i> GLOW = <i class="s">`precision highp float;uniform vec3 heart,petal,edge;uniform float n,bloom,time,fade;varying vec2 at;varying vec3 nor,eye;varying float on,deep;
+void main(){
+  vec3 N_=normalize(nor);float f=1.-abs(dot(N_,normalize(eye))),i=n/40.,s=at.x,w=abs(at.y);
+  float vein=pow(.5+.5*cos(at.y*(20.-8.*s)+sin(s*5.)*.6),5.)*(1.-w*.6),side=smoothstep(.8,1.,w),tip=smoothstep(.55,1.,s);
+  vec3 c=mix(heart,petal,smoothstep(.02,.5,s+.12*i));c=mix(c,edge,smoothstep(.35,1.05,s*.72+w*w*.32+.12*i));
+  float inside=exp(-s*3.2)*(1.05-.35*i),lum=.1+.72*inside+.17*vein*(1.-s*.5)+.62*pow(f,2.4)+.42*side*(1.-inside)+.16*tip;
+  float cover=(.5+.35*f)*on;
+  vec3 dust=mix(edge,petal,.35)*(.055*(1.-w*w)*pow(1.-s,.6));
+  gl_FragColor=vec4(mix(dust,c*lum+vec3(1.)*.16*pow(f,6.),on)*fade,cover*fade);
+}`</i>;
+<i class="k">const</i> STAR = PETAL + <i class="s">`attribute vec4 a,b;varying vec4 col;
+// a = petal, along, across, kind. b = where it strays in the galaxy, and its own number.
+void main(){
+  float n=a.x,s=a.y,w=a.z,kind=a.w,seed=b.w,i=n/N,q=ease(wind*1.5-.5*(1.-i)),loose=1.-q;vec3 at,c;float size,lit;
+  if(kind&lt;.5){
+    at=place(n,s,w)+b.xyz*loose*(.16+.5*s*i);
+    vec3 young=mix(vec3(.62,.75,1.),edge,.35),pink=petal,old=mix(heart,vec3(1.),.35);
+    vec3 g=mix(old,mix(young,pink,step(.86,seed)),smoothstep(.12,.7,length(at.xz)));
+    vec3 f=mix(mix(heart,petal,smoothstep(0.,.5,s)),mix(edge,vec3(1.),.45),smoothstep(.45,1.,s));
+    c=mix(g,f,q);size=mix(.007+.02*pow(fract(seed*17.),9.),.0062,q);lit=mix(.75*(1.-.55*s),.24+.6*step(.88,abs(w))+.35*step(.93,s),q);
+  }else if(kind&lt;1.5){                                                            // the core, which becomes the stamens
+    float ang=seed*251.,R=.42*pow(s,1.7);vec3 core=vec3(cos(ang)*R,b.y*.32*(1.-s),sin(ang)*R);
+    float k=floor(n*1.7),A=k*2.39996,h=fract(seed*9.),bo=ease(bloom*1.4-.4),len_=.26+.12*rnd(k),lean=mix(.1,.55+.2*rnd(k+2.),bo);
+    float tip=step(.45,fract(seed*31.)),hh=tip&gt;.5?1.:h;vec3 st=vec3(cos(A)*sin(lean*hh)*len_*hh*1.1,.03+len_*hh*cos(lean*hh),sin(A)*sin(lean*hh)*len_*hh*1.1)+tip*b.xyz*.028;
+    at=mix(core,st,ease(wind));c=mix(heart,vec3(1.),.3*(1.-wind));size=mix(.013,.0075,wind);lit=mix(.42,(tip&gt;.5?.42:.2)*(.45+.55*bloom),wind);
+  }else{                                                                          // pollen, which drifts up and becomes the next stars
+    float h1=rnd(b.x*91.7+b.z*13.),h2=rnd(b.z*57.3+b.y*7.),life=fract(h1+time*(.012+.012*h2)),R=.1+(.3+1.5*rnd(b.x*33.+2.))*life,A=h2*6.2832+life*2.2+seed;
+    vec3 up=vec3(cos(A)*R,.25+life*1.9,sin(A)*R),far=vec3(cos(A),0.,sin(A))*(1.2+2.6*h1)+vec3(0.,(fract(seed*23.)-.5)*1.4,0.);
+    float k=ease(bloom*1.3-.3);at=mix(far,up,k);c=mix(vec3(.8,.87,1.),mix(heart,petal,life*.6),k);size=mix(.007,.017,k);lit=mix(.4,sin(PI*life)*1.2,k);
+  }
+  at.y*=flip;gl_Position=cam*vec4(at,1.);float z=gl_Position.w,raw=size*px/z,big=max(raw,1.6);gl_PointSize=min(big,64.);
+  col=vec4(c,lit*min(1.,raw*raw/2.56+.1)*(.82+.18*sin(time*(1.+3.*seed)+seed*80.)));
+}`</i>;
+<i class="k">const</i> DOT = <i class="s">`precision mediump float;uniform float fade;varying vec4 col;void main(){float k=smoothstep(1.,0.,length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(mix(col.rgb,vec3(1.),k*k*k*.5)*col.a*k*k*fade,0.);}`</i>;
+<i class="k">const</i> SPACE = <i class="s">`precision highp float;uniform vec2 size,mid,look;uniform float time,wind,bloom,asp;uniform vec3 heart,petal,edge;varying vec2 u;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i&lt;5;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return v;}
+float star(vec2 p,float n,float r){vec2 g=p*n,i=floor(g);float h=hash(i);vec2 o=vec2(hash(i+3.1),hash(i+7.7))*.6-.3;return step(1.-r,h)*pow(smoothstep(.2,0.,length(fract(g)-.5-o)*(1.6-.7*fract(h*91.))),1.6)*(.65+.35*sin(time*(1.+3.*fract(h*37.))+h*70.));}
+void main(){
+  vec2 p=u*vec2(size.x/size.y,1.);float t=time*.012;
+  float a=fbm(p*1.1+vec2(t,2.)),b=fbm(p*1.7+a*1.6+vec2(5.,-t)),d=length((p-mid)*vec2(.8,1.));
+  vec3 c=vec3(.012,.013,.036)+edge*.34*pow(b,2.1)+petal*.3*pow(a*b*1.75,2.2);c*=1.-.45*wind;
+  c+=(vec3(.8,.88,1.)*(star(p,13.,.1)*.8+star(p+5.,31.,.14)*.5));
+  c+=mix(heart,petal,.35)*(.34*exp(-d*d*mix(9.,5.,wind))+.13*exp(-d*1.9))*mix(.85,.6+.5*bloom,wind);
+  // where this line of sight meets the water: slow rings spread from the flower
+  vec3 ray=normalize(vec3(p/2.25,-1.));float cp=cos(look.x),sp=sin(look.x);ray=vec3(ray.x,ray.y*cp+ray.z*sp*1.,-ray.y*sp+ray.z*cp);
+  if(ray.y&lt;-.02&amp;&amp;wind&gt;.3){vec3 from=vec3(0.,look.y*sp,look.y*cp);from.y-=mid.y;float k=-from.y/ray.y,R=length((from+ray*k).xz),calm=smoothstep(.3,1.,wind);
+    float ring=pow(.5+.5*sin(R*11.-time*.7),6.)*exp(-R*.62)*(.35+.65*noise((from+ray*k).xz*2.+time*.1));c+=mix(petal,edge,smoothstep(.6,2.6,R))*ring*.13*calm*bloom;c+=mix(heart,petal,.6)*.12*exp(-R*1.5)*calm*(.3+bloom);}
+  c*=1.-.35*smoothstep(.7,2.1,length(p));
+  gl_FragColor=vec4(c+(hash(gl_FragCoord.xy+fract(time))-.5)*.014,1.);
+}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> slowBloom(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, eye = [0, 0], want = [0, 0], spin = 0.4, clock = 0;
+  <i class="k">const</i> kit = glkit(el, (w, h) =&gt; { W = w; H = h; run?.refresh(); }), { gl } = kit, N = 40;
+  <i class="k">let</i> seed = 11; <i class="k">const</i> rnd = () =&gt; ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646, bell = () =&gt; (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  <i class="k">function</i> stars() {
+    <i class="k">const</i> a = [], b = [], add = (n, s, w, kind) =&gt; { a.push(n, s, w, kind); b.push(bell(), bell() * 0.35, bell(), rnd()); };
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; 46000; i++) { <i class="k">const</i> n = Math.floor(N * rnd() ** 0.75), r = rnd(); add(n, r &lt; 0.12 ? 0.93 + rnd() * 0.07 : rnd() ** 0.85, rnd() &lt; 0.24 ? (rnd() &lt; 0.5 ? -1 : 1) * (0.9 + rnd() * 0.1) : rnd() * 2 - 1, 0); <i class="k">if</i> (i % 8 === 0) add(rnd() * 40, rnd(), 0, 1); <i class="k">if</i> (i % 24 === 0) add(0, 0, 0, 2); }
+    <i class="k">return</i> { a: [4, <i class="k">new</i> Float32Array(a)], b: [4, <i class="k">new</i> Float32Array(b)] };
+  }
+  <i class="k">function</i> leaf() {
+    <i class="k">const</i> a = [], index = [], M = 30, K = 14;
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt;= M; i++) <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt;= K; j++) a.push(i / M, j / K * 2 - 1);
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; M; i++) <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt; K; j++) { <i class="k">const</i> q = i * (K + 1) + j; index.push(q, q + 1, q + K + 1, q + 1, q + K + 2, q + K + 1); }
+    <i class="k">return</i> [{ a: [2, <i class="k">new</i> Float32Array(a)] }, { index: <i class="k">new</i> Uint16Array(index) }];
+  }
+  <i class="k">const</i> art = gl &amp;&amp; { space: kit.program(<i class="s">'attribute vec2 a;varying vec2 u;void main(){u=a;gl_Position=vec4(a,0.,1.);}'</i>, SPACE), leaf: kit.program(LEAF, GLOW), stars: kit.program(STAR, DOT) };
+  <i class="k">const</i> made = gl &amp;&amp; { all: kit.shape({ a: [2, <i class="k">new</i> Float32Array([-1, -1, 3, -1, -1, 3])] }), leaf: kit.shape(...leaf()), stars: kit.shape(stars()) };
+  <i class="k">const</i> change = turning(el, () =&gt; o, { seconds: () =&gt; 17 / o.pace, changed: () =&gt; run.refresh() });
+  <i class="k">const</i> run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (!gl) <i class="k">return</i>;
+    kit.keepUp(dt);
+    <i class="k">const</i> p = change.step(dt), span = (a, b) =&gt; Math.min(1, Math.max(0, (p - a) / (b - a))), wind = span(0, 0.5), bloom = span(0.4, 1), e = p * p * (3 - 2 * p), mix = (a, b, k = e) =&gt; a + (b - a) * k, asp = W / H;
+    clock += dt * o.pace; spin += dt * 0.05 * o.pace; <i class="k">for</i> (<i class="k">const</i> i <i class="k">of</i> [0, 1]) eye[i] += (want[i] - eye[i]) * Math.min(1, dt * 2);
+    <i class="k">const</i> f = 2.25, small = Math.max(1, 1.2 / Math.max(asp, 0.42) ** 0.8), pitch = mix(0.62, 0.5) + eye[1] * 0.1, yaw = spin + eye[0] * 0.25, tall = Math.sin(Math.PI * Math.min(1, Math.max(0, p - 0.02) / 0.98) ** 0.72) ** 1.5, away = (mix(2.9, 2.75) + 0.95 * tall) * small, down = mix(0, -0.2) - 0.42 * tall;
+    <i class="k">const</i> cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw), near = 0.05, far = 40, z = (far + near) / (near - far), zz = 2 * far * near / (near - far);
+    <i class="k">const</i> rows = [[cy, 0, sy, 0], [sp * sy, cp, -sp * cy, down * cp], [-cp * sy, sp, cp * cy, down * sp - away]], cam = [0, 1, 2, 3].flatMap(c =&gt; [rows[0][c] * f / asp, rows[1][c] * f, rows[2][c] * z + (c === 3 ? zz : 0), -rows[2][c]]);
+    <i class="k">const</i> all = { cam, time: clock + 30, wind, bloom, px: gl.canvas.height * f / 2, heart: o.heart, petal: o.petal, edge: o.edge, flip: 1, fade: 1 };
+    gl.disable(gl.BLEND);
+    art.space.set({ ...all, size: [gl.canvas.width, gl.canvas.height], mid: [0, (down * cp + mix(0, 0.1)) * f / away], look: [pitch, away], asp }).draw(made.all);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    <i class="c">// Far petals first, so near ones cover them. The outer petals also lie under the inner ones.</i>
+    <i class="k">const</i> order = Array.<i class="k">from</i>({ length: N }, (_, n) =&gt; { <i class="k">const</i> A = n * 2.39996, reach = 0.2 + n / N * 0.8; <i class="k">return</i> [n, (-cp * sy * Math.cos(A) + cp * cy * Math.sin(A)) * reach]; }).sort((a, b) =&gt; a[1] - b[1]);
+    <i class="k">const</i> wet = Math.min(1, Math.max(0, wind * 2 - 1)) * 0.3;
+    <i class="k">if</i> (wet) { art.leaf.set({ ...all, flip: -1, fade: wet }); <i class="k">for</i> (<i class="k">const</i> [n] <i class="k">of</i> order) art.leaf.set({ n }).draw(made.leaf); }
+    art.leaf.set(all); <i class="k">for</i> (<i class="k">const</i> [n] <i class="k">of</i> order) art.leaf.set({ n }).draw(made.leaf);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    art.stars.set(all).draw(made.stars, gl.POINTS, Math.min(1, o.dust));
+  });
+  <i class="k">const</i> move = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; };
+  el.addEventListener(<i class="s">'pointermove'</i>, move);
+  kit.size();
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); },
+    destroy() { run.stop(); change.remove(); el.removeEventListener(<i class="s">'pointermove'</i>, move); kit.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// A small kit for drawing shapes with WebGL. Without WebGL, gl is null and el's own background shows.</i>
+<i class="k">function</i> glkit(el, onSize, { maxDpr = 1.5, antialias = false } = {}) {
+  <i class="k">let</i> sharp = 1, frames = 0, spent = 0;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; {
+    <i class="k">const</i> c = box.canvas; <i class="k">if</i> (sharp &lt; 1) { c.width = Math.round(c.width * sharp); c.height = Math.round(c.height * sharp); }
+    gl?.viewport(0, 0, c.width, c.height); onSize(w, h, dpr);
+  }, { maxDpr });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">const</i> many = gl?.getExtension(<i class="s">'ANGLE_instanced_arrays'</i>);
+  gl?.getExtension(<i class="s">'OES_standard_derivatives'</i>);
+  <i class="k">return</i> {
+    gl, size: box.size,
+    <i class="c">// Call it every frame. If the device can not keep up, the picture gets a little softer instead of slower.</i>
+    keepUp(dt) { <i class="k">if</i> (!dt || (spent += dt, ++frames &lt; 45)) <i class="k">return</i>; <i class="k">if</i> (spent / frames &gt; 0.021 &amp;&amp; sharp &gt; 0.5) { sharp *= 0.82; box.size(); } frames = spent = 0; },
+    <i class="c">// shape({ name: [numbers per point, data] }, { index, each }): `each` names the lists that move on once per copy, not once per point.</i>
+    shape(lists, { index, each = [] } = {}) {
+      <i class="k">const</i> put = (kind, data) =&gt; { <i class="k">const</i> b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); <i class="k">return</i> b; }, at = {};
+      <i class="k">for</i> (<i class="k">const</i> [name, [n, data]] <i class="k">of</i> Object.entries(lists)) at[name] = { n, buffer: put(gl.ARRAY_BUFFER, data), each: each.includes(name) ? 1 : 0, count: data.length / n };
+      <i class="k">const</i> [per] = Object.values(at).filter(a =&gt; !a.each), [copy] = Object.values(at).filter(a =&gt; a.each);
+      <i class="k">return</i> { at, index: index &amp;&amp; put(gl.ELEMENT_ARRAY_BUFFER, index), count: index ? index.length : per.count, copies: copy?.count };
+    },
+    program(vertex, fragment) {
+      <i class="k">const</i> pr = gl.createProgram(), places = {};
+      <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        <i class="k">const</i> s = gl.createShader(type);
+        gl.shaderSource(s, code); gl.compileShader(s);
+        <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+        gl.attachShader(pr, s);
+      }
+      gl.linkProgram(pr);
+      <i class="k">return</i> {
+        <i class="c">// Numbers, arrays, 4x4 grids and '#rrggbb' colors</i>
+        set(values) {
+          gl.useProgram(pr);
+          <i class="k">for</i> (<i class="k">const</i> [name, value] <i class="k">of</i> Object.entries(values)) {
+            <i class="k">const</i> place = places[name] ??= gl.getUniformLocation(pr, name), v = typeof value === <i class="s">'string'</i> ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+            <i class="k">if</i> (v.length === 16) gl.uniformMatrix4fv(place, false, v); <i class="k">else</i> gl[<i class="s">`uniform${v.length}f`</i>](place, ...v);
+          }
+          <i class="k">return</i> this;
+        },
+        draw(shape, mode = gl.TRIANGLES, share = 1) {
+          gl.useProgram(pr);
+          <i class="k">const</i> used = [];
+          <i class="k">for</i> (<i class="k">const</i> [name, a] <i class="k">of</i> Object.entries(shape.at)) {
+            <i class="k">const</i> place = gl.getAttribLocation(pr, name); <i class="k">if</i> (place &lt; 0) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, a.buffer); gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, a.n, gl.FLOAT, false, 0, 0);
+            many?.vertexAttribDivisorANGLE(place, a.each); used.push(place);
+          }
+          <i class="k">if</i> (shape.index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.index);
+          <i class="k">const</i> n = shape.copies ? shape.count : Math.floor(shape.count * share), copies = Math.floor(shape.copies * share);
+          <i class="k">if</i> (shape.copies) shape.index ? many?.drawElementsInstancedANGLE(mode, n, gl.UNSIGNED_SHORT, 0, copies) : many?.drawArraysInstancedANGLE(mode, 0, n, copies);
+          <i class="k">else</i> <i class="k">if</i> (shape.index) gl.drawElements(mode, n, gl.UNSIGNED_SHORT, 0); <i class="k">else</i> gl.drawArrays(mode, 0, n);
+          <i class="k">for</i> (<i class="k">const</i> place <i class="k">of</i> used) { many?.vertexAttribDivisorANGLE(place, 0); gl.disableVertexAttribArray(place); }
+        },
+      };
+    },
+    remove() { gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); },
+  };
+}
+
+<i class="c">// Carries a change from 0 to 1 and back. It happens by itself every few seconds, or when someone clicks.</i>
+<i class="c">// Or you decide: set `at` to a number from 0 to 1, for example how far the page is scrolled.</i>
+<i class="k">function</i> turning(el, read, { seconds = 5, still = 1, changed } = {}) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> p = 0, goal = 0, rest = 0, first = true, shown = still;
+  <i class="k">const</i> flip = () =&gt; { goal = 1 - goal; rest = 0; first = false; };
+  <i class="k">const</i> click = () =&gt; {
+    <i class="k">if</i> (calm.matches) shown = shown ? 0 : still; <i class="k">else</i> flip();
+    changed?.();
+  };
+  el.addEventListener(<i class="s">'click'</i>, click);
+  <i class="k">return</i> {
+    step(dt) {
+      <i class="k">const</i> { at, every } = read();
+      <i class="k">if</i> (typeof at === <i class="s">'number'</i>) <i class="k">return</i> p = Math.min(1, Math.max(0, at));
+      <i class="k">if</i> (!dt) <i class="k">return</i> shown;                                  <i class="c">// visitors who prefer less motion get a picture, and a click changes it</i>
+      <i class="k">if</i> (p !== goal) { <i class="k">const</i> way = dt / (typeof seconds === <i class="s">'function'</i> ? seconds() : seconds); p = goal &gt; p ? Math.min(goal, p + way) : Math.max(goal, p - way); }
+      <i class="k">else</i> <i class="k">if</i> (every &gt; 0 &amp;&amp; (rest += dt) &gt; (first ? Math.min(2.5, every) : every)) flip();
+      <i class="k">return</i> p;
+    },
+    remove() { el.removeEventListener(<i class="s">'click'</i>, click); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

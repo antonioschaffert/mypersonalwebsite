@@ -1,10 +1,60 @@
 // Everything the /effects/ pages know about each effect. The code itself is in effects/src/<slug>.js.
 // After editing, run: node scripts/build-effects.mjs && node scripts/build-blog.mjs
 //
-// controls: ['key', 'Label', min, max, step] is a slider, ['key', 'Label'] is a color, ['key', 'Label', true] is a switch.
+// controls: ['key', 'Label', min, max, step] is a slider, ['key', 'Label'] is a color, ['key', 'Label', true] is a switch,
+// ['key', 'Label', 'word'] is a short text.
 // preview: settings used only on the gallery tile. size: how big the sample text is, 1 being the largest.
 
 export default [
+  {
+    slug: 'neon-dogs', fn: 'neonDogs', name: 'Neon dogs', kind: 'background', wide: true, stage: ['#0a0720', '#ffffff'],
+    line: 'Two dogs pull a cord until it springs up as your word.',
+    about: 'Blue and Hacker each take one end of a rubber cord. They lean back, and on the third pull it jumps into the air and lights up. Then the rest of the pack runs in: a corgi, a poodle, a French bulldog, a dalmatian, a dachshund and a chihuahua, and they all use the word as a trampoline. Turn the pack up to seven and a husky joins. Sooner or later, Hacker lets go.',
+    note: 'Any word or number works, up to nine letters.',
+    tip: 'Type your own word. Click to make everyone jump, or run your cursor through the letters.',
+    search: 'Neon dogs background', keywords: 'dog dogs puppy golden retriever dachshund corgi poodle dalmatian bulldog husky chihuahua neon rope tug of war 2027 new year number word trampoline elastic rubber playful canvas',
+    controls: [['text', 'Your word', 'word'], ['pack', 'Dogs in the pack', 0, 7, 1], ['bounce', 'Bounce', 0.4, 1.6, 0.1], ['pace', 'Pace', 0.4, 2, 0.1], ['every', 'Extra seconds of play', 0, 20, 1], ['glow', 'Glow', 0, 2, 0.1], ['from', 'First color'], ['middle', 'Middle color'], ['to', 'Last color']],
+    preview: { every: 3, pace: 1.15 },
+  },
+  {
+    slug: 'gas-worlds', fn: 'gasWorlds', name: 'Gas worlds', kind: 'background', stage: ['#05050f', '#ffffff'],
+    line: 'Nine worlds of drifting gas around a small sun.',
+    about: 'Every world has its own bands of cloud. One has rings and two have moons. The near ones hurry and the far ones take their time, the way real orbits work. Click, and the sun sends out a wave: each orbit swings out and back like rubber.',
+    tip: 'Click to send a wave through the worlds. Move your cursor to look around.',
+    search: 'Planets orbiting background', keywords: 'space planets orbit solar system sun saturn rings moons nebula stars galaxy webgl shader 3d',
+    controls: [['worlds', 'Worlds', 1, 12, 1], ['pace', 'Pace', 0, 4, 0.1], ['tilt', 'Seen from', 0, 1, 0.02], ['distance', 'Distance', 0.3, 1.6, 0.02], ['cool', 'Cool color'], ['warm', 'Sun'], ['deep', 'Deep color']],
+    preview: {},
+  },
+  {
+    slug: 'milky-whale', fn: 'milkyWhale', name: 'Milky whale', kind: 'background', stage: ['#050716', '#ffffff'],
+    line: 'The Milky Way wakes up and swims off as a whale.',
+    about: 'At first it is only a clear night. Then the stars start to drift together, and the brightest part of the sky turns out to be the back of a whale. It swims slowly past, trailing stardust, and goes back to being the sky.',
+    note: 'To tie the change to scrolling, set at to a number from 0 to 1.',
+    tip: 'Click to wake it. Move your cursor to look around.',
+    search: 'Galaxy whale background', keywords: 'whale milky way galaxy stars night sky space ocean dream slow motion particles webgl shader magical',
+    controls: [['stars', 'Stars', 0.2, 1, 0.1], ['pace', 'Pace', 0.3, 2, 0.1], ['every', 'Seconds between', 2, 30, 1], ['skin', 'Whale'], ['nebula', 'Sky'], ['warm', 'Warm light']],
+    preview: { every: 2, pace: 1.3 },
+  },
+  {
+    slug: 'slow-bloom', fn: 'slowBloom', name: 'Slow bloom', kind: 'background', stage: ['#080512', '#ffffff'],
+    line: 'A galaxy that opens like a flower.',
+    about: 'The arms of a spinning galaxy lift, curl inward and become petals made of light. It opens over still water, very slowly, lets go of some pollen, and folds back into stars.',
+    note: 'To tie the change to scrolling, set at to a number from 0 to 1.',
+    tip: 'Click to open or close it. Move your cursor to look around.',
+    search: 'Galaxy flower background', keywords: 'flower lotus bloom galaxy stars petals light water reflection slow motion particles webgl magical romantic',
+    controls: [['dust', 'Dust', 0.2, 1, 0.1], ['pace', 'Pace', 0.3, 2, 0.1], ['every', 'Seconds between', 2, 30, 1], ['heart', 'Heart'], ['petal', 'Petals'], ['edge', 'Edges']],
+    preview: { every: 2, pace: 1.3 },
+  },
+  {
+    slug: 'night-flight', fn: 'nightFlight', name: 'Night flight', kind: 'background', stage: ['#04060f', '#ffffff'],
+    line: 'City lights from a plane window, until the city swims away.',
+    about: 'You are looking down at a city at night: streets, neighborhoods, a dark bay. Then the lights lift off the ground, gather into a glowing bell with long arms, and the whole city drifts past as a jellyfish.',
+    note: 'To tie the change to scrolling, set at to a number from 0 to 1.',
+    tip: 'Click to start the change. Move your cursor to look around.',
+    search: 'City lights background', keywords: 'city lights night airplane window streets jellyfish ocean glow slow motion particles webgl magical',
+    controls: [['lights', 'Lights', 0.2, 1, 0.1], ['pace', 'Pace', 0.3, 2, 0.1], ['every', 'Seconds between', 2, 30, 1], ['lamps', 'Street lamps'], ['glow', 'Glow'], ['heart', 'Heart']],
+    preview: { every: 2, pace: 1.3 },
+  },
   {
     slug: 'solar-wind', fn: 'solarWind', name: 'Solar wind', kind: 'background', wide: true, stage: ['#07060a', '#ffffff'],
     line: 'Blows light along the strands of any picture you give it.',

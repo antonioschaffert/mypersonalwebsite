@@ -40,7 +40,7 @@ if (page) {
   }
   const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   function write() {
-    const now = settings(), changed = [...Object.entries(JSON.parse(page.dataset.needs)), ...Object.entries(now).filter(([k, v]) => v !== defaults[k])].map(([k, v]) => `${k}: ${typeof v === 'string' ? `'${v}'` : v}`);
+    const now = settings(), changed = [...Object.entries(JSON.parse(page.dataset.needs)), ...Object.entries(now).filter(([k, v]) => v !== defaults[k])].map(([k, v]) => `${k}: ${typeof v === 'string' ? `'${v.replace(/['\\]/g, '\\$&')}'` : v}`);
     const options = changed.length ? `{ ${changed.join(', ')} }` : '', text = isText ? words.value.trim() || words.defaultValue : '';
     const Name = fn[0].toUpperCase() + fn.slice(1);
     const html = isText

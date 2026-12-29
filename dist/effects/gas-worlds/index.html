@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Gas worlds: Planets orbiting background | Tony Schaffert</title>
+  <meta name="description" content="Nine worlds of drifting gas around a small sun. Planets orbiting background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tonyschaffert.com/effects/gas-worlds/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gas worlds: Planets orbiting background">
+  <meta property="og:description" content="Nine worlds of drifting gas around a small sun. Planets orbiting background: free, in one JavaScript file with nothing to install. Adjust it and copy the code.">
+  <meta property="og:url" content="https://tonyschaffert.com/effects/gas-worlds/">
+  <meta property="og:site_name" content="Tony Schaffert">
+  <meta property="og:image" content="https://tonyschaffert.com/effects/gas-worlds/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/blogs/blog.css">
+  <link rel="stylesheet" href="/effects/effects.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Gas worlds","description":"Every world has its own bands of cloud. One has rings and two have moons. The near ones hurry and the far ones take their time, the way real orbits work. Click, and the sun sends out a wave: each orbit swings out and back like rubber.","url":"https://tonyschaffert.com/effects/gas-worlds/","programmingLanguage":"JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Tony Schaffert","url":"https://tonyschaffert.com/"}}</script>
+  <script src="/pages.js" defer></script>
+  <script src="/ts-logo.js" defer></script>
+  <script src="/blogs/blog.js" defer></script>
+  <script src="/effects/lab.js" type="module"></script>
+</head>
+<body data-copied="Copied" data-copy-failed="Select and copy" data-link-copied="Link copied">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tony Schaffert, home"><ts-logo class="brand-mark"><img src="/assets/ts-logo.svg" alt="" width="55" height="40"></ts-logo><span>tony<span class="brand-last">schaffert</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="/#work">My work</a><a href="/effects/">Effects</a><a href="/blogs/en/">Blog</a></nav>
+  </header>
+  <main id="main" class="fx-page" data-slug="gas-worlds" data-fn="gasWorlds" data-kind="background" data-start="{}" data-needs="{}">
+    <div class="fx-top">
+      <div class="stage" style="--stage:#05050f;--ink:#ffffff;--k:1;view-transition-name:fx-gas-worlds;view-transition-class:fx-stage"><div class="fx-back" id="fx" data-fx="gas-worlds"></div></div>
+      <div class="fx-panel">
+        <h1>Gas worlds</h1>
+        <p class="fx-line">Nine worlds of drifting gas around a small sun.</p>
+        <form class="fx-controls" aria-label="Adjust Gas worlds" autocomplete="off">
+          
+          <label class="ctl ctl-range" for="c-worlds"><span>Worlds</span><output for="c-worlds">9</output><input type="range" id="c-worlds" name="worlds" min="1" max="12" step="1" value="9"></label>
+          <label class="ctl ctl-range" for="c-pace"><span>Pace</span><output for="c-pace">1</output><input type="range" id="c-pace" name="pace" min="0" max="4" step="0.1" value="1"></label>
+          <label class="ctl ctl-range" for="c-tilt"><span>Seen from</span><output for="c-tilt">0.42</output><input type="range" id="c-tilt" name="tilt" min="0" max="1" step="0.02" value="0.42"></label>
+          <label class="ctl ctl-range" for="c-distance"><span>Distance</span><output for="c-distance">1</output><input type="range" id="c-distance" name="distance" min="0.3" max="1.6" step="0.02" value="1"></label>
+          <label class="ctl ctl-color" for="c-cool"><span>Cool color</span><input type="color" id="c-cool" name="cool" value="#5fb8ff"></label>
+          <label class="ctl ctl-color" for="c-warm"><span>Sun</span><input type="color" id="c-warm" name="warm" value="#ff9d6b"></label>
+          <label class="ctl ctl-color" for="c-deep"><span>Deep color</span><input type="color" id="c-deep" name="deep" value="#a06bff"></label>
+          <div class="fx-actions"><button class="button button-outline" type="button" data-replay hidden>Replay</button><button class="button button-outline" type="reset">Reset</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="fx-bar section-wrap"><a href="/effects/#backgrounds">All effects</a><span class="fx-step"><a href="/effects/neon-dogs/" rel="prev" aria-label="Previous: Neon dogs"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Neon dogs</span></a><a href="/effects/milky-whale/" rel="next" aria-label="Next: Milky whale"><span>Milky whale</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></span></div>
+    <section class="fx-about section-wrap"><p>Every world has its own bands of cloud. One has rings and two have moons. The near ones hurry and the far ones take their time, the way real orbits work. Click, and the sun sends out a wave: each orbit swings out and back like rubber.</p><p class="fx-tip">Click to send a wave through the worlds. Move your cursor to look around.</p></section>
+    <section class="fx-code section-wrap" aria-labelledby="code-title">
+      <h2 id="code-title">Take it</h2>
+      <ol class="fx-steps">
+        <li><h3>Get the file</h3><p>One file, 19.7 KB, no packages.</p><div class="post-actions"><a class="button button-white" href="/effects/gas-worlds/gas-worlds.js" download>Download gas-worlds.js <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button class="copy-btn" type="button" hidden data-copy="// Gas worlds, by Tony Schaffert. https://tonyschaffert.com/effects/gas-worlds/
+// A background in one file. Nothing to install.
+//
+//   import gasWorlds from './gas-worlds.js'
+//   const fx = gasWorlds(element, { /* any of the defaults below */ })
+//   fx.set({ ... })   fx.destroy()
+
+export const defaults = { worlds: 9, pace: 1, tilt: 0.42, distance: 1, turn: 0, cool: '#5fb8ff', warm: '#ff9d6b', deep: '#a06bff' };
+
+const SKY = `precision highp float;
+uniform float time;uniform vec3 cool,warm,deep;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float hash3(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
+float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return noise(p)*.52+noise(p*2.1+4.)*.27+noise(p*4.3+9.)*.14+noise(p*8.6+2.)*.07;}
+float soft(vec3 p){return noise(p)*.62+noise(p*2.3+4.)*.3+.04;}
+`;
+// Deep space: a river of colored gas with dark lanes through it. It is soft, so it is painted small and stretched.
+const GAS = SKY + `varying vec2 u;uniform vec2 lens;uniform mat4 back;void main(){vec3 d=normalize((back*vec4(u*lens,-1.,0.)).xyz);
+  float a=soft(d*2.3+vec3(0.,time*.006,2.)),b=fbm(d*3.9+a*2.2),river=exp(-pow(dot(d,normalize(vec3(.42,.86,-.28)))*2.1+(a-.5)*.9,2.));
+  vec3 rose=mix(deep,warm,.42)*vec3(1.15,.62,1.1),c=vec3(.004,.005,.02)+(deep*deep*2.1*pow(b,3.6)+cool*cool*1.9*pow(a,3.9)+rose*rose*2.3*pow(a*b*1.8,3.8))*(.3+.85*river);c*=mix(1.,smoothstep(.62,.36,soft(d*5.2+7.)),.55*river);
+  gl_FragColor=vec4(sqrt(c*1.05/(1.+c*.75)),river);}`;
+// The same sky at full size, with two sizes of stars on top
+const SPACE = SKY + `varying vec2 u;uniform vec2 lens;uniform mat4 back;uniform sampler2D gas;
+vec3 stars(vec3 d,float n,float rare,float size){vec3 g=d*n,i=floor(g);float h=hash3(i);if(h&lt;rare)return vec3(0.);return pow(smoothstep(size,0.,length(fract(g)-.5)),2.)*mix(vec3(.7,.84,1.),vec3(1.,.86,.74),fract(h*133.))*(.3+fract(h*57.))*(.75+.25*sin(time*(1.+3.*fract(h*91.))+h*80.));}
+void main(){vec3 d=normalize((back*vec4(u*lens,-1.,0.)).xyz);vec4 g=texture2D(gas,u*.5+.5);
+  gl_FragColor=vec4(g.rgb*g.rgb+stars(d,70.,.955,.4)*(.6+.6*g.a)+stars(d,150.,.93,.46)*(.12+.5*g.a)+(hash(gl_FragCoord.xy+fract(time))-.5)*.012,1.);}`;
+const BALL = `precision highp float;attribute vec3 a;uniform mat4 cam;uniform vec4 orb;uniform float squash;varying vec3 nor,at;void main(){vec3 q=a*vec3(1.-squash*.5,1.+squash,1.-squash*.5);nor=normalize(a/vec3(1.-squash*.5,1.+squash,1.-squash*.5));at=orb.xyz+q*orb.w;gl_Position=cam*vec4(at,1.);}`;
+// A world of gas: bands that drift and curl, a lit side, and a thin glowing edge of air
+const WORLD = SKY + `varying vec3 nor,at;uniform vec3 eye;uniform vec4 tint;uniform float kind;void main(){
+  vec3 n=normalize(nor),v=normalize(at-eye);float edge=1.-max(0.,dot(-v,n)),lean=.25*sin(kind*2.3),s=time*(.07+.05*fract(kind*.37));vec3 m=vec3(n.x*cos(lean)-n.y*sin(lean),n.x*sin(lean)+n.y*cos(lean),n.z),q=vec3(m.x*cos(s)-m.z*sin(s),m.y,m.x*sin(s)+m.z*cos(s));
+  if(kind&lt;.5){float h=fbm(q*4.+time*.12),g=fbm(q*9.-time*.1+h);vec3 c=mix(mix(warm,vec3(1.,.5,.16),.5)*.95,vec3(1.,.9,.66),smoothstep(.3,.68,h*.62+g*.42));gl_FragColor=vec4(mix(c,vec3(1.,.93,.74)*1.12,pow(1.-edge,2.2)*.62)+warm*.3*pow(edge,2.),1.);return;}
+  float a=fbm(q*vec3(1.1,2.6,1.1)+kind*7.),b=fbm(q*vec3(1.6,6.,1.6)+vec3(a*2.8,a*1.3,time*.012)+kind),fine=noise(q*vec3(5.,26.,5.)+a*7.);
+  vec3 land=mix(tint.rgb*.3,tint.rgb,smoothstep(.2,.6,b));land=mix(land,mix(tint.gbr,vec3(1.),.35),smoothstep(.42,.8,a)*.65);land=mix(land,vec3(1.),pow(smoothstep(.5,.9,b),2.)*.4);land*=.86+.28*fine;
+  float sun=dot(n,normalize(-at)),day=smoothstep(-.22,.8,sun);
+  gl_FragColor=vec4(land*(.23+.85*day)+mix(tint.rgb,vec3(1.),.3)*pow(edge,2.4)*(.55+.6*day)+tint.rgb*.22*pow(smoothstep(.6,.3,b),2.)*(1.-day),1.);}`;
+const HAZE = `precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec4 orb;uniform float wide;uniform vec2 lens;varying vec2 u;void main(){u=a;vec4 c=cam*vec4(orb.xyz,1.);c.xy+=a*orb.w*wide/lens;gl_Position=c;}`;
+const AURA = `precision highp float;uniform vec4 tint;uniform float lit;varying vec2 u;void main(){float d=length(u);gl_FragColor=vec4(tint.rgb*lit*pow(max(0.,1.-d),3.2),0.);}`;
+const PATH = `precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec3 orbit;uniform float now;varying float k;void main(){float th=a.x*6.2831853;k=pow(fract((th-now)/6.2831853),5.);gl_Position=cam*vec4(cos(th)*orbit.x,sin(th+orbit.y)*orbit.z*orbit.x,sin(th)*orbit.x,1.);}`;
+const LINE = `precision mediump float;uniform vec4 tint;uniform float lit;varying float k;void main(){gl_FragColor=vec4(tint.rgb*lit*(.08+.8*k),0.);}`;
+const DISC = `precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec4 orb;varying vec2 u;varying vec3 at;void main(){u=a;at=orb.xyz+(a.x*vec3(.93,.34,.1)+a.y*vec3(-.12,.0,.99))*orb.w*2.35;gl_Position=cam*vec4(at,1.);}`;
+const RINGS = `precision highp float;uniform vec4 tint,orb;varying vec2 u;varying vec3 at;float h(float n){return fract(sin(n*12.9898)*43758.5453);}void main(){float r=length(u),n=r*46.,b=mix(h(floor(n)),h(floor(n)+1.),smoothstep(0.,1.,fract(n)));float on=smoothstep(.55,.58,r)*smoothstep(1.,.97,r)*(1.-.85*smoothstep(.012,.0,abs(r-.82)));
+  vec3 s=normalize(-at),c=at-orb.xyz;float t=dot(c,s),dark=smoothstep(.0,-.25*orb.w,t)*smoothstep(1.08*orb.w,.8*orb.w,length(c-s*t));float al=on*(.25+.6*b);gl_FragColor=vec4(mix(tint.rgb,vec3(1.),.45)*(.45+.6*b)*(1.-.72*dark),1.)*al;}`;
+const DUST = `precision highp float;attribute vec4 a;uniform mat4 cam;uniform float time,px;uniform vec3 cool,warm;varying vec4 col;void main(){
+  float R=1.92+.42*a.y+.3*a.y*a.y,th=a.x*6.2831853+time*.07/(.6+a.y);vec3 p=vec3(cos(th)*R,(a.z-.5)*.13+.07*sin(th*2.),sin(th)*R);gl_Position=cam*vec4(p,1.);float raw=(.006+.017*pow(a.w,6.))*px/gl_Position.w,big=clamp(raw,1.6,26.);gl_PointSize=big;
+  col=vec4(mix(mix(cool,vec3(1.),.6),mix(warm,vec3(1.),.4),step(.55,a.y)),min(1.,raw*raw/2.56+.15)*(.55+.45*sin(time*(1.+3.*a.w)+a.w*90.)));}`;
+const DOT = `precision mediump float;varying vec4 col;void main(){float k=smoothstep(1.,0.,length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(mix(col.rgb,vec3(1.),k*k*.5)*col.a*k*k,0.);}`;
+
+export default function gasWorlds(el, options) {
+  let o = { ...defaults, ...options }, W = 1, H = 1, eye = [0, 0], want = [0, 0], clock = 0, waves = [], run;
+  const kit = glkit(el, (w, h) =&gt; { W = w; H = h; run?.refresh(); }, { antialias: true, maxDpr: 1.5 }), { gl } = kit, TAU = Math.PI * 2;
+  const mix = (a, b, t) =&gt; a + (b - a) * t, rnd = n =&gt; { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  const rgb = v =&gt; [1, 3, 5].map(i =&gt; parseInt(v.slice(i, i + 2), 16) / 255), blend = (a, b, t) =&gt; rgb(a).map((v, i) =&gt; mix(v, rgb(b)[i], t));
+  function globe(M, K) {
+    const a = [], index = []; for (let i = 0; i &lt;= M; i++) for (let j = 0; j &lt;= K; j++) a.push(Math.cos(i / M * TAU) * Math.sin(j / K * Math.PI), Math.cos(j / K * Math.PI), Math.sin(i / M * TAU) * Math.sin(j / K * Math.PI));
+    for (let i = 0; i &lt; M; i++) for (let j = 0; j &lt; K; j++) { const q = i * (K + 1) + j; index.push(q, q + 1, q + K + 1, q + 1, q + K + 2, q + K + 1); } return [{ a: [3, new Float32Array(a)] }, { index: new Uint16Array(index) }];
+  }
+  const FULL = 'attribute vec2 a;varying vec2 u;void main(){u=a;gl_Position=vec4(a,0.,1.);}', art = gl &amp;&amp; { gas: kit.program(FULL, GAS), space: kit.program(FULL, SPACE), ball: kit.program(BALL, WORLD), haze: kit.program(HAZE, AURA), path: kit.program(PATH, LINE), disc: kit.program(DISC, RINGS), dust: kit.program(DUST, DOT) };
+  const made = gl &amp;&amp; { all: kit.shape({ a: [2, new Float32Array([-1, -1, 3, -1, -1, 3])] }), square: kit.shape({ a: [2, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1])] }), ball: kit.shape(...globe(56, 36)), ring: kit.shape({ a: [2, new Float32Array(Array.from({ length: 220 }, (_, i) =&gt; [i / 220, 0]).flat())] }), dust: kit.shape({ a: [4, new Float32Array(Array.from({ length: 1800 }, (_, i) =&gt; [rnd(i + 0.1), rnd(i + 0.37), rnd(i + 0.71), rnd(i + 0.93)]).flat())] }) };
+  const small = gl &amp;&amp; { w: 0, h: 0, picture: gl.createTexture(), frame: gl.createFramebuffer() };
+  function gas(values) {
+    const c = gl.canvas, w = Math.max(2, Math.round(c.width / 3)), h = Math.max(2, Math.round(c.height / 3));
+    if (w !== small.w || h !== small.h) {
+      small.w = w; small.h = h; gl.bindTexture(gl.TEXTURE_2D, small.picture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const [k, v] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, small.frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, small.picture, 0);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, small.frame); gl.viewport(0, 0, w, h); art.gas.set(values).draw(made.all);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); gl.bindTexture(gl.TEXTURE_2D, small.picture);
+  }
+  // Every orbit sits on a spring. A click sends a wave outward from the sun, and each world rides it and swings back.
+  const spring = Array.from({ length: 16 }, () =&gt; ({ x: 0, v: 0 }));
+  run = loop(el, (t, dt) =&gt; {
+    if (!gl) return; kit.keepUp(dt); clock += dt * o.pace; for (const i of [0, 1]) eye[i] += (want[i] - eye[i]) * Math.min(1, dt * 1.8);
+    const n = Math.round(Math.min(12, o.worlds)), asp = W / H, f = 2.25, tall = Math.min(1, Math.max(0, (1.05 - asp) / 0.45)), path = i =&gt; 0.44 + (1.3 - 0.12 * tall) * (i - 0.4) / Math.max(5, n) + 0.03 * Math.sin(i * 7);
+    waves = waves.filter(w =&gt; { const was = w.r; w.r += dt * 1.9; spring.forEach((s, i) =&gt; { const at = i ? path(i) : 0; if (at &gt;= was &amp;&amp; at &lt; w.r) s.v += 2.1; }); return w.r &lt; 3; });
+    for (const s of spring) { s.v += (-s.x * 46 - s.v * 2.6) * dt; s.x += s.v * dt; }
+    const yaw = eye[0] * 0.3 + clock * 0.03 + o.turn, pitch = mix(0.06, 1.2, Math.min(1, Math.max(0, o.tilt + 0.14 * tall))) + eye[1] * 0.1, away = Math.max(3.5, (1.95 - 0.26 * tall) * f / Math.max(asp, 0.4)) * o.distance, cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw), near = 0.02, far = 60, z = (far + near) / (near - far), zz = 2 * far * near / (near - far);
+    const rows = [[cy, 0, sy, 0], [sp * sy, cp, -sp * cy, 0], [-cp * sy, sp, cp * cy, -away]], cam = [0, 1, 2, 3].flatMap(c =&gt; [rows[0][c] * f / asp, rows[1][c] * f, rows[2][c] * z + (c === 3 ? zz : 0), -rows[2][c]]), from = [0, 1, 2].map(i =&gt; -rows[2][i] * rows[2][3]), back = [rows[0][0], rows[1][0], rows[2][0], 0, rows[0][1], rows[1][1], rows[2][1], 0, rows[0][2], rows[1][2], rows[2][2], 0, 0, 0, 0, 1];
+    const base = { time: clock + 30, cool: o.cool, warm: o.warm, deep: o.deep, cam, eye: from, lens: [asp / f, 1 / f] }, big = 1 + 0.32 * tall;
+    const things = [{ at: [0, 0, 0], r: 0.2 * (1 + spring[0].x * 0.5), tint: blend(o.warm, '#ffe9b8', 0.45), kind: 0, squash: spring[0].v * 0.03 }];
+    for (let i = 1; i &lt;= n; i++) {
+      const s = spring[i], orbit = path(i) * (1 + s.x * 0.9), a = i * 2.4 + 0.6 + clock * 0.2 / path(i) ** 1.5, sway = i * 1.7, at = [Math.cos(a) * orbit, Math.sin(a + sway) * 0.07 * orbit, Math.sin(a) * orbit], r = (0.055 + 0.1 * rnd(i * 3.3) ** 1.3 + 0.014 * path(i)) * big;
+      const tint = blend(...[[o.cool, '#ffffff', 0.1], [o.deep, o.cool, 0.25], [o.warm, '#ffd9b0', 0.3], [o.cool, '#1fe0c0', 0.5], [o.deep, o.warm, 0.5]][i % 5]);
+      things.push({ at, r, tint, kind: i, squash: Math.max(-0.3, Math.min(0.3, s.v * 0.09)), orbit: [orbit, sway, 0.07], angle: a, ringed: i % 6 === 5 });
+      if (i % 4 === 3) for (const m of [0, 1]) { const b = clock * (0.9 - m * 0.3) + m * 2.5 + i, R = r * (1.75 + m * 0.6); things.push({ at: [at[0] + Math.cos(b) * R, at[1] + Math.sin(b) * R * 0.3, at[2] + Math.sin(b) * R], r: r * (0.17 - m * 0.05), tint: blend('#cfd6e6', o.warm, 0.2), kind: i + 0.4 + m * 0.2, squash: 0 }); }
+    }
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true); gas({ ...base, back }); gl.clear(gl.DEPTH_BUFFER_BIT); art.space.set({ ...base, back }).draw(made.all);
+    gl.enable(gl.DEPTH_TEST); for (const q of things) art.ball.set({ ...base, orb: [...q.at, q.r], tint: [...q.tint, 1], kind: q.kind, squash: q.squash }).draw(made.ball);
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); for (const q of things) if (q.ringed) art.disc.set({ cam, orb: [...q.at, q.r], tint: [...q.tint, 1] }).draw(made.square);
+    gl.blendFunc(gl.ONE, gl.ONE); for (const q of things) if (!(q.kind % 1)) { if (q.orbit) art.path.set({ cam, orbit: q.orbit, now: q.angle, tint: [...q.tint, 1], lit: 0.75 }).draw(made.ring, gl.LINE_LOOP); art.haze.set({ cam, lens: base.lens, orb: [...q.at, q.r], tint: [...q.tint, 1], wide: q.kind ? 2.6 : 6.5 + 2 * Math.min(1, o.distance), lit: (q.kind ? 0.2 : 0.72 + spring[0].x) * (0.45 + 0.55 * Math.min(1, o.distance)) }).draw(made.square); }
+    art.dust.set({ ...base, px: gl.canvas.height * f / 2 }).draw(made.dust, gl.POINTS); gl.depthMask(true);
+  });
+  const move = e =&gt; { const b = el.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; }, wave = () =&gt; { waves.push({ r: -0.01 }); };
+  el.addEventListener('pointermove', move); el.addEventListener('click', wave); kit.size();
+  return {
+    set(more) { o = { ...o, ...more }; run.refresh(); }, replay: wave,
+    destroy() { run.stop(); el.removeEventListener('pointermove', move); el.removeEventListener('click', wave); kit.remove(); },
+  };
+}
+
+// Calls draw(seconds, delta) while el is on screen, and stops when it is not.
+// Visitors who prefer reduced motion get one still frame.
+function loop(el, draw, stillAt = 3) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0, last = 0, t = 0, seen = false;
+  const frame = now =&gt; {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  const run = () =&gt; {
+    cancelAnimationFrame(raf);
+    if (!seen) return;
+    if (calm.matches) return draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const watch = new IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener('change', run);
+  return {
+    refresh() { if (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener('change', run); },
+  };
+}
+
+// Puts a canvas behind el's content and keeps it sharp when the size changes.
+// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.
+let hosts;
+function fill(el, onSize, { maxDpr = 2, css = 'inset:0;width:100%;height:100%;z-index:-1' } = {}) {
+  const canvas = document.createElement('canvas');
+  if (!hosts) {
+    hosts = new CSSStyleSheet();
+    hosts.replaceSync(':where([data-fx-host]){position:relative;isolation:isolate}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = '';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = `position:absolute;display:block;pointer-events:none;${css}`;
+  el.prepend(canvas);
+  const size = () =&gt; {
+    const dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  const watch = new ResizeObserver(size);
+  watch.observe(canvas);
+  return { canvas, size, remove() { watch.disconnect(); canvas.remove(); if (!el.querySelector(':scope &gt; canvas')) delete el.dataset.fxHost; } };
+}
+
+// A small kit for drawing shapes with WebGL. Without WebGL, gl is null and el's own background shows.
+function glkit(el, onSize, { maxDpr = 1.5, antialias = false } = {}) {
+  let sharp = 1, frames = 0, spent = 0;
+  const box = fill(el, (w, h, dpr) =&gt; {
+    const c = box.canvas; if (sharp &lt; 1) { c.width = Math.round(c.width * sharp); c.height = Math.round(c.height * sharp); }
+    gl?.viewport(0, 0, c.width, c.height); onSize(w, h, dpr);
+  }, { maxDpr });
+  const gl = box.canvas.getContext('webgl', { antialias, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const many = gl?.getExtension('ANGLE_instanced_arrays');
+  gl?.getExtension('OES_standard_derivatives');
+  return {
+    gl, size: box.size,
+    // Call it every frame. If the device can not keep up, the picture gets a little softer instead of slower.
+    keepUp(dt) { if (!dt || (spent += dt, ++frames &lt; 45)) return; if (spent / frames &gt; 0.021 &amp;&amp; sharp &gt; 0.5) { sharp *= 0.82; box.size(); } frames = spent = 0; },
+    // shape({ name: [numbers per point, data] }, { index, each }): `each` names the lists that move on once per copy, not once per point.
+    shape(lists, { index, each = [] } = {}) {
+      const put = (kind, data) =&gt; { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; }, at = {};
+      for (const [name, [n, data]] of Object.entries(lists)) at[name] = { n, buffer: put(gl.ARRAY_BUFFER, data), each: each.includes(name) ? 1 : 0, count: data.length / n };
+      const [per] = Object.values(at).filter(a =&gt; !a.each), [copy] = Object.values(at).filter(a =&gt; a.each);
+      return { at, index: index &amp;&amp; put(gl.ELEMENT_ARRAY_BUFFER, index), count: index ? index.length : per.count, copies: copy?.count };
+    },
+    program(vertex, fragment) {
+      const pr = gl.createProgram(), places = {};
+      for (const [type, code] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, code); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+        gl.attachShader(pr, s);
+      }
+      gl.linkProgram(pr);
+      return {
+        // Numbers, arrays, 4x4 grids and '#rrggbb' colors
+        set(values) {
+          gl.useProgram(pr);
+          for (const [name, value] of Object.entries(values)) {
+            const place = places[name] ??= gl.getUniformLocation(pr, name), v = typeof value === 'string' ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+            if (v.length === 16) gl.uniformMatrix4fv(place, false, v); else gl[`uniform${v.length}f`](place, ...v);
+          }
+          return this;
+        },
+        draw(shape, mode = gl.TRIANGLES, share = 1) {
+          gl.useProgram(pr);
+          const used = [];
+          for (const [name, a] of Object.entries(shape.at)) {
+            const place = gl.getAttribLocation(pr, name); if (place &lt; 0) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, a.buffer); gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, a.n, gl.FLOAT, false, 0, 0);
+            many?.vertexAttribDivisorANGLE(place, a.each); used.push(place);
+          }
+          if (shape.index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.index);
+          const n = shape.copies ? shape.count : Math.floor(shape.count * share), copies = Math.floor(shape.copies * share);
+          if (shape.copies) shape.index ? many?.drawElementsInstancedANGLE(mode, n, gl.UNSIGNED_SHORT, 0, copies) : many?.drawArraysInstancedANGLE(mode, 0, n, copies);
+          else if (shape.index) gl.drawElements(mode, n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(mode, 0, n);
+          for (const place of used) { many?.vertexAttribDivisorANGLE(place, 0); gl.disableVertexAttribArray(place); }
+        },
+      };
+    },
+    remove() { gl?.getExtension('WEBGL_lose_context')?.loseContext(); box.remove(); },
+  };
+}
+" aria-label="Copy the whole file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy the file</span></button></div></li>
+        <li><h3>Use it</h3><p>This already has your settings from above.</p>
+          <div class="fx-tabs" role="tablist" aria-label="Framework"><button type="button" role="tab" id="tab-html" aria-controls="use" aria-selected="true">HTML</button><button type="button" role="tab" id="tab-react" aria-controls="use" aria-selected="false" tabindex="-1">React</button></div>
+          <div class="fx-use" id="use" role="tabpanel" aria-labelledby="tab-html"><pre><code id="use-code"></code></pre><button class="copy-btn" type="button" hidden data-copy="" id="use-copy" aria-label="Copy this code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div></li>
+      </ol>
+      <p class="share-line"><span>On your phone? Send this page to where your code lives.</span> <button class="share-btn" type="button" hidden data-share data-share-title="Gas worlds"><span>Send this page</span> <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></p>
+      <details class="fx-source"><summary>Read the code</summary><pre tabindex="0"><code><i class="c">// Gas worlds, by Tony Schaffert. https://tonyschaffert.com/effects/gas-worlds/</i>
+<i class="c">// A background in one file. Nothing to install.</i>
+<i class="c">//</i>
+<i class="c">//   import gasWorlds from './gas-worlds.js'</i>
+<i class="c">//   const fx = gasWorlds(element, { /* any of the defaults below */ })</i>
+<i class="c">//   fx.set({ ... })   fx.destroy()</i>
+
+<i class="k">export</i> <i class="k">const</i> defaults = { worlds: 9, pace: 1, tilt: 0.42, distance: 1, turn: 0, cool: <i class="s">'#5fb8ff'</i>, warm: <i class="s">'#ff9d6b'</i>, deep: <i class="s">'#a06bff'</i> };
+
+<i class="k">const</i> SKY = <i class="s">`precision highp float;
+uniform float time;uniform vec3 cool,warm,deep;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float hash3(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
+float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return noise(p)*.52+noise(p*2.1+4.)*.27+noise(p*4.3+9.)*.14+noise(p*8.6+2.)*.07;}
+float soft(vec3 p){return noise(p)*.62+noise(p*2.3+4.)*.3+.04;}
+`</i>;
+<i class="c">// Deep space: a river of colored gas with dark lanes through it. It is soft, so it is painted small and stretched.</i>
+<i class="k">const</i> GAS = SKY + <i class="s">`varying vec2 u;uniform vec2 lens;uniform mat4 back;void main(){vec3 d=normalize((back*vec4(u*lens,-1.,0.)).xyz);
+  float a=soft(d*2.3+vec3(0.,time*.006,2.)),b=fbm(d*3.9+a*2.2),river=exp(-pow(dot(d,normalize(vec3(.42,.86,-.28)))*2.1+(a-.5)*.9,2.));
+  vec3 rose=mix(deep,warm,.42)*vec3(1.15,.62,1.1),c=vec3(.004,.005,.02)+(deep*deep*2.1*pow(b,3.6)+cool*cool*1.9*pow(a,3.9)+rose*rose*2.3*pow(a*b*1.8,3.8))*(.3+.85*river);c*=mix(1.,smoothstep(.62,.36,soft(d*5.2+7.)),.55*river);
+  gl_FragColor=vec4(sqrt(c*1.05/(1.+c*.75)),river);}`</i>;
+<i class="c">// The same sky at full size, with two sizes of stars on top</i>
+<i class="k">const</i> SPACE = SKY + <i class="s">`varying vec2 u;uniform vec2 lens;uniform mat4 back;uniform sampler2D gas;
+vec3 stars(vec3 d,float n,float rare,float size){vec3 g=d*n,i=floor(g);float h=hash3(i);if(h&lt;rare)return vec3(0.);return pow(smoothstep(size,0.,length(fract(g)-.5)),2.)*mix(vec3(.7,.84,1.),vec3(1.,.86,.74),fract(h*133.))*(.3+fract(h*57.))*(.75+.25*sin(time*(1.+3.*fract(h*91.))+h*80.));}
+void main(){vec3 d=normalize((back*vec4(u*lens,-1.,0.)).xyz);vec4 g=texture2D(gas,u*.5+.5);
+  gl_FragColor=vec4(g.rgb*g.rgb+stars(d,70.,.955,.4)*(.6+.6*g.a)+stars(d,150.,.93,.46)*(.12+.5*g.a)+(hash(gl_FragCoord.xy+fract(time))-.5)*.012,1.);}`</i>;
+<i class="k">const</i> BALL = <i class="s">`precision highp float;attribute vec3 a;uniform mat4 cam;uniform vec4 orb;uniform float squash;varying vec3 nor,at;void main(){vec3 q=a*vec3(1.-squash*.5,1.+squash,1.-squash*.5);nor=normalize(a/vec3(1.-squash*.5,1.+squash,1.-squash*.5));at=orb.xyz+q*orb.w;gl_Position=cam*vec4(at,1.);}`</i>;
+<i class="c">// A world of gas: bands that drift and curl, a lit side, and a thin glowing edge of air</i>
+<i class="k">const</i> WORLD = SKY + <i class="s">`varying vec3 nor,at;uniform vec3 eye;uniform vec4 tint;uniform float kind;void main(){
+  vec3 n=normalize(nor),v=normalize(at-eye);float edge=1.-max(0.,dot(-v,n)),lean=.25*sin(kind*2.3),s=time*(.07+.05*fract(kind*.37));vec3 m=vec3(n.x*cos(lean)-n.y*sin(lean),n.x*sin(lean)+n.y*cos(lean),n.z),q=vec3(m.x*cos(s)-m.z*sin(s),m.y,m.x*sin(s)+m.z*cos(s));
+  if(kind&lt;.5){float h=fbm(q*4.+time*.12),g=fbm(q*9.-time*.1+h);vec3 c=mix(mix(warm,vec3(1.,.5,.16),.5)*.95,vec3(1.,.9,.66),smoothstep(.3,.68,h*.62+g*.42));gl_FragColor=vec4(mix(c,vec3(1.,.93,.74)*1.12,pow(1.-edge,2.2)*.62)+warm*.3*pow(edge,2.),1.);return;}
+  float a=fbm(q*vec3(1.1,2.6,1.1)+kind*7.),b=fbm(q*vec3(1.6,6.,1.6)+vec3(a*2.8,a*1.3,time*.012)+kind),fine=noise(q*vec3(5.,26.,5.)+a*7.);
+  vec3 land=mix(tint.rgb*.3,tint.rgb,smoothstep(.2,.6,b));land=mix(land,mix(tint.gbr,vec3(1.),.35),smoothstep(.42,.8,a)*.65);land=mix(land,vec3(1.),pow(smoothstep(.5,.9,b),2.)*.4);land*=.86+.28*fine;
+  float sun=dot(n,normalize(-at)),day=smoothstep(-.22,.8,sun);
+  gl_FragColor=vec4(land*(.23+.85*day)+mix(tint.rgb,vec3(1.),.3)*pow(edge,2.4)*(.55+.6*day)+tint.rgb*.22*pow(smoothstep(.6,.3,b),2.)*(1.-day),1.);}`</i>;
+<i class="k">const</i> HAZE = <i class="s">`precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec4 orb;uniform float wide;uniform vec2 lens;varying vec2 u;void main(){u=a;vec4 c=cam*vec4(orb.xyz,1.);c.xy+=a*orb.w*wide/lens;gl_Position=c;}`</i>;
+<i class="k">const</i> AURA = <i class="s">`precision highp float;uniform vec4 tint;uniform float lit;varying vec2 u;void main(){float d=length(u);gl_FragColor=vec4(tint.rgb*lit*pow(max(0.,1.-d),3.2),0.);}`</i>;
+<i class="k">const</i> PATH = <i class="s">`precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec3 orbit;uniform float now;varying float k;void main(){float th=a.x*6.2831853;k=pow(fract((th-now)/6.2831853),5.);gl_Position=cam*vec4(cos(th)*orbit.x,sin(th+orbit.y)*orbit.z*orbit.x,sin(th)*orbit.x,1.);}`</i>;
+<i class="k">const</i> LINE = <i class="s">`precision mediump float;uniform vec4 tint;uniform float lit;varying float k;void main(){gl_FragColor=vec4(tint.rgb*lit*(.08+.8*k),0.);}`</i>;
+<i class="k">const</i> DISC = <i class="s">`precision highp float;attribute vec2 a;uniform mat4 cam;uniform vec4 orb;varying vec2 u;varying vec3 at;void main(){u=a;at=orb.xyz+(a.x*vec3(.93,.34,.1)+a.y*vec3(-.12,.0,.99))*orb.w*2.35;gl_Position=cam*vec4(at,1.);}`</i>;
+<i class="k">const</i> RINGS = <i class="s">`precision highp float;uniform vec4 tint,orb;varying vec2 u;varying vec3 at;float h(float n){return fract(sin(n*12.9898)*43758.5453);}void main(){float r=length(u),n=r*46.,b=mix(h(floor(n)),h(floor(n)+1.),smoothstep(0.,1.,fract(n)));float on=smoothstep(.55,.58,r)*smoothstep(1.,.97,r)*(1.-.85*smoothstep(.012,.0,abs(r-.82)));
+  vec3 s=normalize(-at),c=at-orb.xyz;float t=dot(c,s),dark=smoothstep(.0,-.25*orb.w,t)*smoothstep(1.08*orb.w,.8*orb.w,length(c-s*t));float al=on*(.25+.6*b);gl_FragColor=vec4(mix(tint.rgb,vec3(1.),.45)*(.45+.6*b)*(1.-.72*dark),1.)*al;}`</i>;
+<i class="k">const</i> DUST = <i class="s">`precision highp float;attribute vec4 a;uniform mat4 cam;uniform float time,px;uniform vec3 cool,warm;varying vec4 col;void main(){
+  float R=1.92+.42*a.y+.3*a.y*a.y,th=a.x*6.2831853+time*.07/(.6+a.y);vec3 p=vec3(cos(th)*R,(a.z-.5)*.13+.07*sin(th*2.),sin(th)*R);gl_Position=cam*vec4(p,1.);float raw=(.006+.017*pow(a.w,6.))*px/gl_Position.w,big=clamp(raw,1.6,26.);gl_PointSize=big;
+  col=vec4(mix(mix(cool,vec3(1.),.6),mix(warm,vec3(1.),.4),step(.55,a.y)),min(1.,raw*raw/2.56+.15)*(.55+.45*sin(time*(1.+3.*a.w)+a.w*90.)));}`</i>;
+<i class="k">const</i> DOT = <i class="s">`precision mediump float;varying vec4 col;void main(){float k=smoothstep(1.,0.,length(gl_PointCoord-.5)*2.);gl_FragColor=vec4(mix(col.rgb,vec3(1.),k*k*.5)*col.a*k*k,0.);}`</i>;
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> gasWorlds(el, options) {
+  <i class="k">let</i> o = { ...defaults, ...options }, W = 1, H = 1, eye = [0, 0], want = [0, 0], clock = 0, waves = [], run;
+  <i class="k">const</i> kit = glkit(el, (w, h) =&gt; { W = w; H = h; run?.refresh(); }, { antialias: true, maxDpr: 1.5 }), { gl } = kit, TAU = Math.PI * 2;
+  <i class="k">const</i> mix = (a, b, t) =&gt; a + (b - a) * t, rnd = n =&gt; { <i class="k">const</i> v = Math.sin(n * 12.9898) * 43758.5453; <i class="k">return</i> v - Math.floor(v); };
+  <i class="k">const</i> rgb = v =&gt; [1, 3, 5].map(i =&gt; parseInt(v.slice(i, i + 2), 16) / 255), blend = (a, b, t) =&gt; rgb(a).map((v, i) =&gt; mix(v, rgb(b)[i], t));
+  <i class="k">function</i> globe(M, K) {
+    <i class="k">const</i> a = [], index = []; <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt;= M; i++) <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt;= K; j++) a.push(Math.cos(i / M * TAU) * Math.sin(j / K * Math.PI), Math.cos(j / K * Math.PI), Math.sin(i / M * TAU) * Math.sin(j / K * Math.PI));
+    <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; M; i++) <i class="k">for</i> (<i class="k">let</i> j = 0; j &lt; K; j++) { <i class="k">const</i> q = i * (K + 1) + j; index.push(q, q + 1, q + K + 1, q + 1, q + K + 2, q + K + 1); } <i class="k">return</i> [{ a: [3, <i class="k">new</i> Float32Array(a)] }, { index: <i class="k">new</i> Uint16Array(index) }];
+  }
+  <i class="k">const</i> FULL = <i class="s">'attribute vec2 a;varying vec2 u;void main(){u=a;gl_Position=vec4(a,0.,1.);}'</i>, art = gl &amp;&amp; { gas: kit.program(FULL, GAS), space: kit.program(FULL, SPACE), ball: kit.program(BALL, WORLD), haze: kit.program(HAZE, AURA), path: kit.program(PATH, LINE), disc: kit.program(DISC, RINGS), dust: kit.program(DUST, DOT) };
+  <i class="k">const</i> made = gl &amp;&amp; { all: kit.shape({ a: [2, <i class="k">new</i> Float32Array([-1, -1, 3, -1, -1, 3])] }), square: kit.shape({ a: [2, <i class="k">new</i> Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1])] }), ball: kit.shape(...globe(56, 36)), ring: kit.shape({ a: [2, <i class="k">new</i> Float32Array(Array.<i class="k">from</i>({ length: 220 }, (_, i) =&gt; [i / 220, 0]).flat())] }), dust: kit.shape({ a: [4, <i class="k">new</i> Float32Array(Array.<i class="k">from</i>({ length: 1800 }, (_, i) =&gt; [rnd(i + 0.1), rnd(i + 0.37), rnd(i + 0.71), rnd(i + 0.93)]).flat())] }) };
+  <i class="k">const</i> small = gl &amp;&amp; { w: 0, h: 0, picture: gl.createTexture(), frame: gl.createFramebuffer() };
+  <i class="k">function</i> gas(values) {
+    <i class="k">const</i> c = gl.canvas, w = Math.max(2, Math.round(c.width / 3)), h = Math.max(2, Math.round(c.height / 3));
+    <i class="k">if</i> (w !== small.w || h !== small.h) {
+      small.w = w; small.h = h; gl.bindTexture(gl.TEXTURE_2D, small.picture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> [[<i class="s">'WRAP_S'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'WRAP_T'</i>, <i class="s">'CLAMP_TO_EDGE'</i>], [<i class="s">'MIN_FILTER'</i>, <i class="s">'LINEAR'</i>], [<i class="s">'MAG_FILTER'</i>, <i class="s">'LINEAR'</i>]]) gl.texParameteri(gl.TEXTURE_2D, gl[<i class="s">`TEXTURE_${k}`</i>], gl[v]);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, small.frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, small.picture, 0);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, small.frame); gl.viewport(0, 0, w, h); art.gas.set(values).draw(made.all);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); gl.bindTexture(gl.TEXTURE_2D, small.picture);
+  }
+  <i class="c">// Every orbit sits on a spring. A click sends a wave outward from the sun, and each world rides it and swings back.</i>
+  <i class="k">const</i> spring = Array.<i class="k">from</i>({ length: 16 }, () =&gt; ({ x: 0, v: 0 }));
+  run = loop(el, (t, dt) =&gt; {
+    <i class="k">if</i> (!gl) <i class="k">return</i>; kit.keepUp(dt); clock += dt * o.pace; <i class="k">for</i> (<i class="k">const</i> i <i class="k">of</i> [0, 1]) eye[i] += (want[i] - eye[i]) * Math.min(1, dt * 1.8);
+    <i class="k">const</i> n = Math.round(Math.min(12, o.worlds)), asp = W / H, f = 2.25, tall = Math.min(1, Math.max(0, (1.05 - asp) / 0.45)), path = i =&gt; 0.44 + (1.3 - 0.12 * tall) * (i - 0.4) / Math.max(5, n) + 0.03 * Math.sin(i * 7);
+    waves = waves.filter(w =&gt; { <i class="k">const</i> was = w.r; w.r += dt * 1.9; spring.forEach((s, i) =&gt; { <i class="k">const</i> at = i ? path(i) : 0; <i class="k">if</i> (at &gt;= was &amp;&amp; at &lt; w.r) s.v += 2.1; }); <i class="k">return</i> w.r &lt; 3; });
+    <i class="k">for</i> (<i class="k">const</i> s <i class="k">of</i> spring) { s.v += (-s.x * 46 - s.v * 2.6) * dt; s.x += s.v * dt; }
+    <i class="k">const</i> yaw = eye[0] * 0.3 + clock * 0.03 + o.turn, pitch = mix(0.06, 1.2, Math.min(1, Math.max(0, o.tilt + 0.14 * tall))) + eye[1] * 0.1, away = Math.max(3.5, (1.95 - 0.26 * tall) * f / Math.max(asp, 0.4)) * o.distance, cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw), near = 0.02, far = 60, z = (far + near) / (near - far), zz = 2 * far * near / (near - far);
+    <i class="k">const</i> rows = [[cy, 0, sy, 0], [sp * sy, cp, -sp * cy, 0], [-cp * sy, sp, cp * cy, -away]], cam = [0, 1, 2, 3].flatMap(c =&gt; [rows[0][c] * f / asp, rows[1][c] * f, rows[2][c] * z + (c === 3 ? zz : 0), -rows[2][c]]), <i class="k">from</i> = [0, 1, 2].map(i =&gt; -rows[2][i] * rows[2][3]), back = [rows[0][0], rows[1][0], rows[2][0], 0, rows[0][1], rows[1][1], rows[2][1], 0, rows[0][2], rows[1][2], rows[2][2], 0, 0, 0, 0, 1];
+    <i class="k">const</i> base = { time: clock + 30, cool: o.cool, warm: o.warm, deep: o.deep, cam, eye: <i class="k">from</i>, lens: [asp / f, 1 / f] }, big = 1 + 0.32 * tall;
+    <i class="k">const</i> things = [{ at: [0, 0, 0], r: 0.2 * (1 + spring[0].x * 0.5), tint: blend(o.warm, <i class="s">'#ffe9b8'</i>, 0.45), kind: 0, squash: spring[0].v * 0.03 }];
+    <i class="k">for</i> (<i class="k">let</i> i = 1; i &lt;= n; i++) {
+      <i class="k">const</i> s = spring[i], orbit = path(i) * (1 + s.x * 0.9), a = i * 2.4 + 0.6 + clock * 0.2 / path(i) ** 1.5, sway = i * 1.7, at = [Math.cos(a) * orbit, Math.sin(a + sway) * 0.07 * orbit, Math.sin(a) * orbit], r = (0.055 + 0.1 * rnd(i * 3.3) ** 1.3 + 0.014 * path(i)) * big;
+      <i class="k">const</i> tint = blend(...[[o.cool, <i class="s">'#ffffff'</i>, 0.1], [o.deep, o.cool, 0.25], [o.warm, <i class="s">'#ffd9b0'</i>, 0.3], [o.cool, <i class="s">'#1fe0c0'</i>, 0.5], [o.deep, o.warm, 0.5]][i % 5]);
+      things.push({ at, r, tint, kind: i, squash: Math.max(-0.3, Math.min(0.3, s.v * 0.09)), orbit: [orbit, sway, 0.07], angle: a, ringed: i % 6 === 5 });
+      <i class="k">if</i> (i % 4 === 3) <i class="k">for</i> (<i class="k">const</i> m <i class="k">of</i> [0, 1]) { <i class="k">const</i> b = clock * (0.9 - m * 0.3) + m * 2.5 + i, R = r * (1.75 + m * 0.6); things.push({ at: [at[0] + Math.cos(b) * R, at[1] + Math.sin(b) * R * 0.3, at[2] + Math.sin(b) * R], r: r * (0.17 - m * 0.05), tint: blend(<i class="s">'#cfd6e6'</i>, o.warm, 0.2), kind: i + 0.4 + m * 0.2, squash: 0 }); }
+    }
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true); gas({ ...base, back }); gl.clear(gl.DEPTH_BUFFER_BIT); art.space.set({ ...base, back }).draw(made.all);
+    gl.enable(gl.DEPTH_TEST); <i class="k">for</i> (<i class="k">const</i> q <i class="k">of</i> things) art.ball.set({ ...base, orb: [...q.at, q.r], tint: [...q.tint, 1], kind: q.kind, squash: q.squash }).draw(made.ball);
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); <i class="k">for</i> (<i class="k">const</i> q <i class="k">of</i> things) <i class="k">if</i> (q.ringed) art.disc.set({ cam, orb: [...q.at, q.r], tint: [...q.tint, 1] }).draw(made.square);
+    gl.blendFunc(gl.ONE, gl.ONE); <i class="k">for</i> (<i class="k">const</i> q <i class="k">of</i> things) <i class="k">if</i> (!(q.kind % 1)) { <i class="k">if</i> (q.orbit) art.path.set({ cam, orbit: q.orbit, now: q.angle, tint: [...q.tint, 1], lit: 0.75 }).draw(made.ring, gl.LINE_LOOP); art.haze.set({ cam, lens: base.lens, orb: [...q.at, q.r], tint: [...q.tint, 1], wide: q.kind ? 2.6 : 6.5 + 2 * Math.min(1, o.distance), lit: (q.kind ? 0.2 : 0.72 + spring[0].x) * (0.45 + 0.55 * Math.min(1, o.distance)) }).draw(made.square); }
+    art.dust.set({ ...base, px: gl.canvas.height * f / 2 }).draw(made.dust, gl.POINTS); gl.depthMask(true);
+  });
+  <i class="k">const</i> move = e =&gt; { <i class="k">const</i> b = el.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; }, wave = () =&gt; { waves.push({ r: -0.01 }); };
+  el.addEventListener(<i class="s">'pointermove'</i>, move); el.addEventListener(<i class="s">'click'</i>, wave); kit.size();
+  <i class="k">return</i> {
+    set(more) { o = { ...o, ...more }; run.refresh(); }, replay: wave,
+    destroy() { run.stop(); el.removeEventListener(<i class="s">'pointermove'</i>, move); el.removeEventListener(<i class="s">'click'</i>, wave); kit.remove(); },
+  };
+}
+
+<i class="c">// Calls draw(seconds, delta) while el is on screen, and stops when it is not.</i>
+<i class="c">// Visitors who prefer reduced motion get one still frame.</i>
+<i class="k">function</i> loop(el, draw, stillAt = 3) {
+  <i class="k">const</i> calm = matchMedia(<i class="s">'(prefers-reduced-motion: reduce)'</i>);
+  <i class="k">let</i> raf = 0, last = 0, t = 0, seen = false;
+  <i class="k">const</i> frame = now =&gt; {
+    <i class="k">const</i> dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    raf = requestAnimationFrame(frame);
+    draw(t, dt);
+  };
+  <i class="k">const</i> run = () =&gt; {
+    cancelAnimationFrame(raf);
+    <i class="k">if</i> (!seen) <i class="k">return</i>;
+    <i class="k">if</i> (calm.matches) <i class="k">return</i> draw(stillAt, 0);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> IntersectionObserver(list =&gt; { seen = list.at(-1).isIntersecting; run(); });
+  watch.observe(el);
+  calm.addEventListener(<i class="s">'change'</i>, run);
+  <i class="k">return</i> {
+    refresh() { <i class="k">if</i> (calm.matches &amp;&amp; seen) draw(stillAt, 0); },
+    restart() { t = 0; run(); },
+    stop() { cancelAnimationFrame(raf); watch.disconnect(); calm.removeEventListener(<i class="s">'change'</i>, run); },
+  };
+}
+
+<i class="c">// Puts a canvas behind el's content and keeps it sharp when the size changes.</i>
+<i class="c">// el has to be positioned for that. :where() carries no weight, so your own CSS always wins, even if it loads later.</i>
+<i class="k">let</i> hosts;
+<i class="k">function</i> fill(el, onSize, { maxDpr = 2, css = <i class="s">'inset:0;width:100%;height:100%;z-index:-1'</i> } = {}) {
+  <i class="k">const</i> canvas = document.createElement(<i class="s">'canvas'</i>);
+  <i class="k">if</i> (!hosts) {
+    hosts = <i class="k">new</i> CSSStyleSheet();
+    hosts.replaceSync(<i class="s">':where([data-fx-host]){position:relative;isolation:isolate}'</i>);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, hosts];
+  }
+  el.dataset.fxHost = <i class="s">''</i>;
+  canvas.setAttribute(<i class="s">'aria-hidden'</i>, <i class="s">'true'</i>);
+  canvas.style.cssText = <i class="s">`position:absolute;display:block;pointer-events:none;${css}`</i>;
+  el.prepend(canvas);
+  <i class="k">const</i> size = () =&gt; {
+    <i class="k">const</i> dpr = Math.min(devicePixelRatio || 1, maxDpr), w = canvas.clientWidth, h = canvas.clientHeight;
+    <i class="k">if</i> (!w || !h) <i class="k">return</i>;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    onSize(w, h, dpr);
+  };
+  <i class="k">const</i> watch = <i class="k">new</i> ResizeObserver(size);
+  watch.observe(canvas);
+  <i class="k">return</i> { canvas, size, remove() { watch.disconnect(); canvas.remove(); <i class="k">if</i> (!el.querySelector(<i class="s">':scope &gt; canvas'</i>)) delete el.dataset.fxHost; } };
+}
+
+<i class="c">// A small kit for drawing shapes with WebGL. Without WebGL, gl is null and el's own background shows.</i>
+<i class="k">function</i> glkit(el, onSize, { maxDpr = 1.5, antialias = false } = {}) {
+  <i class="k">let</i> sharp = 1, frames = 0, spent = 0;
+  <i class="k">const</i> box = fill(el, (w, h, dpr) =&gt; {
+    <i class="k">const</i> c = box.canvas; <i class="k">if</i> (sharp &lt; 1) { c.width = Math.round(c.width * sharp); c.height = Math.round(c.height * sharp); }
+    gl?.viewport(0, 0, c.width, c.height); onSize(w, h, dpr);
+  }, { maxDpr });
+  <i class="k">const</i> gl = box.canvas.getContext(<i class="s">'webgl'</i>, { antialias, premultipliedAlpha: true, powerPreference: <i class="s">'low-power'</i> });
+  <i class="k">const</i> many = gl?.getExtension(<i class="s">'ANGLE_instanced_arrays'</i>);
+  gl?.getExtension(<i class="s">'OES_standard_derivatives'</i>);
+  <i class="k">return</i> {
+    gl, size: box.size,
+    <i class="c">// Call it every frame. If the device can not keep up, the picture gets a little softer instead of slower.</i>
+    keepUp(dt) { <i class="k">if</i> (!dt || (spent += dt, ++frames &lt; 45)) <i class="k">return</i>; <i class="k">if</i> (spent / frames &gt; 0.021 &amp;&amp; sharp &gt; 0.5) { sharp *= 0.82; box.size(); } frames = spent = 0; },
+    <i class="c">// shape({ name: [numbers per point, data] }, { index, each }): `each` names the lists that move on once per copy, not once per point.</i>
+    shape(lists, { index, each = [] } = {}) {
+      <i class="k">const</i> put = (kind, data) =&gt; { <i class="k">const</i> b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); <i class="k">return</i> b; }, at = {};
+      <i class="k">for</i> (<i class="k">const</i> [name, [n, data]] <i class="k">of</i> Object.entries(lists)) at[name] = { n, buffer: put(gl.ARRAY_BUFFER, data), each: each.includes(name) ? 1 : 0, count: data.length / n };
+      <i class="k">const</i> [per] = Object.values(at).filter(a =&gt; !a.each), [copy] = Object.values(at).filter(a =&gt; a.each);
+      <i class="k">return</i> { at, index: index &amp;&amp; put(gl.ELEMENT_ARRAY_BUFFER, index), count: index ? index.length : per.count, copies: copy?.count };
+    },
+    program(vertex, fragment) {
+      <i class="k">const</i> pr = gl.createProgram(), places = {};
+      <i class="k">for</i> (<i class="k">const</i> [type, code] <i class="k">of</i> [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        <i class="k">const</i> s = gl.createShader(type);
+        gl.shaderSource(s, code); gl.compileShader(s);
+        <i class="k">if</i> (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
+        gl.attachShader(pr, s);
+      }
+      gl.linkProgram(pr);
+      <i class="k">return</i> {
+        <i class="c">// Numbers, arrays, 4x4 grids and '#rrggbb' colors</i>
+        set(values) {
+          gl.useProgram(pr);
+          <i class="k">for</i> (<i class="k">const</i> [name, value] <i class="k">of</i> Object.entries(values)) {
+            <i class="k">const</i> place = places[name] ??= gl.getUniformLocation(pr, name), v = typeof value === <i class="s">'string'</i> ? [1, 3, 5].map(i =&gt; parseInt(value.slice(i, i + 2), 16) / 255) : [value].flat();
+            <i class="k">if</i> (v.length === 16) gl.uniformMatrix4fv(place, false, v); <i class="k">else</i> gl[<i class="s">`uniform${v.length}f`</i>](place, ...v);
+          }
+          <i class="k">return</i> this;
+        },
+        draw(shape, mode = gl.TRIANGLES, share = 1) {
+          gl.useProgram(pr);
+          <i class="k">const</i> used = [];
+          <i class="k">for</i> (<i class="k">const</i> [name, a] <i class="k">of</i> Object.entries(shape.at)) {
+            <i class="k">const</i> place = gl.getAttribLocation(pr, name); <i class="k">if</i> (place &lt; 0) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, a.buffer); gl.enableVertexAttribArray(place); gl.vertexAttribPointer(place, a.n, gl.FLOAT, false, 0, 0);
+            many?.vertexAttribDivisorANGLE(place, a.each); used.push(place);
+          }
+          <i class="k">if</i> (shape.index) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.index);
+          <i class="k">const</i> n = shape.copies ? shape.count : Math.floor(shape.count * share), copies = Math.floor(shape.copies * share);
+          <i class="k">if</i> (shape.copies) shape.index ? many?.drawElementsInstancedANGLE(mode, n, gl.UNSIGNED_SHORT, 0, copies) : many?.drawArraysInstancedANGLE(mode, 0, n, copies);
+          <i class="k">else</i> <i class="k">if</i> (shape.index) gl.drawElements(mode, n, gl.UNSIGNED_SHORT, 0); <i class="k">else</i> gl.drawArrays(mode, 0, n);
+          <i class="k">for</i> (<i class="k">const</i> place <i class="k">of</i> used) { many?.vertexAttribDivisorANGLE(place, 0); gl.disableVertexAttribArray(place); }
+        },
+      };
+    },
+    remove() { gl?.getExtension(<i class="s">'WEBGL_lose_context'</i>)?.loseContext(); box.remove(); },
+  };
+}
+</code></pre></details>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-wordmark">tonyschaffert<span>.</span></a><p>Made with curiosity. And probably a dad joke.</p><span class="mono">© <span id="year">2026</span> TONY SCHAFFERT</span><a class="back-top" href="#" aria-label="Back to top"><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
